@@ -1,45 +1,83 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Kategori;
-use App\Models\Komentar;
 use App\Models\Proyek;
 use App\Models\Siswa;
-use App\Models\StatistikView;
-use App\Models\Testimoni;
 
 class DashboardController extends Controller
 {
     public function __invoke()
     {
+        // STATISTIK UTAMA
         $statistik = [
-            'siswa'     => Siswa::count(),
-            'proyek'    => Proyek::count(),
-            'pending'   => Proyek::where('status_proyek', 'pending')->count(),
-            'komentar'  => Komentar::count(),
-            'testimoni' => Testimoni::count(),
-            'view'      => (int) Proyek::sum('jumlah_view'),
+            'pengguna' => Siswa::count(),
+            'proyek' => Proyek::count(),
+            'pending' => Proyek::where(
+                'status_proyek',
+                'pending'
+            )->count(),
+            'diproses' => Proyek::whereIn(
+                'status_proyek',
+                ['disetujui', 'ditolak']
+            )->count(),
         ];
 
-        $menunggu = Proyek::with(['siswa', 'kategori'])->where('status_proyek', 'pending')
-            ->latest('tanggal_upload')->take(5)->get();
+        // AKTIVITAS KARYA 12 BULAN
+        $mulai = now()->copy()
+            ->subMonths(11)
+            ->startOfMonth();
 
-        $populer = Proyek::with('siswa')->disetujui()->orderByDesc('jumlah_view')->take(5)->get();
+        $sampai = now()->copy()->endOfMonth();
 
-        $perKategori = Kategori::withCount('proyek')->orderByDesc('proyek_count')->get();
+        $unggahanPerBulan = Proyek::query()
+            ->selectRaw(
+                "DATE_FORMAT(tanggal_upload, '%Y-%m') as bulan"
+            )
+            ->selectRaw('COUNT(*) as total')
+            ->whereBetween('tanggal_upload', [
+                $mulai,
+                $sampai
+            ])
+            ->groupBy('bulan')
+            ->pluck('total', 'bulan');
 
-        // Kunjungan 7 hari terakhir
-        $harian = StatistikView::selectRaw('DATE(tanggal_akses) as hari, COUNT(*) as total')
-            ->where('tanggal_akses', '>=', now()->subDays(6)->startOfDay())
-            ->groupBy('hari')->pluck('total', 'hari');
+        $aktivitas = collect(range(11, 0))
+            ->map(function ($jarak) use ($unggahanPerBulan) {
+                $tanggal = now()->copy()->subMonths($jarak);
 
-        $grafik = collect(range(6, 0))->map(fn ($i) => [
-            'label' => now()->subDays($i)->format('d/m'),
-            'total' => (int) ($harian[now()->subDays($i)->toDateString()] ?? 0),
-        ]);
+                $key = $tanggal->format('Y-m');
 
-        return view('admin.dashboard', compact('statistik', 'menunggu', 'populer', 'perKategori', 'grafik'));
+                return [
+                    'label' => $tanggal->translatedFormat('M'),
+                    'total' => (int) (
+                        $unggahanPerBulan[$key] ?? 0
+                    ),
+                ];
+            })
+            ->values();
+
+        // KATEGORI KARYA
+        $perKategori = Kategori::withCount('proyek')
+            ->orderByDesc('proyek_count')
+            ->take(5)
+            ->get();
+
+        // KARYA TERBARU
+        $karyaTerbaru = Proyek::with([
+            'siswa',
+            'kategori'
+        ])
+            ->latest('tanggal_upload')
+            ->take(8)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'statistik',
+            'aktivitas',
+            'perKategori',
+            'karyaTerbaru'
+        ));
     }
 }

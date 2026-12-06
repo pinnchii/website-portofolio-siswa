@@ -1,0 +1,375 @@
+/* =========================================================
+   galeri.css | Halaman /karya (Eksplorasi Karya Siswa)
+   Dipakai bersama landing.css (warna, navbar, kartu, footer).
+   Semua selector dikunci di .halaman-karya.
+   ========================================================= */
+
+.halaman-karya {
+    --lebar: 1280px;
+    --sisi: clamp(16px, 4vw, 40px);
+}
+
+/* ===================== JUDUL ===================== */
+.halaman-karya .karya-hero {
+    max-width: var(--lebar);
+    margin: 0 auto;
+    padding: clamp(112px, 14vw, 150px) var(--sisi) 28px;
+}
+
+.halaman-karya .karya-hero h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-judul);
+    font-size: clamp(30px, 4.2vw, 50px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--teks);
+}
+
+.halaman-karya .karya-hero p {
+    max-width: 560px;
+    margin: 0;
+    font-size: clamp(14px, 1.2vw, 16px);
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--teks-muted);
+}
+
+/* ===================== PANEL CARI & FILTER ===================== */
+.halaman-karya .karya-panel {
+    width: min(calc(var(--lebar) - 2 * var(--sisi)), calc(100% - 2 * var(--sisi)));
+    margin: 0 auto 32px;
+    padding: clamp(14px, 2vw, 22px);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(190, 24, 93, 0.07);
+}
+
+.halaman-karya .karya-cari {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.halaman-karya .cari-input {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #fdf2f8;
+    border: 1px solid #fbe0ee;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.halaman-karya .cari-input:focus-within {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.12);
+}
+
+.halaman-karya .cari-input svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--teks-muted);
+    stroke-width: 2;
+}
+
+.halaman-karya .cari-input input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--font-isi);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--teks);
+}
+
+.halaman-karya .cari-input input::placeholder { color: #a8a0a6; }
+
+.halaman-karya .cari-urut {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--garis);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teks-muted);
+    white-space: nowrap;
+}
+
+.halaman-karya .cari-urut select {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--font-isi);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pink);
+    cursor: pointer;
+}
+
+.halaman-karya .cari-tombol {
+    height: 50px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pink);
+    color: #fff;
+    font-family: var(--font-judul);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.halaman-karya .cari-tombol:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.3);
+}
+
+/* Baris filter kategori */
+.halaman-karya .karya-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.halaman-karya .filter-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.halaman-karya .filter-scroll a {
+    flex-shrink: 0;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--garis);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teks);
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.halaman-karya .filter-scroll a:hover,
+.halaman-karya .filter-scroll a.aktif {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #fff;
+}
+
+.halaman-karya .filter-info {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--teks-muted);
+}
+
+.halaman-karya .filter-info a { color: var(--pink); font-weight: 700; }
+
+/* ===================== DAFTAR KARYA ===================== */
+.halaman-karya .karya-daftar {
+    max-width: var(--lebar);
+    margin: 0 auto;
+    padding: 0 var(--sisi) 80px;
+}
+
+.halaman-karya .galeri-grid { gap: clamp(16px, 2vw, 24px); }
+
+/* Ukuran huruf kartu diperbesar agar terbaca */
+.halaman-karya .karya-thumb { height: clamp(170px, 16vw, 200px); }
+.halaman-karya .badge-thumb { font-size: 11px; }
+.halaman-karya .karya-isi { padding: 6px 20px 20px; }
+.halaman-karya .karya-isi h3 {
+    font-size: clamp(16px, 1.3vw, 18px);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.halaman-karya .karya-isi .deskripsi {
+    font-size: 14px;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.halaman-karya .tags span { font-size: 12px; padding: 4px 12px; }
+
+.halaman-karya .karya-penulis { gap: 10px; font-size: 13px; }
+.halaman-karya .avatar-kecil { width: 34px; height: 34px; font-size: 12px; flex-shrink: 0; }
+.halaman-karya .penulis-teks { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.halaman-karya .penulis-teks b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.halaman-karya .penulis-teks .role { font-size: 12px; color: var(--teks-muted); }
+
+.halaman-karya .karya-meta { font-size: 13px; }
+.halaman-karya .karya-meta svg { width: 14px; height: 14px; }
+.landing.halaman-karya .karya-meta .stat .stat-lihat svg { fill: none; color: var(--teks-muted); }
+
+.halaman-karya .karya-kosong {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 56px 20px;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    font-size: 15px;
+    color: var(--teks-muted);
+}
+.halaman-karya .karya-kosong strong { font-family: var(--font-judul); font-size: 18px; color: var(--teks); }
+.halaman-karya .karya-kosong a { color: var(--pink); font-weight: 700; }
+
+/* Info jumlah + pagination */
+.halaman-karya .karya-bawah {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.halaman-karya .karya-jumlah {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--teks-muted);
+}
+
+.halaman-karya .paginasi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.halaman-karya .paginasi .hal,
+.halaman-karya .paginasi .hal-panah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--garis);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teks);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.halaman-karya .paginasi .hal-panah { font-size: 20px; line-height: 1; }
+.halaman-karya .paginasi a:hover { background: var(--pink-muda); color: var(--pink); }
+.halaman-karya .paginasi .hal.aktif { background: var(--pink); border-color: var(--pink); color: #fff; }
+.halaman-karya .paginasi span[aria-disabled] { opacity: 0.4; }
+.halaman-karya .paginasi .hal-titik { color: var(--teks-muted); }
+
+/* Kotak ajakan unggah karya */
+.halaman-karya .karya-ajakan {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 44px;
+    padding: 22px 26px;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #fbe0ee;
+    box-shadow: 0 10px 30px rgba(190, 24, 93, 0.06);
+}
+
+.halaman-karya .ajakan-ikon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--pink-muda);
+}
+
+.halaman-karya .ajakan-ikon svg { width: 22px; height: 22px; fill: var(--pink); }
+
+.halaman-karya .ajakan-teks { flex: 1; min-width: 0; }
+
+.halaman-karya .ajakan-teks strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-judul);
+    font-size: clamp(16px, 1.4vw, 18px);
+    color: var(--teks);
+}
+
+.halaman-karya .ajakan-teks span { font-size: 14px; color: var(--teks-muted); }
+
+.halaman-karya .ajakan-aksi { display: flex; gap: 10px; flex-shrink: 0; }
+
+.halaman-karya .tombol-lembut,
+.halaman-karya .tombol-garis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-family: var(--font-judul);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.halaman-karya .tombol-lembut { background: var(--pink-muda); color: var(--pink-tua); }
+.halaman-karya .tombol-garis { border: 1.5px solid var(--pink); color: var(--pink); }
+.halaman-karya .tombol-lembut:hover,
+.halaman-karya .tombol-garis:hover { transform: translateY(-2px); }
+
+/* Footer sedikit berjarak dari konten */
+.halaman-karya .footer { margin-top: 8px; }
+
+/* ===================== RESPONSIF ===================== */
+@media (max-width: 1024px) {
+    .halaman-karya .karya-filter { flex-direction: column; align-items: flex-start; }
+    .halaman-karya .karya-ajakan { flex-wrap: wrap; }
+    .halaman-karya .ajakan-aksi { width: 100%; padding-left: 66px; }
+}
+
+@media (max-width: 720px) {
+    .halaman-karya .karya-cari { flex-wrap: wrap; }
+    .halaman-karya .cari-input { flex-basis: 100%; height: 48px; }
+    .halaman-karya .cari-urut { flex: 1; height: 44px; justify-content: space-between; }
+    .halaman-karya .cari-tombol { height: 44px; }
+
+    /* Filter kategori bisa digeser ke samping */
+    .halaman-karya .karya-filter { gap: 12px; }
+    .halaman-karya .filter-scroll {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+    .halaman-karya .filter-scroll::-webkit-scrollbar { display: none; }
+    .halaman-karya .filter-scroll a { padding: 8px 16px; font-size: 13px; }
+
+    .halaman-karya .karya-bawah { flex-direction: column-reverse; gap: 14px; }
+    .halaman-karya .paginasi .hal,
+    .halaman-karya .paginasi .hal-panah { width: 36px; height: 36px; }
+
+    .halaman-karya .karya-ajakan { flex-direction: column; align-items: flex-start; padding: 20px; }
+    .halaman-karya .ajakan-aksi { padding-left: 0; }
+    .halaman-karya .ajakan-aksi a { flex: 1; }
+}

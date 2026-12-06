@@ -1,57 +1,195 @@
 @extends('pengunjung.layouts.app')
-@section('title', 'Galeri karya')
+@section('title', 'Galeri Karya')
+
+{{-- Pakai tampilan landing: header/footer bawaan & pengunjung.css tidak dimuat --}}
+@section('halaman_landing', '1')
+
+@push('head')
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/galeri.css') }}">
+@endpush
+
+@php
+    // Pertahankan pencarian & urutan saat pindah kategori
+    $filterDasar = array_filter(request()->only(['q', 'urut', 'teknologi']));
+    $kategoriAktif = (string) request('kategori', '');
+    $linkMasuk = Route::has('siswa.login') ? route('siswa.login') : route('home');
+    $linkDaftar = Route::has('siswa.register') ? route('siswa.register') : $linkMasuk;
+    $linkUnggah = auth('siswa')->check() && Route::has('siswa.proyek.create') ? route('siswa.proyek.create') : $linkMasuk;
+
+    // Nomor halaman yang ditampilkan: 1 … (sekitar halaman aktif) … terakhir
+    $hal = $proyek->currentPage();
+    $akhir = $proyek->lastPage();
+    $nomor = collect([1, $hal - 1, $hal, $hal + 1, $akhir])
+        ->filter(fn ($n) => $n >= 1 && $n <= $akhir)->unique()->sort()->values();
+@endphp
 
 @section('content')
-<section class="section">
-    <div class="container">
-        <div class="section-head"><h1 class="h1-sm">Galeri karya</h1></div>
+<div class="landing halaman-karya">
 
-        <form class="filter-bar card" method="GET" action="{{ route('galeri.index') }}">
-            <div class="field">
-                <label for="q">Cari</label>
-                <input class="input" id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Judul, deskripsi, atau nama siswa">
+    @include('pengunjung.partials.landing-nav', ['aktif' => 'galeri'])
+
+    {{-- ===================== JUDUL ===================== --}}
+    <section class="karya-hero">
+        <span class="pill">Katalog Karya Siswa</span>
+        <h1>Eksplorasi Karya Siswa</h1>
+        <p>Temukan berbagai proyek web, aplikasi mobile, UI/UX, dan game karya terbaik siswa berbakat yang siap menembus industri profesional.</p>
+    </section>
+
+    {{-- ===================== PENCARIAN & FILTER ===================== --}}
+    <section class="karya-panel">
+        <form class="karya-cari" method="GET" action="{{ route('galeri.index') }}" role="search" id="formCari">
+            <div class="cari-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <label class="sr-only" for="q">Cari karya</label>
+                <input id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari judul karya, teknologi, atau nama siswa ...">
             </div>
-            <div class="field">
-                <label for="kategori">Kategori</label>
-                <select class="select" id="kategori" name="kategori">
-                    <option value="">Semua kategori</option>
-                    @foreach ($kategori as $k)<option value="{{ $k->id_kategori }}" @selected(request('kategori') == $k->id_kategori)>{{ $k->nama_kategori }}</option>@endforeach
-                </select>
-            </div>
-            <div class="field">
-                <label for="teknologi">Teknologi</label>
-                <select class="select" id="teknologi" name="teknologi">
-                    <option value="">Semua teknologi</option>
-                    @foreach ($teknologi as $t)<option value="{{ $t->id_teknologi }}" @selected(request('teknologi') == $t->id_teknologi)>{{ $t->nama_teknologi }}</option>@endforeach
-                </select>
-            </div>
-            <div class="field">
-                <label for="urut">Urutkan</label>
-                <select class="select" id="urut" name="urut">
+
+            <div class="cari-urut">
+                <label for="urut">Urutkan:</label>
+                <select id="urut" name="urut" onchange="this.form.submit()">
                     <option value="terbaru" @selected(request('urut') !== 'populer')>Terbaru</option>
                     <option value="populer" @selected(request('urut') === 'populer')>Terpopuler</option>
                 </select>
             </div>
-            <div class="filter-actions">
-                <button class="btn btn-primary" type="submit">Terapkan</button>
-                @if (request()->hasAny(['q', 'kategori', 'teknologi', 'urut']))
-                    <a class="btn btn-outline" href="{{ route('galeri.index') }}">Reset</a>
-                @endif
-            </div>
+
+            @if ($kategoriAktif !== '')<input type="hidden" name="kategori" value="{{ $kategoriAktif }}">@endif
+            @if (request('teknologi'))<input type="hidden" name="teknologi" value="{{ request('teknologi') }}">@endif
+            <button type="submit" class="cari-tombol">Cari</button>
         </form>
 
-        <p class="muted small mt-2">{{ $proyek->total() }} karya ditemukan</p>
+        <div class="karya-filter">
+            <nav class="filter-scroll" aria-label="Filter kategori">
+                <a href="{{ route('galeri.index', $filterDasar) }}" @class(['aktif' => $kategoriAktif === ''])>Semua Karya</a>
+                @foreach ($kategori as $k)
+                    <a href="{{ route('galeri.index', $filterDasar + ['kategori' => $k->id_kategori]) }}"
+                       @class(['aktif' => $kategoriAktif === (string) $k->id_kategori])>{{ $k->nama_kategori }}</a>
+                @endforeach
+            </nav>
+            <span class="filter-info">
+                {{ $proyek->total() }} karya ditemukan
+                @if (request()->hasAny(['q', 'kategori', 'teknologi']) && array_filter(request()->only(['q', 'kategori', 'teknologi'])))
+                    · <a href="{{ route('galeri.index') }}">Reset</a>
+                @endif
+            </span>
+        </div>
+    </section>
 
+    {{-- ===================== DAFTAR KARYA ===================== --}}
+    <section class="karya-daftar">
         @if ($proyek->isEmpty())
-            <div class="empty">Tidak ada karya yang cocok. Coba kata kunci lain atau reset filter.</div>
+            <div class="karya-kosong">
+                <strong>Tidak ada karya yang cocok.</strong>
+                <span>Coba kata kunci lain atau <a href="{{ route('galeri.index') }}">reset filter</a>.</span>
+            </div>
         @else
-            <div class="grid grid-3">
-                @foreach ($proyek as $proyek_item)
-                    @include('pengunjung.partials.kartu-proyek', ['proyek' => $proyek_item])
+            <div class="galeri-grid">
+                @foreach ($proyek as $item)
+                    @include('pengunjung.partials.kartu-karya', ['proyek' => $item, 'urutan' => $loop->index])
                 @endforeach
             </div>
-            {{ $proyek->links() }}
+
+            <div class="karya-bawah">
+                <span class="karya-jumlah">Menampilkan {{ $proyek->firstItem() }}–{{ $proyek->lastItem() }} dari {{ $proyek->total() }} karya</span>
+
+                @if ($proyek->hasPages())
+                    <nav class="paginasi" aria-label="Halaman">
+                        @if ($proyek->onFirstPage())
+                            <span class="hal-panah" aria-disabled="true">‹</span>
+                        @else
+                            <a class="hal-panah" href="{{ $proyek->previousPageUrl() }}" aria-label="Sebelumnya">‹</a>
+                        @endif
+
+                        @foreach ($nomor as $i => $n)
+                            @if ($i > 0 && $n - $nomor[$i - 1] > 1)<span class="hal-titik">…</span>@endif
+                            @if ($n === $hal)
+                                <span class="hal aktif" aria-current="page">{{ $n }}</span>
+                            @else
+                                <a class="hal" href="{{ $proyek->url($n) }}">{{ $n }}</a>
+                            @endif
+                        @endforeach
+
+                        @if ($proyek->hasMorePages())
+                            <a class="hal-panah" href="{{ $proyek->nextPageUrl() }}" aria-label="Berikutnya">›</a>
+                        @else
+                            <span class="hal-panah" aria-disabled="true">›</span>
+                        @endif
+                    </nav>
+                @endif
+            </div>
         @endif
-    </div>
-</section>
+
+        {{-- ===================== AJAKAN UNGGAH ===================== --}}
+        <div class="karya-ajakan reveal">
+            <span class="ajakan-ikon">
+                <svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+            </span>
+            <div class="ajakan-teks">
+                <strong>Punya karya inovatif yang ingin ditunjukkan di Projects Studio?</strong>
+                <span>Daftar sebagai siswa untuk mempublikasikan proyek dan dapatkan apresiasi dari pengunjung.</span>
+            </div>
+            <div class="ajakan-aksi">
+                <a href="{{ $linkUnggah }}" class="tombol-lembut">Unggah Karya</a>
+                <a href="{{ $linkDaftar }}" class="tombol-garis">Buat Akun</a>
+            </div>
+        </div>
+    </section>
+
+    @include('pengunjung.partials.landing-footer')
+</div>
+
+<script>
+    document.documentElement.classList.add('js');
+    (function () {
+        /* Animasi muncul saat digulir */
+        var els = document.querySelectorAll('.landing .reveal');
+        if (!('IntersectionObserver' in window)) {
+            els.forEach(function (el) { el.classList.add('show'); });
+        } else {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
+                });
+            }, { threshold: 0.12 });
+            els.forEach(function (el) { io.observe(el); });
+        }
+
+        /* Navbar: efek saat digulir + menu hamburger */
+        var nav = document.getElementById('navLanding');
+        var toggle = document.getElementById('navToggle');
+        function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        toggle.addEventListener('click', function () {
+            var buka = nav.classList.toggle('buka');
+            toggle.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+            if (!nav.contains(e.target)) { nav.classList.remove('buka'); toggle.setAttribute('aria-expanded', 'false'); }
+        });
+
+        /* Geser filter aktif agar terlihat di layar kecil */
+        var wadah = document.querySelector('.filter-scroll');
+        var aktif = wadah && wadah.querySelector('a.aktif');
+        if (aktif && wadah.scrollWidth > wadah.clientWidth) {
+            wadah.scrollLeft = aktif.offsetLeft - (wadah.clientWidth - aktif.offsetWidth) / 2;
+        }
+
+        /* Tombol suka (tampilan saja) */
+        document.querySelectorAll('.btn-suka').forEach(function (b) {
+            b.addEventListener('click', function () { b.classList.toggle('suka'); });
+        });
+
+        /* Form email footer (tampilan saja) */
+        var form = document.getElementById('formEmail');
+        if (form) form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = form.querySelector('button');
+            btn.textContent = 'Terkirim ✓';
+            form.reset();
+            setTimeout(function () { btn.textContent = 'Kirim'; }, 2500);
+        });
+    })();
+</script>
 @endsection

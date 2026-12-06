@@ -26,6 +26,30 @@ class KategoriController extends Controller
         ]);
     }
 
+    // Detail kategori: banner info + daftar karya pada kategori ini
+    public function show(Request $request, int $id)
+    {
+        $kategori = Kategori::withCount('proyek')->findOrFail($id);
+
+        $proyek = $kategori->proyek()->with('siswa')
+            ->when(in_array($request->status, ['pending', 'disetujui', 'ditolak'], true),
+                fn ($q) => $q->where('status_proyek', $request->status))
+            ->when(
+                $request->urut === 'populer',
+                fn ($q) => $q->orderByDesc('jumlah_view'),
+                fn ($q) => $q->orderByDesc('tanggal_upload')
+            )
+            ->paginate(8)->withQueryString();
+
+        $statistik = [
+            'karya'   => $kategori->proyek_count,
+            'siswa'   => $kategori->proyek()->distinct()->count('id_siswa'),
+            'dilihat' => (int) $kategori->proyek()->sum('jumlah_view'),
+        ];
+
+        return view('admin.kategori-show', compact('kategori', 'proyek', 'statistik'));
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate($this->aturan(), ['nama_kategori.unique' => 'Nama kategori sudah ada.']);
@@ -35,7 +59,7 @@ class KategoriController extends Controller
         return redirect()->route('admin.kategori.index')->with('success', 'Kategori ditambahkan.');
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $kategori = Kategori::findOrFail($id);
         $kategori->update($request->validate($this->aturan($id), ['nama_kategori.unique' => 'Nama kategori sudah ada.']));
@@ -43,7 +67,7 @@ class KategoriController extends Controller
         return redirect()->route('admin.kategori.index')->with('success', 'Kategori diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(int $id)
     {
         $kategori = Kategori::withCount('proyek')->findOrFail($id);
 

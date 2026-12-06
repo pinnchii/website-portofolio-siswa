@@ -3,18 +3,22 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Karya Siswa RPL') · {{ config('app.name') }}</title>
+    <title>@yield('title', 'Beranda') · Projects Studio</title>
     <meta name="description" content="@yield('desc', 'Galeri karya siswa RPL SMK Negeri 1 Purwosari: aplikasi, game, dan website.')">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/pengunjung.css') }}">
+    {{-- Halaman landing (home) memakai landing.css sendiri, jadi pengunjung.css tidak dimuat --}}
+    @sectionMissing('halaman_landing')
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset('css/pengunjung.css') }}">
+    @endif
     @stack('head')
 </head>
 <body>
 <a href="#isi" class="sr-only">Lompat ke konten</a>
 
+@sectionMissing('halaman_landing')
 <header class="site-header">
     <div class="container nav">
         <a class="logo" href="{{ route('home') }}"><span class="brand-mark">R</span> Karya Siswa RPL</a>
@@ -39,12 +43,16 @@
         </nav>
     </div>
 </header>
+@endif
 
 <main id="isi">
-    <div class="container">@include('partials.flash')</div>
+    @sectionMissing('halaman_landing')
+        <div class="container">@include('partials.flash')</div>
+    @endif
     @yield('content')
 </main>
 
+@sectionMissing('halaman_landing')
 <footer class="site-footer">
     <div class="container foot-grid">
         <div>
@@ -65,6 +73,7 @@
         @if (Route::has('admin.login'))<a href="{{ route('admin.login') }}" class="muted">Admin</a>@endif
     </div>
 </footer>
+@endif
 <script src="{{ asset('js/base.js') }}"></script>
 </body>
 </html>

@@ -16,15 +16,23 @@ class TestimoniController extends Controller
 
         return view('admin.testimoni', compact('testimoni'));
     }
+public function toggle($id)
+{
+    $t = Testimoni::findOrFail($id);
 
-    public function toggle($id)
-    {
-        $t = Testimoni::findOrFail($id);
-        $t->update(['status' => $t->status === 'tampil' ? 'disembunyikan' : 'tampil']);
+    $statusBaru = $t->status === 'tampil'
+        ? 'pending'
+        : 'tampil';
 
-        return back()->with('success', $t->status === 'tampil' ? 'Testimoni ditampilkan.' : 'Testimoni disembunyikan.');
-    }
+    $t->update(['status' => $statusBaru]);
 
+    return back()->with(
+        'success',
+        $statusBaru === 'tampil'
+            ? 'Testimoni ditampilkan.'
+            : 'Testimoni disembunyikan.'
+    );
+}
     public function destroy($id)
     {
         Testimoni::findOrFail($id)->delete();

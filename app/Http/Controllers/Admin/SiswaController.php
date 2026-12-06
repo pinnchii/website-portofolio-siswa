@@ -57,15 +57,16 @@ class SiswaController extends Controller
         return view('admin.siswa.form', ['siswa' => new Siswa(['jurusan' => 'RPL', 'status_akun' => 'aktif', 'angkatan' => date('Y')])]);
     }
 
-    public function store(Request $request)
-    {
-        $data = $request->validate($this->aturan(), $this->pesan());
-        $data['role'] = 'siswa';
-        Siswa::create($data);
+public function store(Request $request)
+{
+    $data = $request->validate($this->aturan(), $this->pesan());
 
-        return redirect()->route('admin.siswa.index')->with('success', 'Akun siswa ditambahkan.');
-    }
+    Siswa::create($data);
 
+    return redirect()
+        ->route('admin.siswa.index')
+        ->with('success', 'Akun siswa ditambahkan.');
+}
     public function edit($id)
     {
         return view('admin.siswa.form', ['siswa' => Siswa::findOrFail($id)]);

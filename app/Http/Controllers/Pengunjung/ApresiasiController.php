@@ -62,6 +62,5 @@ class ApresiasiController extends Controller
             'rating'        => $data['rating'],
         ]);
 
-        return redirect(route('home').'#testimoni')->with('success', 'Testimoni terkirim. Terima kasih!');
-    }
+        return redirect(route('home').'#ulasan')->with('success', 'Testimoni terkirim. Terima kasih!');    }
 }

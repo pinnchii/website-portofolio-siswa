@@ -24,15 +24,18 @@ class ProyekController extends Controller
         return view('admin.proyek.index', compact('proyek', 'jumlah'));
     }
 
-    public function show($id)
+    public function show(int $id)
     {
         $proyek = Proyek::with(['siswa', 'kategori', 'teknologi', 'galeri', 'verifikator'])
             ->withCount('komentar')->findOrFail($id);
 
-        return view('admin.proyek.show', compact('proyek'));
+        // Semua komentar (termasuk yang disembunyikan) untuk tab Komentar
+        $komentar = $proyek->komentar()->with('siswa')->latest('tanggal_komentar')->get();
+
+        return view('admin.proyek.show', compact('proyek', 'komentar'));
     }
 
-    public function verifikasi(Request $request, $id)
+    public function verifikasi(Request $request, int $id)
     {
         $proyek = Proyek::findOrFail($id);
 
@@ -57,7 +60,7 @@ class ProyekController extends Controller
         return redirect()->route('admin.proyek.show', $id)->with('success', 'Status karya diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(int $id)
     {
         $proyek = Proyek::with('galeri')->findOrFail($id);
 

@@ -16,15 +16,23 @@ class KomentarController extends Controller
 
         return view('admin.komentar', compact('komentar'));
     }
+public function toggle($id)
+{
+    $k = Komentar::findOrFail($id);
 
-    public function toggle($id)
-    {
-        $k = Komentar::findOrFail($id);
-        $k->update(['status' => $k->status === 'tampil' ? 'disembunyikan' : 'tampil']);
+    $statusBaru = $k->status === 'tampil'
+        ? 'pending'
+        : 'tampil';
 
-        return back()->with('success', $k->status === 'tampil' ? 'Komentar ditampilkan.' : 'Komentar disembunyikan.');
-    }
+    $k->update(['status' => $statusBaru]);
 
+    return back()->with(
+        'success',
+        $statusBaru === 'tampil'
+            ? 'Komentar ditampilkan.'
+            : 'Komentar disembunyikan.'
+    );
+}
     public function destroy($id)
     {
         Komentar::findOrFail($id)->delete();

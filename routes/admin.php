@@ -29,7 +29,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('proyek/{id}', [ProyekController::class, 'destroy'])->name('proyek.destroy');
 
         Route::resource('kategori', KategoriController::class)
-            ->only(['index', 'store', 'update', 'destroy'])->parameters(['kategori' => 'id']);
+            ->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['kategori' => 'id']);
         Route::resource('teknologi', TeknologiController::class)
             ->only(['index', 'store', 'update', 'destroy'])->parameters(['teknologi' => 'id']);
 
