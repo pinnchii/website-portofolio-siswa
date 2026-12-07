@@ -1,0 +1,97 @@
+/* =========================================================
+   form-panel.css | Pelengkap admin.css untuk halaman form & daftar
+   Dipakai panel siswa dan halaman admin (siswa, teknologi).
+   Semua selector dikunci di .admin-app.
+   ========================================================= */
+
+.admin-app .form-kartu { max-width: 880px; }
+.admin-app .form-susun { display: grid; gap: 18px; }
+.admin-app .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.admin-app .form-grid .penuh { grid-column: 1 / -1; }
+.admin-app .isian textarea { min-height: 120px; }
+.admin-app .isian input[disabled] { background: #fdf7fa; color: var(--teks-muted); cursor: not-allowed; }
+.admin-app .isian input[type="file"] { padding: 9px 12px; background: #fdf7fa; }
+.admin-app .bantuan { margin: 0; font-size: 12px; color: var(--teks-muted); }
+.admin-app .galat { margin: 0; font-size: 12px; font-weight: 600; color: #e11d48; }
+.admin-app .isian.ada-galat input,
+.admin-app .isian.ada-galat select,
+.admin-app .isian.ada-galat textarea { border-color: #fda4af; }
+
+.admin-app .judul-seksi { margin: 8px 0 0; font-family: var(--font-judul); font-size: 17px; font-weight: 800; color: var(--teks); }
+.admin-app .judul-seksi + .bantuan { margin-top: -10px; }
+
+.admin-app .info-box {
+    padding: 12px 16px; border-radius: 14px; border: 1px solid #fde68a;
+    background: #fffbeb; color: #92400e; font-size: 13px; font-weight: 600;
+}
+.admin-app .info-box.merah { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+.admin-app .info-box.hijau { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+
+.admin-app .cek-daftar { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-app .cek {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+    border: 1.5px solid #f5d5e6; border-radius: 999px; background: #fff;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s;
+}
+.admin-app .cek input { width: auto; padding: 0; accent-color: var(--pink); }
+.admin-app .cek:has(input:checked) { border-color: var(--pink); background: #fdf2f8; color: var(--pink-tua); }
+
+.admin-app .pratinjau { max-width: 260px; border-radius: 14px; border: 1px solid #f6e3ed; margin-top: 6px; }
+.admin-app .galeri-edit { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.admin-app .galeri-edit label {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px;
+    border: 1.5px solid #f5d5e6; border-radius: 14px; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.admin-app .galeri-edit img { width: 86px; height: 64px; border-radius: 10px; object-fit: cover; }
+.admin-app .galeri-edit input { width: auto; padding: 0; accent-color: #e11d48; }
+
+.admin-app .fp-avatar {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(135deg, #fde7f2, #fbcfe8); color: var(--pink-tua);
+    font-family: var(--font-judul); font-size: 14px; font-weight: 800;
+}
+.admin-app .fp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.admin-app .fp-avatar.besar { width: 92px; height: 92px; font-size: 28px; border: 3px solid #fff; box-shadow: 0 8px 20px rgba(236, 72, 153, .22); }
+.admin-app .thumb-mini { width: 64px; height: 46px; flex-shrink: 0; border-radius: 10px; object-fit: cover; background: #fdf2f8; }
+
+.admin-app .sel-profil { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.admin-app .sel-profil small { display: block; color: var(--teks-muted); font-size: 12px; }
+.admin-app .baris-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin-app .baris-aksi form { margin: 0; }
+.admin-app .foto-baris { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+.admin-app .saring { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.admin-app .saring input,
+.admin-app .saring select {
+    height: 42px; padding: 0 16px; border: 1px solid #f5d5e6; border-radius: 999px;
+    background: #fff; font-size: 14px; color: var(--teks); min-width: 180px;
+}
+.admin-app .saring input:focus, .admin-app .saring select:focus {
+    outline: 0; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(236, 72, 153, .12);
+}
+
+.admin-app .dua-kolom { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr); gap: 20px; align-items: start; }
+.admin-app .judul-kartu { margin: 0 0 14px; font-family: var(--font-judul); font-size: 17px; font-weight: 800; }
+.admin-app .komentar-mini { padding: 14px 0; border-bottom: 1px solid #f9edf3; }
+.admin-app .komentar-mini:last-child { border-bottom: 0; padding-bottom: 0; }
+.admin-app .komentar-mini p { margin: 6px 0; font-size: 13px; color: #6b5a63; line-height: 1.6; }
+.admin-app .komentar-mini small { color: var(--teks-muted); font-size: 12px; }
+.admin-app .komentar-mini b { font-family: var(--font-judul); }
+.admin-app .banner-sapa {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    padding: clamp(18px, 3vw, 28px); border-radius: 24px; color: #fff;
+    background: linear-gradient(120deg, #f06aaa, #e0408d 60%, #c93a86);
+    box-shadow: 0 14px 34px rgba(224, 64, 141, .28);
+}
+.admin-app .banner-sapa h2 { margin: 0 0 4px; font-family: var(--font-judul); font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; }
+.admin-app .banner-sapa p { margin: 0; font-size: 14px; opacity: .92; }
+.admin-app .banner-sapa .tombol-putih { font-weight: 800; }
+.admin-app .tumpuk > * + * { margin-top: 20px; }
+
+@media (max-width: 900px) {
+    .admin-app .dua-kolom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+    .admin-app .form-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -29,15 +29,31 @@ class GaleriController extends Controller
             ->when(
                 $request->urut === 'populer',
                 fn ($q) => $q->orderByDesc('jumlah_view'),
-                fn ($q) => $q->orderByDesc('tanggal_upload')
+                fn ($q) => $request->urut === 'terlama'
+                    ? $q->orderBy('tanggal_upload')
+                    : $q->orderByDesc('tanggal_upload')
             )
+            ->orderByDesc('id_proyek')
             ->paginate(9)->withQueryString();
 
         return view('pengunjung.galeri', [
             'proyek'    => $proyek,
-            'kategori'  => Kategori::orderBy('nama_kategori')->get(),
+            'kategori'  => $this->kategoriUrut(),
             'teknologi' => Teknologi::orderBy('nama_teknologi')->get(),
         ]);
+    }
+
+    /** Urutan chip kategori mengikuti desain Figma; kategori lain menyusul di belakangnya. */
+    private function kategoriUrut()
+    {
+        $urutan = ['Web Dev', 'Mobile Apps', 'UI/UX Design', 'Game Dev', 'IoT & Hardware'];
+
+        return Kategori::orderBy('nama_kategori')->get()
+            ->sortBy(function ($k) use ($urutan) {
+                $i = array_search($k->nama_kategori, $urutan, true);
+
+                return $i === false ? 100 : $i;
+            })->values();
     }
 
     public function show(Request $request, Proyek $proyek)

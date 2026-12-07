@@ -34,20 +34,20 @@
     color: var(--teks-muted);
 }
 
-/* ===================== PANEL CARI & FILTER ===================== */
+/* ===================== PANEL CARI & FILTER (sesuai Figma) ===================== */
 .halaman-karya .karya-panel {
     width: min(calc(var(--lebar) - 2 * var(--sisi)), calc(100% - 2 * var(--sisi)));
     margin: 0 auto 32px;
-    padding: clamp(14px, 2vw, 22px);
-    border-radius: 24px;
+    padding: clamp(16px, 2.2vw, 24px);
+    border-radius: 28px;
     background: #fff;
-    box-shadow: 0 10px 30px rgba(190, 24, 93, 0.07);
+    box-shadow: 0 14px 40px rgba(190, 24, 93, 0.08);
 }
 
 .halaman-karya .karya-cari {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .halaman-karya .cari-input {
@@ -56,10 +56,10 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 50px;
+    height: 48px;
     padding: 0 18px;
     border-radius: 999px;
-    background: #fdf2f8;
+    background: #fdeef6;
     border: 1px solid #fbe0ee;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -85,55 +85,82 @@
     outline: 0;
     background: transparent;
     font-family: var(--font-isi);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--teks);
 }
 
 .halaman-karya .cari-input input::placeholder { color: #a8a0a6; }
 
+/* Urutkan: ikon + label + nilai tebal + panah */
 .halaman-karya .cari-urut {
+    position: relative;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 50px;
-    padding: 0 16px;
+    height: 48px;
+    padding: 0 40px 0 16px;
     border-radius: 999px;
-    border: 1px solid var(--garis);
-    font-size: 14px;
+    background: #fff;
+    border: 1px solid #f5d5e6;
+    font-size: 13px;
     font-weight: 600;
     color: var(--teks-muted);
     white-space: nowrap;
 }
 
-.halaman-karya .cari-urut select {
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font-family: var(--font-isi);
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--pink);
-    cursor: pointer;
+.halaman-karya .cari-urut .urut-ikon {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: var(--teks);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.halaman-karya .cari-tombol {
-    height: 50px;
-    padding: 0 26px;
+.halaman-karya .cari-urut { cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.halaman-karya .cari-urut:hover { border-color: var(--pink); }
+.halaman-karya .cari-urut:focus-within {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.12);
+}
+
+.halaman-karya .cari-urut .urut-nilai {
+    font-weight: 800;
+    color: var(--teks);
+}
+
+/* Select transparan menutupi seluruh pill agar mudah ditekan */
+.halaman-karya .cari-urut .urut-pilih {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
     border: 0;
     border-radius: 999px;
-    background: var(--pink);
-    color: #fff;
-    font-family: var(--font-judul);
-    font-size: 15px;
-    font-weight: 700;
+    opacity: 0;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-size: 16px;
 }
 
-.halaman-karya .cari-tombol:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.3);
+.halaman-karya .cari-urut .urut-panah {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: var(--teks);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
 }
 
 /* Baris filter kategori */
@@ -142,13 +169,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-top: 16px;
+    margin-top: 18px;
 }
 
 .halaman-karya .filter-scroll {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
 }
 
@@ -156,27 +183,45 @@
     flex-shrink: 0;
     padding: 9px 18px;
     border-radius: 999px;
-    border: 1px solid var(--garis);
-    background: #fff;
-    font-size: 14px;
-    font-weight: 600;
+    border: 0;
+    background: #fdeef6;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--teks);
     white-space: nowrap;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.halaman-karya .filter-scroll a:hover,
+.halaman-karya .filter-scroll a:hover {
+    background: #fbd5e8;
+    color: var(--pink-tua);
+}
+
 .halaman-karya .filter-scroll a.aktif {
     background: var(--pink);
-    border-color: var(--pink);
     color: #fff;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
 }
 
+/* "Menampilkan 9 dari 18 karya" */
 .halaman-karya .filter-info {
     flex-shrink: 0;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
     font-weight: 500;
-    color: var(--teks-muted);
+    color: var(--teks);
+}
+
+.halaman-karya .filter-info b { font-weight: 800; }
+
+.halaman-karya .filter-info .titik {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
 }
 
 .halaman-karya .filter-info a { color: var(--pink); font-weight: 700; }
@@ -350,19 +395,11 @@
 @media (max-width: 720px) {
     .halaman-karya .karya-cari { flex-wrap: wrap; }
     .halaman-karya .cari-input { flex-basis: 100%; height: 48px; }
-    .halaman-karya .cari-urut { flex: 1; height: 44px; justify-content: space-between; }
-    .halaman-karya .cari-tombol { height: 44px; }
+    .halaman-karya .cari-urut { flex: 1 1 100%; height: 46px; }
 
-    /* Filter kategori bisa digeser ke samping */
+    /* Semua kategori tetap terlihat: turun ke baris berikutnya */
     .halaman-karya .karya-filter { gap: 12px; }
-    .halaman-karya .filter-scroll {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        width: 100%;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-    }
-    .halaman-karya .filter-scroll::-webkit-scrollbar { display: none; }
+    .halaman-karya .filter-scroll { flex-wrap: wrap; gap: 8px; width: 100%; }
     .halaman-karya .filter-scroll a { padding: 8px 16px; font-size: 13px; }
 
     .halaman-karya .karya-bawah { flex-direction: column-reverse; gap: 14px; }

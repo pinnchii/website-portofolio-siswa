@@ -1,32 +1,64 @@
 @extends('pengunjung.layouts.app')
-@section('title', 'Profil siswa')
+@section('title', 'Profil Siswa')
+
+{{-- Tampilan landing: header/footer bawaan & pengunjung.css tidak dimuat --}}
+@section('halaman_landing', '1')
+
+@push('head')
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/galeri.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+@endpush
 
 @section('content')
-<section class="section">
-    <div class="container">
-        <div class="section-head"><h1 class="h1-sm">Siswa RPL</h1></div>
-        <form class="filter-bar card" method="GET" action="{{ route('profil.index') }}" role="search">
-            <div class="field" style="grid-column:1/-1;margin:0">
-                <label class="sr-only" for="q">Cari nama siswa</label>
-                <input class="input" id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama siswa">
-            </div>
-        </form>
+<div class="landing halaman-karya">
 
+    @include('pengunjung.partials.landing-nav', ['aktif' => 'profil'])
+
+    <section class="karya-hero">
+        <span class="pill">Profil Siswa</span>
+        <h1>Kenali Siswa RPL Berbakat</h1>
+        <p>Lihat profil siswa Rekayasa Perangkat Lunak beserta karya yang sudah mereka publikasikan di Projects Studio.</p>
+    </section>
+
+    <section class="karya-panel">
+        <form class="karya-cari" method="GET" action="{{ route('profil.index') }}" role="search">
+            <div class="cari-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <label class="sr-only" for="q">Cari nama siswa</label>
+                <input id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama siswa ...">
+            </div>
+            <button type="submit" class="cari-tombol">Cari</button>
+        </form>
+    </section>
+
+    <section class="karya-daftar">
         @if ($siswa->isEmpty())
-            <div class="empty mt-2">Siswa tidak ditemukan.</div>
+            <div class="karya-kosong">
+                <strong>Siswa tidak ditemukan.</strong>
+                <span>Coba nama lain atau <a href="{{ route('profil.index') }}">tampilkan semua siswa</a>.</span>
+            </div>
         @else
-            <div class="grid grid-4 mt-2">
+            <div class="profil-grid">
                 @foreach ($siswa as $s)
-                    <a class="card student" href="{{ route('profil.show', $s) }}">
-                        <span class="avatar avatar-lg">@if ($s->foto_url)<img src="{{ $s->foto_url }}" alt="">@else{{ $s->inisial }}@endif</span>
+                    <a class="siswa-kartu reveal {{ ['', 'reveal-2', 'reveal-3'][$loop->index % 3] }}" href="{{ route('profil.show', $s) }}">
+                        <span class="siswa-avatar">@if ($s->foto_url)<img src="{{ $s->foto_url }}" alt="">@else{{ $s->inisial }}@endif</span>
                         <strong>{{ $s->nama_lengkap }}</strong>
-                        <span class="muted small">{{ $s->kelas }}</span>
-                        <span class="badge">{{ $s->proyek_count }} karya</span>
+                        <span class="kelas">{{ $s->kelas }}</span>
+                        <span class="jumlah">{{ $s->proyek_count }} karya</span>
                     </a>
                 @endforeach
             </div>
-            {{ $siswa->links() }}
+
+            <div class="karya-bawah">
+                <span class="karya-jumlah">Menampilkan {{ $siswa->firstItem() }}–{{ $siswa->lastItem() }} dari {{ $siswa->total() }} siswa</span>
+                {{ $siswa->links() }}
+            </div>
         @endif
-    </div>
-</section>
+    </section>
+
+    @include('pengunjung.partials.landing-footer')
+</div>
+@include('pengunjung.partials.landing-scripts')
 @endsection

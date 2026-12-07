@@ -1,0 +1,159 @@
+/* =========================================================
+   profil.css | Halaman profil siswa (daftar & detail)
+   Dipakai bersama landing.css + galeri.css, dikunci di .halaman-karya
+   ========================================================= */
+
+.halaman-karya .profil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.halaman-karya .siswa-kartu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 20px 22px;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #f6e3ed;
+    text-align: center;
+    text-decoration: none;
+    color: var(--teks);
+    box-shadow: 0 8px 24px rgba(190, 24, 93, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.halaman-karya .siswa-kartu:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(236, 72, 153, 0.16);
+}
+
+.halaman-karya .siswa-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fde7f2, #fbcfe8);
+    color: var(--pink-tua);
+    font-family: var(--font-judul);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.halaman-karya .siswa-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.halaman-karya .siswa-kartu strong {
+    font-family: var(--font-judul);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.halaman-karya .siswa-kartu .kelas { font-size: 12px; color: var(--teks-muted); }
+
+.halaman-karya .siswa-kartu .jumlah {
+    margin-top: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    color: var(--pink-tua);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ---------- detail profil ---------- */
+.halaman-karya .profil-wrap {
+    max-width: var(--lebar);
+    margin: 0 auto;
+    padding: clamp(112px, 14vw, 150px) var(--sisi) 12px;
+}
+
+.halaman-karya .kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink-tua);
+    text-decoration: none;
+}
+
+.halaman-karya .kembali:hover { text-decoration: underline; }
+
+.halaman-karya .profil-kepala {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: clamp(20px, 3vw, 34px);
+    border-radius: 26px;
+    background:
+        radial-gradient(ellipse 320px 220px at 100% 0%, rgba(249, 168, 212, 0.55), transparent 70%),
+        #fff;
+    border: 1px solid #f6e3ed;
+    box-shadow: 0 14px 40px rgba(190, 24, 93, 0.08);
+}
+
+.halaman-karya .profil-kepala .siswa-avatar {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+    flex-shrink: 0;
+    font-size: 38px;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 22px rgba(236, 72, 153, 0.25);
+}
+
+.halaman-karya .profil-kepala h1 {
+    margin: 0 0 6px;
+    font-family: var(--font-judul);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: #2a0e1c;
+}
+
+.halaman-karya .profil-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+
+.halaman-karya .profil-meta span {
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    color: var(--pink-tua);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.halaman-karya .profil-bio { margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.75; color: #6b5a63; }
+
+.halaman-karya .profil-judul {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: var(--lebar);
+    margin: 40px auto 20px;
+    padding: 0 var(--sisi);
+}
+
+.halaman-karya .profil-judul h2 {
+    margin: 0;
+    font-family: var(--font-judul);
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 800;
+    color: #2a0e1c;
+}
+
+.halaman-karya .profil-judul span { font-size: 13px; color: var(--teks-muted); }
+
+@media (max-width: 720px) {
+    .halaman-karya .profil-kepala { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .halaman-karya .profil-kepala .siswa-avatar { width: 96px; height: 96px; font-size: 30px; }
+}

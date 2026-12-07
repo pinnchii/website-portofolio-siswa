@@ -68,10 +68,18 @@
             </ul>
         </div>
     </div>
-    <div class="container foot-bottom small muted">
-        <span>&copy; {{ date('Y') }} Kelompok 5 · XII RPL</span>
-        @if (Route::has('admin.login'))<a href="{{ route('admin.login') }}" class="muted">Admin</a>@endif
-    </div>
+<div class="container foot-bottom small muted">
+    <span>&copy; {{ date('Y') }} Kelompok 5 · XII RPL</span>
+
+    @if (Route::has('admin.login'))
+        <a href="{{ route('admin.login') }}"
+           class="admin-login-link"
+           aria-label="Masuk sebagai administrator">
+            <span>Login Admin</span>
+            <span aria-hidden="true">↗</span>
+        </a>
+    @endif
+</div>
 </footer>
 @endif
 <script src="{{ asset('js/base.js') }}"></script>

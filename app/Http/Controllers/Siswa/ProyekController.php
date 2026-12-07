@@ -12,12 +12,17 @@ use Illuminate\Http\Request;
 
 class ProyekController extends Controller
 {
-    /** Hanya proyek milik siswa yang sedang login (mencegah edit karya orang lain). */
+    /**
+     * Hanya proyek milik siswa yang sedang login.
+     */
     private function milik(Request $request, $id): Proyek
     {
         return $request->user('siswa')->proyek()->findOrFail($id);
     }
 
+    /**
+     * Aturan validasi tambah dan edit karya.
+     */
     private function aturan(bool $baru): array
     {
         return [
@@ -34,6 +39,9 @@ class ProyekController extends Controller
         ];
     }
 
+    /**
+     * Pesan validasi.
+     */
     private function pesan(): array
     {
         return [
@@ -41,20 +49,24 @@ class ProyekController extends Controller
             'id_kategori.required'  => 'Pilih kategori karya.',
             'deskripsi.required'    => 'Deskripsi wajib diisi.',
             'deskripsi.min'         => 'Deskripsi minimal 20 karakter agar karya mudah dipahami.',
-            'thumbnail.required'    => 'Gambar sampul wajib diunggah.',
-            'thumbnail.image'       => 'Gambar sampul harus berupa gambar.',
-            'thumbnail.max'         => 'Ukuran gambar sampul maksimal 2 MB.',
-            'link_demo.url'         => 'Tautan demo harus diawali http:// atau https://.',
-            'link_source_code.url'  => 'Tautan kode sumber harus diawali http:// atau https://.',
-            'galeri.max'            => 'Maksimal 6 gambar galeri sekali unggah.',
-            'galeri.*.image'        => 'Semua file galeri harus berupa gambar.',
-            'galeri.*.max'          => 'Ukuran tiap gambar galeri maksimal 2 MB.',
+            'thumbnail.required'   => 'Gambar sampul wajib diunggah.',
+            'thumbnail.image'      => 'Gambar sampul harus berupa gambar.',
+            'thumbnail.max'        => 'Ukuran gambar sampul maksimal 2 MB.',
+            'link_demo.url'        => 'Tautan demo harus diawali http:// atau https://.',
+            'link_source_code.url' => 'Tautan kode sumber harus diawali http:// atau https://.',
+            'galeri.max'           => 'Maksimal 6 gambar galeri sekali unggah.',
+            'galeri.*.image'       => 'Semua file galeri harus berupa gambar.',
+            'galeri.*.max'         => 'Ukuran tiap gambar galeri maksimal 2 MB.',
         ];
     }
 
+    /**
+     * Menyimpan gambar galeri.
+     */
     private function simpanGaleri(Request $request, Proyek $proyek): void
     {
-        $urutan = (int) Galeri::where('id_proyek', $proyek->id_proyek)->max('urutan');
+        $urutan = (int) Galeri::where('id_proyek', $proyek->id_proyek)
+            ->max('urutan');
 
         foreach ((array) $request->file('galeri') as $file) {
             Galeri::create([
@@ -65,41 +77,68 @@ class ProyekController extends Controller
         }
     }
 
-    private function dataForm(Proyek $proyek): array
+    /**
+     * Data yang dikirim ke halaman form.
+     */
+    private function dataForm(Proyek $proyek, bool $edit = false): array
     {
         return [
+            'edit'      => $edit,
             'proyek'    => $proyek,
             'kategori'  => Kategori::orderBy('nama_kategori')->get(),
             'teknologi' => Teknologi::orderBy('nama_teknologi')->get(),
-            'dipilih'   => $proyek->exists ? $proyek->teknologi->pluck('id_teknologi')->all() : [],
+            'dipilih'   => $proyek->exists
+                ? $proyek->teknologi->pluck('id_teknologi')->all()
+                : [],
         ];
     }
 
+    /**
+     * Daftar karya milik siswa.
+     */
     public function index(Request $request)
     {
         $proyek = $request->user('siswa')->proyek()
             ->with(['kategori', 'teknologi'])
-            ->withCount(['komentar' => fn ($q) => $q->tampil()])
-            ->latest('tanggal_upload')->paginate(10);
+            ->withCount([
+                'komentar' => fn ($q) => $q->tampil()
+            ])
+            ->latest('tanggal_upload')
+            ->paginate(10);
 
         return view('siswa.proyek.index', compact('proyek'));
     }
 
+    /**
+     * Form tambah karya.
+     */
     public function create()
     {
-        return view('siswa.proyek.form', $this->dataForm(new Proyek));
+        return view(
+            'siswa.proyek.form',
+            $this->dataForm(new Proyek(), false)
+        );
     }
 
+    /**
+     * Simpan karya baru.
+     */
     public function store(Request $request)
     {
-        $data = $request->validate($this->aturan(true), $this->pesan());
+        $data = $request->validate(
+            $this->aturan(true),
+            $this->pesan()
+        );
 
         $proyek = Proyek::create([
             'id_siswa'         => $request->user('siswa')->id_siswa,
             'id_kategori'      => $data['id_kategori'],
             'judul_proyek'     => $data['judul_proyek'],
             'deskripsi'        => $data['deskripsi'],
-            'thumbnail'        => Upload::simpan($request->file('thumbnail'), 'proyek'),
+            'thumbnail'        => Upload::simpan(
+                $request->file('thumbnail'),
+                'proyek'
+            ),
             'link_demo'        => $data['link_demo'] ?? null,
             'link_source_code' => $data['link_source_code'] ?? null,
             'status_proyek'    => 'pending',
@@ -107,21 +146,39 @@ class ProyekController extends Controller
         ]);
 
         $proyek->teknologi()->sync($data['teknologi'] ?? []);
+
         $this->simpanGaleri($request, $proyek);
 
-        return redirect()->route('siswa.proyek.index')
+        return redirect()
+            ->route('siswa.proyek.index')
             ->with('success', 'Karya tersimpan dan menunggu persetujuan admin.');
     }
 
+    /**
+     * Form edit karya.
+     */
     public function edit(Request $request, $id)
     {
-        return view('siswa.proyek.form', $this->dataForm($this->milik($request, $id)->load(['teknologi', 'galeri'])));
+        $proyek = $this->milik($request, $id)
+            ->load(['teknologi', 'galeri']);
+
+        return view(
+            'siswa.proyek.form',
+            $this->dataForm($proyek, true)
+        );
     }
 
+    /**
+     * Perbarui karya.
+     */
     public function update(Request $request, $id)
     {
         $proyek = $this->milik($request, $id);
-        $data = $request->validate($this->aturan(false), $this->pesan());
+
+        $data = $request->validate(
+            $this->aturan(false),
+            $this->pesan()
+        );
 
         $isi = [
             'id_kategori'          => $data['id_kategori'],
@@ -129,7 +186,6 @@ class ProyekController extends Controller
             'deskripsi'            => $data['deskripsi'],
             'link_demo'            => $data['link_demo'] ?? null,
             'link_source_code'     => $data['link_source_code'] ?? null,
-            // Setelah diubah, karya diverifikasi ulang oleh admin
             'status_proyek'        => 'pending',
             'id_admin_verifikator' => null,
             'catatan_verifikasi'   => null,
@@ -137,33 +193,55 @@ class ProyekController extends Controller
 
         if ($request->hasFile('thumbnail')) {
             Upload::hapus($proyek->thumbnail, 'proyek');
-            $isi['thumbnail'] = Upload::simpan($request->file('thumbnail'), 'proyek');
+
+            $isi['thumbnail'] = Upload::simpan(
+                $request->file('thumbnail'),
+                'proyek'
+            );
         }
 
         $proyek->update($isi);
+
         $proyek->teknologi()->sync($data['teknologi'] ?? []);
 
+        // Hapus gambar galeri yang dipilih.
         $hapus = (array) $request->input('hapus_galeri', []);
-        foreach (Galeri::where('id_proyek', $proyek->id_proyek)->whereIn('id_galeri', $hapus)->get() as $g) {
+
+        foreach (
+            Galeri::where('id_proyek', $proyek->id_proyek)
+                ->whereIn('id_galeri', $hapus)
+                ->get() as $g
+        ) {
             Upload::hapus($g->nama_file, 'galeri');
             $g->delete();
         }
+
+        // Simpan gambar galeri baru.
         $this->simpanGaleri($request, $proyek);
 
-        return redirect()->route('siswa.proyek.index')
+        return redirect()
+            ->route('siswa.proyek.index')
             ->with('success', 'Perubahan tersimpan. Karya akan diperiksa ulang oleh admin.');
     }
 
+    /**
+     * Hapus karya.
+     */
     public function destroy(Request $request, $id)
     {
-        $proyek = $this->milik($request, $id);
+        $proyek = $this->milik($request, $id)
+            ->load('galeri');
 
         Upload::hapus($proyek->thumbnail, 'proyek');
+
         foreach ($proyek->galeri as $g) {
             Upload::hapus($g->nama_file, 'galeri');
         }
-        $proyek->delete(); // galeri, komentar, statistik, relasi teknologi ikut terhapus (ON DELETE CASCADE)
 
-        return redirect()->route('siswa.proyek.index')->with('success', 'Karya dihapus.');
+        $proyek->delete();
+
+        return redirect()
+            ->route('siswa.proyek.index')
+            ->with('success', 'Karya berhasil dihapus.');
     }
 }

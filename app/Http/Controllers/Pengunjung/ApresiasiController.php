@@ -38,7 +38,7 @@ class ApresiasiController extends Controller
         ]);
 
         return redirect(route('proyek.show', $proyek).'#komentar')
-            ->with('success', 'Komentar terkirim. Terima kasih sudah mengapresiasi karya ini.');
+            ->with('success', 'Komentar terkirim dan akan tampil setelah dimoderasi admin. Terima kasih sudah mengapresiasi karya ini.');
     }
 
     public function testimoni(Request $request)
@@ -62,5 +62,5 @@ class ApresiasiController extends Controller
             'rating'        => $data['rating'],
         ]);
 
-        return redirect(route('home').'#ulasan')->with('success', 'Testimoni terkirim. Terima kasih!');    }
+        return redirect(route('home').'#ulasan')->with('success', 'Testimoni terkirim dan akan tampil setelah disetujui admin. Terima kasih!');    }
 }

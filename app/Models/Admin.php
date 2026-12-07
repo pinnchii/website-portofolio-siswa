@@ -7,12 +7,26 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class Admin extends Authenticatable
 {
     protected $table = 'tb_admin';
-    protected $primaryKey = 'id_admin';
-    protected $guarded = [];
-    protected $hidden = ['password'];
-    protected $casts = ['password' => 'hashed'];
 
-    // Tabel tidak punya kolom remember_token
+    protected $primaryKey = 'id_admin';
+
+    public $timestamps = false;
+
+    protected $guarded = [];
+
+    protected $hidden = [
+        'password',
+    ];
+
+    protected $casts = [
+        'password' => 'hashed',
+    ];
+
+    public function getAuthPasswordName()
+    {
+        return 'password';
+    }
+
     public function getRememberTokenName()
     {
         return '';

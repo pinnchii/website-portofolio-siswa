@@ -46,17 +46,27 @@
                 <input id="q" type="search" name="q" value="{{ request('q') }}" placeholder="Cari judul karya, teknologi, atau nama siswa ...">
             </div>
 
+            @php
+                $urut = in_array(request('urut'), ['terlama', 'populer'], true) ? request('urut') : 'terbaru';
+                $namaUrut = ['terbaru' => 'Terbaru', 'terlama' => 'Terlama', 'populer' => 'Terpopuler'];
+            @endphp
             <div class="cari-urut">
-                <label for="urut">Urutkan:</label>
-                <select id="urut" name="urut" onchange="this.form.submit()">
-                    <option value="terbaru" @selected(request('urut') !== 'populer')>Terbaru</option>
-                    <option value="populer" @selected(request('urut') === 'populer')>Terpopuler</option>
+                <svg class="urut-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+                <span class="urut-label">Urutkan:</span>
+                <strong class="urut-nilai">{{ $namaUrut[$urut] }}</strong>
+                <svg class="urut-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                {{-- Select menutupi seluruh pill, jadi menekan bagian mana pun membuka pilihan --}}
+                <select id="urut" name="urut" class="urut-pilih" aria-label="Urutkan karya" onchange="this.form.submit()">
+                    <option value="terbaru" @selected($urut === 'terbaru')>Terbaru</option>
+                    <option value="terlama" @selected($urut === 'terlama')>Terlama</option>
+                    <option value="populer" @selected($urut === 'populer')>Terpopuler</option>
                 </select>
             </div>
 
             @if ($kategoriAktif !== '')<input type="hidden" name="kategori" value="{{ $kategoriAktif }}">@endif
             @if (request('teknologi'))<input type="hidden" name="teknologi" value="{{ request('teknologi') }}">@endif
-            <button type="submit" class="cari-tombol">Cari</button>
+            {{-- Tekan Enter untuk mencari (sesuai Figma tidak ada tombol Cari) --}}
+            <button type="submit" class="sr-only">Cari</button>
         </form>
 
         <div class="karya-filter">
@@ -68,9 +78,10 @@
                 @endforeach
             </nav>
             <span class="filter-info">
-                {{ $proyek->total() }} karya ditemukan
+                <i class="titik" aria-hidden="true"></i>
+                Menampilkan <b>{{ $proyek->count() }}</b> dari <b>{{ $proyek->total() }}</b> karya
                 @if (request()->hasAny(['q', 'kategori', 'teknologi']) && array_filter(request()->only(['q', 'kategori', 'teknologi'])))
-                    · <a href="{{ route('galeri.index') }}">Reset</a>
+                    <a href="{{ route('galeri.index') }}">· Reset</a>
                 @endif
             </span>
         </div>
