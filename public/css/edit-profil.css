@@ -1,0 +1,376 @@
+
+/* =========================================
+   EDIT PROFIL SAYA
+   PROJECTS STUDIO
+========================================= */
+
+.edit-profile-page {
+    width: 100%;
+    padding-bottom: 30px;
+}
+
+.edit-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.8fr) minmax(0, 2fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* =========================================
+   CARD FOTO PROFIL
+========================================= */
+
+.edit-avatar-card,
+.edit-form-card {
+    background: #FFFFFF;
+    border: 1px solid #F1E5EC;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 4px 16px rgba(60, 30, 45, 0.035);
+}
+
+.edit-avatar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.edit-avatar-preview {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: #FCE7F3;
+    border: 5px solid #FFF1F7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+    margin-bottom: 20px;
+}
+
+.edit-avatar-preview span {
+    color: #DB2777;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.edit-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.edit-avatar-preview img[hidden] {
+    display: none;
+}
+
+.edit-avatar-preview span[hidden] {
+    display: none;
+}
+
+.avatar-camera-btn {
+    position: absolute;
+    right: -3px;
+    bottom: 3px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #EC4899;
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.avatar-camera-btn:hover {
+    background: #DB2777;
+    transform: scale(1.06);
+}
+
+.edit-avatar-card h3 {
+    color: #29232A;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.avatar-description {
+    color: #8A7D86;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+    max-width: 220px;
+}
+
+.change-photo-btn {
+    width: 100%;
+    max-width: 220px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #FFF1F7;
+    color: #DB2777;
+    border: 1px solid #FBCFE8;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.change-photo-btn:hover {
+    background: #FCE7F3;
+}
+
+.photo-format-info {
+    color: #A3979F;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+.edit-error {
+    display: block;
+    color: #DC2626;
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* =========================================
+   FORM INFORMASI PRIBADI
+========================================= */
+
+.edit-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #F3EAF0;
+    margin-bottom: 23px;
+}
+
+.edit-card-heading h3 {
+    color: #29232A;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.edit-card-heading p {
+    color: #958993;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.edit-card-heading > i {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #FFF1F7;
+    color: #EC4899;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.edit-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.edit-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.edit-field label,
+.edit-label-row label {
+    color: #453A43;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.edit-field input,
+.edit-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #E9DFE5;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #393039;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-field input {
+    height: 43px;
+}
+
+.edit-field textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.edit-field input::placeholder,
+.edit-field textarea::placeholder {
+    color: #B4A9B0;
+}
+
+.edit-field input:focus,
+.edit-field textarea:focus {
+    border-color: #EC4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.09);
+}
+
+.edit-field input[readonly] {
+    background: #F9F7F9;
+    color: #938893;
+    cursor: not-allowed;
+}
+
+.edit-field-note {
+    color: #A3979F;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.edit-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-label-row label {
+    margin-bottom: 8px;
+}
+
+#bioCounter {
+    color: #A3979F;
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   TOMBOL AKSI
+========================================= */
+
+.edit-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.edit-cancel-btn,
+.edit-save-btn {
+    min-height: 42px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.edit-cancel-btn {
+    background: #FFFFFF;
+    color: #746873;
+    border: 1px solid #E9DFE5;
+}
+
+.edit-cancel-btn:hover {
+    background: #F9F6F8;
+}
+
+.edit-save-btn {
+    background: #EC4899;
+    color: #FFFFFF;
+    border: 1px solid #EC4899;
+}
+
+.edit-save-btn:hover {
+    background: #DB2777;
+    border-color: #DB2777;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.18);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .edit-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-avatar-card {
+        padding: 24px;
+    }
+
+    .edit-avatar-preview {
+        width: 115px;
+        height: 115px;
+    }
+}
+
+@media (max-width: 600px) {
+    .edit-avatar-card,
+    .edit-form-card {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .edit-field-row {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .edit-profile-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .edit-cancel-btn,
+    .edit-save-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .edit-card-heading h3 {
+        font-size: 15px;
+    }
+}

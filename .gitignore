@@ -30,3 +30,5 @@ Thumbs.db
 
 git-setup.sh
 .env.example.tambahan
+
+/bootstrap/cache/*.php

@@ -1,0 +1,705 @@
+
+/* =========================================
+   PENGATURAN - PROJECTS STUDIO
+========================================= */
+
+.settings-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    gap: 22px;
+    align-items: stretch;
+    padding-bottom: 35px;
+}
+
+.settings-page > .settings-card:not(.delete-account-card) {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CARD UTAMA
+========================================= */
+
+.settings-card {
+    min-width: 0;
+    padding: 26px;
+    background: #FFFFFF;
+    border: 1px solid #F1F1F4;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(31, 41, 55, 0.035);
+}
+
+.settings-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.settings-card-heading h2 {
+    margin: 0 0 5px;
+    color: #252535;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.settings-card-heading p {
+    margin: 0;
+    color: #9292A2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.settings-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.security-icon {
+    background: #FFF0F6;
+}
+
+.notification-settings-icon {
+    background: #F3EEFF;
+}
+
+.delete-icon {
+    background: #FFF0F3;
+}
+
+/* =========================================
+   FORM DAN INPUT
+========================================= */
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.password-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settings-field label {
+    color: #414154;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings-field input,
+.settings-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #E8E8EF;
+    border-radius: 9px;
+    outline: none;
+    background: #FFFFFF;
+    color: #343444;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-field input {
+    min-height: 43px;
+}
+
+.settings-field textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.settings-field input::placeholder,
+.settings-field textarea::placeholder {
+    color: #B2B2BE;
+}
+
+.settings-field input:focus,
+.settings-field textarea:focus {
+    border-color: #EC4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.09);
+}
+
+/* =========================================
+   PASSWORD TOGGLE / IKON MATA
+========================================= */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 46px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #A1A1B2;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #DB2777;
+    background: #FCE7F3;
+}
+
+.password-toggle-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.password-toggle-btn .eye-closed {
+    display: none;
+}
+
+.password-toggle-btn.is-visible .eye-open {
+    display: none;
+}
+
+.password-toggle-btn.is-visible .eye-closed {
+    display: block;
+}
+
+.password-toggle-btn:focus-visible {
+    outline: 2px solid #F9A8D4;
+    outline-offset: 2px;
+}
+
+.field-error {
+    color: #DC3545;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.field-hint {
+    color: #9999A8;
+    font-size: 11px;
+}
+
+/* =========================================
+   TOMBOL
+========================================= */
+
+.settings-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 3px;
+}
+
+.settings-primary-btn,
+.settings-danger-btn {
+    min-height: 41px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.settings-primary-btn {
+    background: #EC4899;
+    color: #FFFFFF;
+}
+
+.settings-primary-btn:hover {
+    background: #DB2777;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
+}
+
+.settings-danger-btn {
+    background: #FFF0F3;
+    border: 1px solid #FBCAD7;
+    color: #D9365B;
+}
+
+.settings-danger-btn:hover {
+    background: #FFE1E9;
+}
+
+/* =========================================
+   PREFERENSI NOTIFIKASI
+========================================= */
+
+.notification-settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.notification-settings-form .settings-form-footer {
+    margin-top: 8px;
+}
+
+.notification-setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid #F1F1F4;
+}
+
+.notification-setting-item:first-child {
+    padding-top: 0;
+}
+
+.notification-setting-item:last-of-type {
+    border-bottom: none;
+}
+
+.notification-setting-info {
+    min-width: 0;
+}
+
+.notification-setting-info h3 {
+    margin: 0 0 5px;
+    color: #3C3C4C;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.notification-setting-info p {
+    margin: 0;
+    color: #9999A8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Toggle */
+
+.settings-switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 42px;
+    height: 23px;
+    cursor: pointer;
+}
+
+.settings-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #DCDCE4;
+    transition: 0.25s ease;
+}
+
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: 0.25s ease;
+}
+
+.settings-switch input:checked + .switch-slider {
+    background: #EC4899;
+}
+
+.settings-switch input:checked + .switch-slider::before {
+    transform: translateX(19px);
+}
+
+.settings-switch input:focus-visible + .switch-slider {
+    outline: 3px solid rgba(236, 72, 153, 0.2);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   HAPUS AKUN
+========================================= */
+
+.delete-account-card {
+    grid-column: 1 / -1;
+    border-color: #F6DDE4;
+}
+
+.delete-account-card .settings-card-heading {
+    margin-bottom: 16px;
+}
+
+.delete-account-description {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #FFF6F8;
+}
+
+.delete-account-description p {
+    margin: 0;
+    color: #8E5364;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.delete-account-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.delete-account-form .settings-field {
+    width: 100%;
+}
+
+.delete-account-form .settings-danger-btn {
+    align-self: flex-end;
+}
+
+/* =========================================
+   STATUS PENGAJUAN
+========================================= */
+
+.deletion-status {
+    padding: 17px;
+    margin-bottom: 20px;
+    border: 1px solid #EEEEF2;
+    border-radius: 11px;
+    background: #FAFAFC;
+}
+
+.deletion-status-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.deletion-status-heading strong {
+    color: #414154;
+    font-size: 12px;
+}
+
+.deletion-status p {
+    margin: 8px 0 0;
+    color: #777787;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.deletion-status p strong {
+    color: #414154;
+}
+
+.status-badge {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #FFF4D9;
+    color: #A66B00;
+}
+
+.status-disetujui {
+    background: #E8F8EF;
+    color: #24834A;
+}
+
+.status-ditolak {
+    background: #FFF0F3;
+    color: #D9365B;
+}
+
+.pending-information {
+    padding-top: 10px;
+    border-top: 1px solid #EEEEF2;
+    color: #A66B00 !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .settings-page {
+        grid-template-columns: 1fr;
+    }
+
+    .delete-account-card {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .settings-page {
+        gap: 15px;
+    }
+
+    .settings-card {
+        padding: 19px;
+        border-radius: 13px;
+    }
+
+    .password-fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-card-heading {
+        gap: 11px;
+    }
+
+    .settings-card-heading h2 {
+        font-size: 14px;
+    }
+
+    .settings-card-heading p {
+        font-size: 11px;
+    }
+
+    .notification-setting-item {
+        gap: 10px;
+    }
+
+    .notification-setting-info h3 {
+        font-size: 11px;
+    }
+
+    .notification-setting-info p {
+        font-size: 10px;
+    }
+
+    .settings-form-footer {
+        justify-content: stretch;
+    }
+
+    .settings-form-footer .settings-primary-btn {
+        width: 100%;
+    }
+
+    .delete-account-form .settings-danger-btn {
+        width: 100%;
+    }
+}
+
+/* ========================
+   TIPS KEAMANAN AKUN
+======================== */
+
+.security-tips {
+    position: relative;
+    overflow: hidden;
+    margin-top: 24px;
+    padding: 19px;
+    border: 1px solid #F8D9E8;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #FFF8FB 0%, #FFF1F7 100%);
+}
+
+.security-tips::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    right: -42px;
+    top: -48px;
+    border-radius: 50%;
+    background: rgba(236, 72, 153, 0.055);
+}
+
+.security-tips-heading {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.security-tips-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #FCE7F3, #FBCFE8);
+    color: #DB2777;
+}
+
+.security-tips-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.security-tips-title h3 {
+    margin: 0 0 5px;
+    color: #373044;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.security-tips-title p {
+    margin: 0;
+    color: #9B8290;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.security-tips-list {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 15px;
+}
+
+.security-tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #655665;
+    font-size: 10.5px;
+    line-height: 1.6;
+}
+
+.security-tip-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .security-tips {
+        padding: 16px;
+    }
+
+    .security-tips-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+/* =========================================
+   LAYOUT PASSWORD KEAMANAN AKUN
+========================================= */
+
+.password-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.password-current-field {
+    grid-column: 1 / -1;
+}
+
+.password-input-wrapper {
+    width: 100%;
+    position: relative;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 46px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .password-fields-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .password-current-field {
+        grid-column: auto;
+    }
+}
+
+/* =========================================
+   SVG ICON PENGATURAN
+========================================= */
+
+.settings-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.settings-icon svg {
+    width: 23px;
+    height: 23px;
+    display: block;
+}
+
+/* Keamanan Akun */
+.security-icon {
+    color: #DB2777;
+    background: #FCE7F3;
+}
+
+/* Preferensi Notifikasi */
+.notification-settings-icon {
+    color: #D97706;
+    background: #FEF3C7;
+}
+
+/* Hapus Akun */
+.delete-icon {
+    color: #DC2626;
+    background: #FEE2E2;
+}

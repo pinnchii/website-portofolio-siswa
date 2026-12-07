@@ -1,0 +1,240 @@
+
+/* ==========================================
+   SISWA - PROJECTS STUDIO
+   Tema umum halaman siswa
+========================================== */
+
+body.panel.siswa-panel {
+    --primary: #EC4899;
+    --primary-dark: #DB2777;
+    --primary-soft: #FCE7F3;
+
+    --ink: #1F2937;
+    --muted: #8992A3;
+
+    --line: #E5E7EB;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+
+    --ok: #299D79;
+    --ok-soft: #E3F5EE;
+
+    --warn: #C58A35;
+    --warn-soft: #FFF4DF;
+
+    --bad: #D96B79;
+    --bad-soft: #FCE9EC;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+
+    --shadow: 0 2px 12px rgba(31, 41, 55, 0.05);
+
+    background: #FFFFFF;
+}
+
+/* Mobile navbar */
+.siswa-panel .topbar-mobile {
+    background: #FFFFFF;
+    border-bottom-color: var(--line);
+}
+
+/* Main content */
+.siswa-panel .main {
+    background: #FFFFFF;
+}
+
+/* ==========================================
+   SIDEBAR SISWA
+========================================== */
+
+.siswa-sidebar {
+    background: #FFFFFF;
+    border-right: 1px solid #F1E8EE;
+    padding: 24px 16px;
+}
+
+/* Logo */
+.siswa-sidebar .siswa-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 10px;
+    margin-bottom: 30px;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+}
+
+.siswa-sidebar .siswa-brand-mark {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FCE7F3, #FBCFE8);
+    color: #DB2777;
+    font-size: 19px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(236, 72, 153, 0.10);
+}
+
+/* Menu */
+.siswa-sidebar .siswa-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 13px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    color: #8491A3;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.22s ease;
+}
+
+/* Ikon */
+.siswa-sidebar .menu-icon {
+    width: 21px;
+    height: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #94A3B8;
+    transition: all 0.22s ease;
+}
+
+.siswa-sidebar .menu-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.7;
+}
+
+/* Hover */
+.siswa-sidebar .siswa-link:hover {
+    background: #FFF7FA;
+    color: #DB2777;
+    transform: translateX(2px);
+}
+
+.siswa-sidebar .siswa-link:hover .menu-icon {
+    color: #EC4899;
+}
+
+/* Menu aktif */
+.siswa-sidebar .siswa-link.active {
+    background: #FCE7F3;
+    color: #DB2777;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(236, 72, 153, 0.06);
+}
+
+.siswa-sidebar .siswa-link.active .menu-icon {
+    color: #EC4899;
+}
+
+/* Indikator menu aktif */
+.siswa-sidebar .siswa-link.active::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 0;
+    width: 3px;
+    height: calc(100% - 18px);
+    border-radius: 5px 0 0 5px;
+    background: #EC4899;
+}
+
+/* Profil bawah sidebar */
+.siswa-sidebar .siswa-side-foot {
+    border-top: 1px solid #F1E8EE;
+    padding-top: 18px;
+    margin-top: 24px;
+}
+
+.siswa-sidebar .siswa-sidebar-profile {
+    padding: 8px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.siswa-sidebar .siswa-sidebar-profile:hover {
+    background: #FFF7FA;
+}
+
+.siswa-sidebar .avatar {
+    border: 2px solid #FCE7F3;
+}
+
+/* ==========================================
+   TOMBOL KELUAR - MERAH
+========================================== */
+
+.siswa-sidebar .siswa-logout {
+    margin-top: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+
+    color: #DC2626;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+/* Ikon Keluar */
+.siswa-sidebar .siswa-logout .menu-icon {
+    color: #DC2626;
+    transition: all 0.22s ease;
+}
+
+/* Hover dan fokus */
+.siswa-sidebar .siswa-logout:hover,
+.siswa-sidebar .siswa-logout:focus-visible {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+.siswa-sidebar .siswa-logout:hover .menu-icon,
+.siswa-sidebar .siswa-logout:focus-visible .menu-icon {
+    color: #B91C1C;
+}
+
+/* Status aktif / ditekan */
+.siswa-sidebar .siswa-logout:active {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.siswa-sidebar .siswa-logout:active .menu-icon {
+    color: #991B1B;
+}
+
+/* Keyboard accessibility */
+.siswa-panel :focus-visible {
+    outline-color: var(--primary);
+}
+
+.siswa-sidebar .siswa-link:focus-visible {
+    outline: 2px solid #EC4899;
+    outline-offset: 3px;
+}

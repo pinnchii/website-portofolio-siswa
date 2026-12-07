@@ -1,0 +1,1424 @@
+
+/* =========================================
+   PROFIL SAYA
+   Projects Studio
+========================================= */
+
+.profile-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    color: #334155;
+}
+
+/* =========================================
+   1. KARTU PROFIL UTAMA
+========================================= */
+
+.profile-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 30px;
+    background: #FFFFFF;
+    border: 1px solid #FCE7F3;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(190, 24, 93, 0.035);
+}
+
+.profile-hero-main {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.profile-avatar-large {
+    width: 104px;
+    height: 104px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 30px;
+    font-weight: 800;
+    border: 4px solid #FFF1F7;
+}
+
+.profile-avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-identity {
+    min-width: 0;
+}
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-name-row h2 {
+    margin: 0;
+    color: #1E293B;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.profile-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #FCE7F3;
+    color: #BE185D;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile-bio {
+    max-width: 560px;
+    margin: 10px 0;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.profile-identity-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+.profile-meta-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #EC4899;
+}
+
+.profile-hero-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.profile-status.is-active {
+    color: #15803D;
+    background: #F0FDF4;
+}
+
+.profile-status.is-active > span {
+    background: #22C55E;
+}
+
+.profile-status.is-inactive {
+    color: #B45309;
+    background: #FFFBEB;
+}
+
+.profile-status.is-inactive > span {
+    background: #F59E0B;
+}
+
+.profile-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid #F9A8D4;
+    border-radius: 20px;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.08);
+}
+
+.profile-edit-btn:hover {
+    background: #FBCFE8;
+    border-color: #F472B6;
+    color: #BE185D;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.14);
+}
+
+.profile-edit-btn span {
+    font-size: 15px;
+    line-height: 1;
+}
+
+
+/* =========================================
+   2. STATISTIK PROFIL
+========================================= */
+
+.profile-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 19px 17px;
+    background: #FFFFFF;
+    border: 1px solid #F1F5F9;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.profile-stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #FFF1F7;
+    color: #DB2777;
+    font-size: 21px;
+}
+
+.profile-stat-item p {
+    margin: 0 0 5px;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.profile-stat-item strong {
+    display: block;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   3. GRID KARYA DAN AKTIVITAS
+========================================= */
+
+.profile-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.profile-work-section,
+.profile-activity-section {
+    min-width: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #F1F5F9;
+    border-radius: 17px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.025);
+}
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-section-heading h3 {
+    margin: 0;
+    color: #1E293B;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.profile-section-heading p {
+    margin: 5px 0 0;
+    color: #94A3B8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.profile-see-all {
+    flex-shrink: 0;
+    color: #DB2777;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.profile-see-all:hover {
+    color: #BE185D;
+}
+
+
+/* ==========================================
+   CARD KARYA - PROFIL SAYA
+   Mengikuti visual Karya Saya
+========================================== */
+
+.profile-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.profile-work-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #F1E5EA;
+    border-radius: 16px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.profile-work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(90, 45, 65, .07);
+}
+
+/* THUMBNAIL */
+
+.profile-work-image {
+    position: relative;
+    width: 100%;
+    height: 145px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FCE7F3, #EDE9FE, #DBEAFE);
+}
+
+.profile-work-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.profile-work-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s;
+}
+
+.profile-work-card:hover .profile-work-image img {
+    transform: scale(1.04);
+}
+
+/* KATEGORI */
+
+.profile-category {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    max-width: calc(100% - 75px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 6px 9px;
+    background: rgba(255, 255, 255, .94);
+    color: #DB2777;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+/* JUMLAH FAVORIT */
+
+.profile-work-likes {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    background: rgba(255, 255, 255, .94);
+    color: #EC4899;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* CARD BODY */
+
+.profile-work-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 13px;
+}
+
+.profile-work-body h4 {
+    margin: 0 0 6px;
+    color: #292432;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.profile-work-description {
+    min-height: 32px;
+    margin: 0 0 11px;
+    color: #88838D;
+    font-size: 10px;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* STATISTIK */
+
+.profile-work-stats {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    margin: 5px 0 12px;
+    padding: 0;
+    border: none;
+}
+
+.profile-work-stat {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+}
+
+.profile-work-stat .stat-icon {
+    color: #EC4899;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.profile-work-stat strong {
+    color: #514956;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.profile-work-stat small {
+    display: none;
+}
+
+/* TANGGAL DAN STATUS */
+
+.profile-work-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #F3EDF0;
+}
+
+.profile-work-date {
+    color: #96909A;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.profile-project-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 7px;
+    border-radius: 20px;
+    font-size: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.profile-project-status.published {
+    background: #E7F8EF;
+    color: #168653;
+}
+
+.profile-project-status.review {
+    background: #FFF3DC;
+    color: #C48620;
+}
+
+.profile-project-status.rejected {
+    background: #FDE8E8;
+    color: #D34C4C;
+}
+
+/* TOMBOL DETAIL */
+
+.profile-work-detail-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 33px;
+    margin-top: 11px;
+    padding: 8px 10px;
+    background: #FFFFFF;
+    border: 1px solid #F3B8D1;
+    border-radius: 9px;
+    color: #DB2777;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.profile-work-detail-btn:hover {
+    background: #FCE7F3;
+    border-color: #EC4899;
+    color: #BE185D;
+}
+
+
+/* =========================================
+   5. KONDISI KOSONG KARYA
+========================================= */
+
+.profile-empty-work,
+.profile-empty-activity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 18px;
+    text-align: center;
+    border: 1px dashed #FBCFE8;
+    border-radius: 12px;
+    background: #FFFAFC;
+}
+
+.profile-empty-work > span,
+.profile-empty-activity > span {
+    margin-bottom: 10px;
+    color: #EC4899;
+    font-size: 28px;
+}
+
+.profile-empty-work h4 {
+    margin: 0 0 6px;
+    color: #334155;
+    font-size: 13px;
+}
+
+.profile-empty-work p,
+.profile-empty-activity p {
+    margin: 0;
+    color: #94A3B8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   6. BANNER UNGGAH KARYA
+========================================= */
+
+.profile-upload-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #FBCFE8;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #FFF1F7, #FFF8FB);
+}
+
+.profile-upload-banner h4 {
+    margin: 0 0 6px;
+    color: #9D174D;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.profile-upload-banner p {
+    margin: 0;
+    color: #9D7A8B;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.profile-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 9px;
+    background: #EC4899;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.profile-upload-btn:hover {
+    background: #DB2777;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   7. AKTIVITAS TERBARU
+========================================= */
+
+.profile-activity-section {
+    overflow: hidden;
+}
+
+.profile-activity-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.profile-activity-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.profile-activity-title h3 {
+    margin: 0;
+    color: #1E293B;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.profile-activity-heading-icon {
+    width: 31px;
+    height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 16px;
+}
+
+.profile-activity-heading > div > p {
+    margin: 8px 0 0;
+    color: #94A3B8;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.profile-activity-count {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #FFF1F7;
+    color: #BE185D;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.profile-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.profile-activity-item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 11px;
+    min-width: 0;
+}
+
+.profile-activity-timeline {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+}
+
+.profile-activity-item:not(:last-child)
+.profile-activity-timeline::after {
+    position: absolute;
+    top: 43px;
+    bottom: -14px;
+    left: 50%;
+    width: 2px;
+    border-radius: 5px;
+    background: #FCE7F3;
+    content: "";
+    transform: translateX(-50%);
+}
+
+.profile-activity-icon {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #FFFFFF;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.profile-activity-icon.upload {
+    background: #FCE7F3;
+    color: #DB2777;
+}
+
+.profile-activity-icon.like {
+    background: #FFE4E6;
+    color: #E11D48;
+}
+
+.profile-activity-icon.comment {
+    background: #F3E8FF;
+    color: #9333EA;
+}
+
+.profile-activity-card {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #F1F5F9;
+    border-radius: 12px;
+    background: #FFFFFF;
+    transition: all 0.2s ease;
+}
+
+.profile-activity-card:hover {
+    border-color: #FBCFE8;
+    background: #FFFAFC;
+    transform: translateY(-1px);
+}
+
+.profile-activity-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.profile-activity-type {
+    color: #BE185D;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-activity-latest {
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #FCE7F3;
+    color: #BE185D;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.profile-activity-card > strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-activity-card > p {
+    margin: 0;
+    color: #64748B;
+    font-size: 10px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.profile-activity-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 11px;
+    padding-top: 9px;
+    border-top: 1px solid #F8EAF1;
+    color: #A1A1AA;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.profile-activity-time span {
+    color: #EC4899;
+    font-size: 13px;
+}
+
+.profile-empty-activity {
+    padding: 30px 18px;
+    border: 1px dashed #FBCFE8;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #FFFAFC, #FFF1F7);
+    text-align: center;
+}
+
+.profile-empty-activity-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border-radius: 15px;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 25px;
+}
+
+.profile-empty-activity h4 {
+    margin: 0 0 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.profile-empty-activity p {
+    max-width: 250px;
+    margin: 0 auto;
+    color: #94A3B8;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PENYESUAIAN: AKTIVITAS LEBIH COMPACT
+========================================= */
+
+.profile-activity-heading {
+    margin-bottom: 16px;
+}
+
+.profile-activity-list {
+    gap: 9px;
+}
+
+.profile-activity-item {
+    gap: 8px;
+}
+
+.profile-activity-timeline {
+    width: 32px;
+}
+
+.profile-activity-icon {
+    width: 31px;
+    height: 31px;
+    border-width: 2px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.profile-activity-item:not(:last-child)
+.profile-activity-timeline::after {
+    top: 36px;
+    bottom: -10px;
+}
+
+.profile-activity-card {
+    padding: 10px 11px;
+    border-radius: 10px;
+}
+
+.profile-activity-card-top {
+    margin-bottom: 5px;
+}
+
+.profile-activity-card > strong {
+    margin-bottom: 3px;
+    font-size: 10px;
+}
+
+.profile-activity-card > p {
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.profile-activity-time {
+    margin-top: 7px;
+    padding-top: 6px;
+    font-size: 8px;
+}
+
+/* =========================================
+   PENYEMPURNAAN CARD KARYA PROFIL
+========================================= */
+
+/* Gambar karya */
+.profile-work-image {
+    height: 155px;
+    border-bottom: 1px solid #FCE7F3;
+}
+
+.profile-work-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(30, 41, 59, 0.38);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+}
+
+.profile-work-card:hover .profile-work-image-overlay {
+    opacity: 1;
+}
+
+/* Isi card */
+.profile-work-body {
+    padding: 16px;
+}
+
+.profile-work-top {
+    margin-bottom: 13px;
+}
+
+.profile-work-card h4 {
+    min-height: 38px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-work-description {
+    min-height: 34px;
+    font-size: 10.5px;
+    line-height: 1.65;
+}
+
+.profile-work-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 2px 0 12px;
+    padding: 10px 0;
+    border-top: 1px solid #F7EDF1;
+    border-bottom: 1px solid #F7EDF1;
+}
+
+.profile-work-stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+}
+
+.profile-work-stat .stat-icon {
+    color: #EC4899;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.profile-work-stat strong {
+    color: #38313D;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.profile-work-stat small {
+    display: inline;
+    color: #99919C;
+    font-size: 9px;
+    line-height: 1;
+}
+
+/* Tanggal unggah */
+.profile-work-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #94A3B8;
+    font-size: 9px;
+}
+
+.profile-work-date i {
+    color: #DB2777;
+    font-size: 12px;
+    font-style: normal;
+}
+
+/* Tombol lihat detail */
+.profile-work-detail-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    margin-top: 15px;
+    padding: 0 13px;
+    border: 1px solid #F9A8D4;
+    border-radius: 9px;
+    background: #FFF1F7;
+    color: #BE185D;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.profile-work-detail-btn span {
+    font-size: 15px;
+    transition: transform 0.2s ease;
+}
+
+.profile-work-detail-btn:hover {
+    border-color: #EC4899;
+    background: #EC4899;
+    color: #FFFFFF;
+}
+
+.profile-work-detail-btn:hover span {
+    transform: translateX(3px);
+}
+
+/* ==========================================
+   PAGINATION PROFIL - FIGMA STYLE
+========================================== */
+
+.profile-work-pagination {
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 12px 20px;
+
+    background: #FFFFFF;
+    border: 1px solid #F5DDE7;
+    border-radius: 16px;
+}
+
+.profile-work-pagination .pagination-info {
+    color: #625563;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.profile-work-pagination .pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.profile-work-pagination .pagination-links a,
+.profile-work-pagination .pagination-links span {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    color: #514956;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+.profile-work-pagination .pagination-links a:hover {
+    background: #FFF0F6;
+    color: #DB2777;
+}
+
+.profile-work-pagination .pagination-links .active {
+    background: #FCE7F3;
+    color: #DB2777;
+    font-weight: 700;
+}
+
+.profile-work-pagination .pagination-links a[aria-label] {
+    background: #F5F5F7;
+    color: #625B66;
+    font-size: 15px;
+}
+
+.profile-work-pagination .pagination-links a[aria-label]:hover {
+    background: #FCE7F3;
+    color: #DB2777;
+}
+
+.profile-work-pagination .pagination-links .disabled {
+    background: #F5F5F7;
+    color: #C8C3CA;
+    font-size: 15px;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .profile-work-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .profile-work-pagination .pagination-links {
+        align-self: flex-end;
+    }
+}
+
+
+/* =========================================
+   8. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .profile-content-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+        gap: 15px;
+    }
+
+    .profile-work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   9. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .profile-page {
+        gap: 16px;
+    }
+
+    .profile-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .profile-hero-main {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .profile-avatar-large {
+        width: 78px;
+        height: 78px;
+        font-size: 24px;
+    }
+
+    .profile-name-row h2 {
+        font-size: 18px;
+    }
+
+    .profile-hero-actions {
+        width: 100%;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .profile-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-work-section,
+    .profile-activity-section {
+        padding: 17px;
+    }
+
+    .profile-upload-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-upload-btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .profile-statistics {
+        gap: 10px;
+    }
+
+    .profile-stat-item {
+        gap: 9px;
+        padding: 13px 10px;
+    }
+
+    .profile-stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .profile-stat-item p {
+        font-size: 9px;
+    }
+
+    .profile-stat-item strong {
+        font-size: 12px;
+    }
+
+    .profile-work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-work-image {
+        height: 170px;
+    }
+
+    .profile-section-heading h3 {
+        font-size: 14px;
+    }
+
+    .profile-section-heading p {
+        font-size: 10px;
+    }
+
+    .profile-name-row h2 {
+        font-size: 16px;
+    }
+
+    .profile-bio {
+        font-size: 11px;
+    }
+
+    .profile-activity-heading {
+        gap: 8px;
+    }
+
+    .profile-activity-title h3 {
+        font-size: 14px;
+    }
+
+    .profile-activity-heading > div > p {
+        font-size: 9px;
+    }
+
+    .profile-activity-count {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+
+   .profile-activity-card {
+        padding: 11px;
+    }
+
+    .profile-work-image {
+        height: 190px;
+    }
+
+    .profile-work-body {
+        padding: 15px;
+    }
+
+    .profile-work-card h4 {
+        min-height: auto;
+    }
+
+}
+
+
+/* ==========================================
+   FINAL FIX - STATISTIK MINI SEJAJAR KANAN
+========================================== */
+
+.profile-work-card .profile-work-stats {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+
+    width: 100%;
+    margin: 5px 0 12px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.profile-work-card .profile-work-stat {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    white-space: nowrap;
+}
+
+.profile-work-card .profile-work-stat .stat-icon {
+    color: #EC4899 !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+}
+
+.profile-work-card .profile-work-stat strong {
+    color: #514956 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+.profile-work-card .profile-work-stat small {
+    display: inline !important;
+    color: #99919C !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+}
+
+
+/* ==========================================
+   FINAL REFINEMENT - MINI STATISTIK
+========================================== */
+
+/* Beri jarak sedikit lebih lega dari deskripsi */
+.profile-work-card .profile-work-description {
+    margin-bottom: 20px !important;
+}
+
+
+
+/* ==========================================
+   STATISTIK KARYA PROFIL - SVG ICON
+========================================== */
+
+.profile-work-card .profile-work-stat .stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    font-size: 0 !important;
+    line-height: 1;
+}
+
+.profile-work-card .profile-work-stat .stat-icon svg {
+    display: block;
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profile-work-card .profile-work-stat:nth-child(1) .stat-icon {
+    color: #8B83C8 !important;
+}
+
+.profile-work-card .profile-work-stat:nth-child(2) .stat-icon {
+    color: #EC78A9 !important;
+}
+
+.profile-work-card .profile-work-stat:nth-child(3) .stat-icon {
+    color: #6FA9D8 !important;
+}

@@ -56,4 +56,9 @@ class Proyek extends Model
     {
         return Upload::url($this->thumbnail, 'proyek') ?? asset('img/placeholder.svg');
     }
+
+    public function favorit()
+    {
+        return $this->hasMany(Favorit::class, 'id_proyek', 'id_proyek');
+    }
 }

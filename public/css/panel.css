@@ -32,3 +32,319 @@ body.panel{background:var(--bg)}
   .scrim{position:fixed;inset:0;background:rgba(16,24,40,.4);z-index:45;display:none}
   .scrim.open{display:block}
 }
+
+
+/* ========================================
+   GLOBAL STUDENT TOPBAR
+======================================== */
+
+.student-topbar {
+    width: 100%;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 0 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #F1E8ED;
+    position: relative;
+    z-index: 20;
+}
+
+/* SEARCH */
+
+.topbar-search-wrapper {
+    position: relative;
+    width: min(420px, 100%);
+}
+
+.topbar-search {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 16px;
+    background: #F9FAFB;
+    border: 1px solid #F1E8ED;
+    border-radius: 12px;
+    transition: .2s ease;
+}
+
+.topbar-search:focus-within {
+    background: #FFFFFF;
+    border-color: #F9A8D4;
+    box-shadow: 0 0 0 3px #FCE7F3;
+}
+
+.topbar-search i {
+    color: #9CA3AF;
+    font-size: 14px;
+}
+
+.topbar-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.topbar-search input::placeholder {
+    color: #A1A1AA;
+}
+
+/* SEARCH SUGGESTIONS */
+
+.search-suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    padding: 8px;
+    background: #FFFFFF;
+    border: 1px solid #F1E8ED;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, .08);
+}
+
+.search-suggestions.show {
+    display: block;
+}
+
+.search-suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #4B5563;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.search-suggestion-item:hover {
+    background: #FFF1F7;
+    color: #DB2777;
+}
+
+/* RIGHT ACTIONS */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.notification-wrapper,
+.profile-wrapper {
+    position: relative;
+}
+
+.topbar-icon-button {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #F1E8ED;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #6B7280;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.topbar-icon-button:hover {
+    background: #FFF1F7;
+    color: #DB2777;
+}
+
+.notification-dot {
+    width: 7px;
+    height: 7px;
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    border-radius: 50%;
+    background: #EC4899;
+}
+
+.notification-dot[hidden] {
+    display: none !important;
+}
+
+/* PROFILE */
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0 4px 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.topbar-profile img,
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-text strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-text small {
+    color: #9CA3AF;
+    font-size: 11px;
+}
+
+.topbar-profile > i {
+    margin-left: 5px;
+    color: #9CA3AF;
+    font-size: 10px;
+}
+
+/* DROPDOWNS */
+
+.notification-dropdown,
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 260px;
+    padding: 15px;
+    background: #FFFFFF;
+    border: 1px solid #F1E8ED;
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, .09);
+}
+
+.notification-dropdown.show,
+.profile-dropdown.show {
+    display: block;
+}
+
+.notification-heading {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #374151;
+    font-size: 13px;
+}
+
+.notification-empty {
+    padding: 25px 10px;
+    text-align: center;
+    color: #9CA3AF;
+}
+
+.notification-empty i {
+    font-size: 23px;
+}
+
+.notification-empty p {
+    margin: 9px 0 0;
+    font-size: 12px;
+}
+
+.profile-dropdown-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.profile-dropdown-info strong {
+    color: #374151;
+    font-size: 13px;
+}
+
+.profile-dropdown-info small {
+    color: #9CA3AF;
+    font-size: 11px;
+}
+
+.profile-dropdown > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    color: #4B5563;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.profile-dropdown > a:hover {
+    background: #FFF1F7;
+    color: #DB2777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .student-topbar {
+        gap: 12px;
+    }
+
+    .topbar-search-wrapper {
+        flex: 1;
+        width: auto;
+    }
+
+    .profile-text,
+    .topbar-profile > i {
+        display: none;
+    }
+
+    .topbar-actions {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .student-topbar {
+        min-height: 58px;
+        padding-bottom: 14px;
+    }
+
+    .topbar-search {
+        padding: 0 11px;
+    }
+
+    .topbar-search input {
+        font-size: 11px;
+    }
+}
