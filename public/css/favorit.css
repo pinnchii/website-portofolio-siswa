@@ -1,0 +1,124 @@
+
+/* =====================================
+   HALAMAN KARYA FAVORIT
+   Projects Studio
+===================================== */
+
+
+/* =========================
+   1. TOMBOL HAPUS FAVORIT
+========================= */
+
+.favorite-remove-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 16px;
+    padding: 11px 14px;
+
+    border: 1px solid #FBCFE8;
+    border-radius: 9px;
+
+    background: #FFF1F7;
+    color: #EC4899;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-remove-btn:hover {
+    background: #EC4899;
+    border-color: #EC4899;
+    color: #FFFFFF;
+}
+
+.favorite-remove-btn:active {
+    transform: scale(0.98);
+}
+
+.favorite-remove-btn:focus-visible {
+    outline: 3px solid #FBCFE8;
+    outline-offset: 3px;
+}
+
+/* =========================
+   2. KONDISI KOSONG
+========================= */
+
+.favorite-empty {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 60px 24px;
+    text-align: center;
+
+    background: #FFFFFF;
+    border: 1px solid #FCE7F3;
+    border-radius: 14px;
+}
+
+.favorite-empty h3 {
+    margin: 0 0 9px;
+    color: #1F2937;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.favorite-empty p {
+    margin: 0 0 20px;
+    color: #6B7280;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.favorite-empty a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    background: #EC4899;
+    color: #FFFFFF;
+
+    border-radius: 9px;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.favorite-empty a:hover {
+    background: #DB2777;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   3. RESPONSIVE
+========================= */
+
+@media (max-width: 576px) {
+    .favorite-empty {
+        padding: 42px 18px;
+    }
+
+    .favorite-empty h3 {
+        font-size: 16px;
+    }
+
+    .favorite-empty p {
+        font-size: 13px;
+    }
+
+    .favorite-remove-btn {
+        padding: 10px 12px;
+    }
+}

@@ -1,0 +1,991 @@
+
+/* ==========================================
+   EKSPLORASI KARYA - PROJECTS STUDIO
+   Creative Minimalist Playful
+========================================== */
+
+.explore-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: #252334;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.explore-header {
+    margin-bottom: 25px;
+}
+
+.explore-header h1 {
+    margin: 0 0 7px;
+    color: #292536;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.explore-header p {
+    margin: 0;
+    color: #92909E;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   SEARCH & FILTER
+========================================== */
+
+.explore-filter {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-height: 58px;
+    padding: 6px 8px 6px 17px;
+    margin-bottom: 32px;
+    background: #FFFFFF;
+    border: 1px solid #F0E4EB;
+    border-radius: 50px;
+    box-shadow: 0 3px 12px rgba(85, 48, 69, 0.025);
+}
+
+.explore-search {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 100px;
+    height: 43px;
+}
+
+.search-icon {
+    flex-shrink: 0;
+    margin-right: 10px;
+    color: #A5A0AD;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.explore-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #383343;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.explore-search input::placeholder {
+    color: #AAA6B1;
+}
+
+.explore-search input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.explore-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.explore-filter-controls select {
+    width: auto;
+    max-width: 155px;
+    height: 40px;
+    padding: 0 27px 0 12px;
+    border: none;
+    border-left: 1px solid #F1EAF0;
+    border-radius: 0;
+    outline: none;
+    background-color: #FFFFFF;
+    color: #666171;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.explore-filter-controls select:focus {
+    color: #DB2777;
+    outline: none;
+    box-shadow: none;
+}
+
+.explore-search-button {
+    height: 40px;
+    padding: 0 19px;
+    border: none;
+    border-radius: 30px;
+    background: #EC4899;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.explore-search-button:hover {
+    background: #DB2777;
+    transform: translateY(-1px);
+}
+
+.explore-reset {
+    padding: 0 10px;
+    color: #DB2777;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.explore-reset:hover {
+    color: #BE185D;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.explore-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.explore-section-heading h2 {
+    margin: 0 0 5px;
+    color: #292536;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.explore-section-heading p {
+    margin: 0;
+    color: #A09BA8;
+    font-size: 11px;
+}
+
+.explore-total {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #FFF0F6;
+    color: #DB2777;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.explore-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: 13px;
+    background: #FFFFFF;
+    border: 1px solid #F0E7ED;
+    border-radius: 15px;
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        border-color .22s ease;
+}
+
+.explore-card:hover {
+    transform: translateY(-3px);
+    border-color: #F3C6DC;
+    box-shadow: 0 10px 28px rgba(85, 48, 69, .07);
+}
+
+/* CARD TOP */
+
+.explore-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 25px;
+    margin-bottom: 10px;
+}
+
+.explore-category {
+    display: inline-flex;
+    align-items: center;
+    max-width: 85%;
+    padding: 5px 9px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #FFF0F6;
+    color: #DB2777;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .55px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.explore-detail-link {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border: 1px solid #F1E8EF;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #8C8290;
+    font-size: 15px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.explore-detail-link:hover {
+    border-color: #EC4899;
+    background: #FFF0F6;
+    color: #DB2777;
+}
+
+.explore-detail-link.disabled {
+    opacity: .45;
+}
+
+/* ==========================================
+   THUMBNAIL
+========================================== */
+
+.explore-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #FFF1F7;
+}
+
+.explore-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.explore-card:hover .explore-thumbnail img {
+    transform: scale(1.035);
+}
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.explore-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 13px 2px 2px;
+}
+
+.explore-card-body h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 22px;
+    margin: 0 0 6px;
+    color: #292536;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+}
+
+.explore-description {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 36px;
+    margin: 0 0 12px;
+    color: #96919F;
+    font-size: 11px;
+    line-height: 1.65;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* ==========================================
+   TECHNOLOGY CHIPS
+========================================== */
+
+.explore-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    min-height: 24px;
+    margin-bottom: 12px;
+}
+
+.explore-tech {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 5px 8px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #F3F0FF;
+    color: #7861B4;
+    font-size: 9px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.explore-tech:nth-child(3n + 2) {
+    background: #EAF5FF;
+    color: #3983BB;
+}
+
+.explore-tech:nth-child(3n + 3) {
+    background: #FFF2E8;
+    color: #C27A40;
+}
+
+.explore-tech-more {
+    background: #F5F3F6;
+    color: #827D89;
+}
+
+/* ==========================================
+   OWNER
+========================================== */
+
+.explore-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #F2EDF1;
+}
+
+.explore-owner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.explore-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 10px;
+    font-weight: 750;
+    object-fit: cover;
+}
+
+.explore-owner-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.explore-owner-name {
+    overflow: hidden;
+    max-width: 125px;
+    color: #4B4654;
+    font-size: 10px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.explore-owner-info small {
+    overflow: hidden;
+    color: #A29DA9;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.explore-stats {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 11px;
+}
+
+.explore-stats .explore-stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #898493;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.explore-stat-item svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.explore-stat-item:first-child svg {
+    color: #EC78A9;
+}
+
+.explore-stat-item:nth-child(2) svg {
+    color: #8B83C8;
+}
+
+.explore-stat-item:nth-child(3) svg {
+    color: #6FA9D8;
+}
+
+.explore-stat-item:hover {
+    color: #DB2777;
+}
+
+/* ==========================================
+   FAVORITE BUTTON
+========================================== */
+
+.explore-favorite {
+    margin-top: 12px;
+}
+
+.explore-favorite form {
+    width: 100%;
+}
+
+.favorite-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #F3C5DC;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #DB2777;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.favorite-action-btn:hover,
+.favorite-action-btn.active {
+    border-color: #EC4899;
+    background: #FFF0F6;
+    color: #DB2777;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.explore-empty {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    border: 1px dashed #F0C5D9;
+    border-radius: 14px;
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.explore-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: #FFF0F6;
+    color: #DB2777;
+    font-size: 25px;
+}
+
+.explore-empty h3 {
+    margin: 0 0 7px;
+    color: #292536;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.explore-empty p {
+    margin: 0 0 15px;
+    color: #96919F;
+    font-size: 11px;
+}
+
+.explore-empty a {
+    color: #DB2777;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ==========================================
+   PAGINATION - MENYESUAIKAN PROFIL SAYA
+========================================== */
+
+.explore-pagination-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 68px;
+    margin-top: 27px;
+    padding: 12px 20px;
+    border: 1px solid #F5DDE7;
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.explore-pagination-info {
+    color: #96919F;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.explore-pagination-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.explore-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #77717F;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.explore-page-link:hover {
+    background: #FFF0F6;
+    color: #DB2777;
+}
+
+.explore-page-link.is-active {
+    background: #FCE7F3;
+    color: #DB2777;
+    font-weight: 750;
+}
+
+.explore-page-arrow {
+    background: #F5F5F7;
+    color: #77717F;
+    font-size: 14px;
+}
+
+.explore-page-arrow:hover {
+    background: #FFF0F6;
+    color: #DB2777;
+}
+
+.explore-page-link.is-disabled {
+    background: #F5F5F7;
+    color: #C8C3CA;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ==========================================
+   RESPONSIVE PAGINATION
+========================================== */
+
+@media (max-width: 560px) {
+    .explore-pagination-wrapper {
+        align-items: center;
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .explore-pagination-info {
+        text-align: center;
+    }
+
+    .explore-pagination-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+}
+
+@media (max-width: 760px) {
+    .explore-filter {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 7px;
+        padding: 11px;
+        border-radius: 14px;
+    }
+
+    .explore-search {
+        flex: none;
+        width: 100%;
+        padding: 0 8px;
+        border-bottom: 1px solid #F1EAF0;
+    }
+
+    .explore-filter-controls {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .explore-filter-controls select {
+        flex: 1;
+        max-width: none;
+        min-width: 0;
+        border: 1px solid #F1EAF0;
+        border-radius: 8px;
+    }
+
+    .explore-search-button {
+        flex: 1;
+    }
+
+    .explore-reset {
+        text-align: center;
+    }
+}
+
+@media (max-width: 560px) {
+    .explore-header h1 {
+        font-size: 22px;
+    }
+
+    .explore-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .explore-card {
+        padding: 12px;
+    }
+
+    .explore-section-heading {
+        align-items: flex-start;
+    }
+
+    .explore-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .explore-pagination-wrapper {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .explore-pagination {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explore-card,
+    .explore-thumbnail img,
+    .favorite-action-btn {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   REDESIGN CARD EKSPLORASI KARYA
+   Projects Studio
+========================================== */
+
+/* CARD UTAMA */
+.explore-card {
+    padding: 14px;
+    border: 1px solid #F3E1EA;
+    border-radius: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(100, 50, 75, 0.035);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.explore-card:hover {
+    transform: translateY(-5px);
+    border-color: #F4B8D3;
+    box-shadow: 0 14px 32px rgba(190, 70, 125, 0.10);
+}
+
+/* BAGIAN ATAS CARD */
+.explore-card-top {
+    min-height: 30px;
+    margin-bottom: 12px;
+}
+
+.explore-category {
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: #FFF0F6;
+    color: #DB2777;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .2px;
+}
+
+.explore-detail-link {
+    width: 31px;
+    height: 31px;
+    border: 1px solid #F5DCE8;
+    border-radius: 10px;
+    background: #FFF8FB;
+    color: #DB2777;
+    font-size: 17px;
+}
+
+.explore-detail-link:hover {
+    border-color: #EC4899;
+    background: #EC4899;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* THUMBNAIL */
+.explore-thumbnail {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    background: #FFF0F6;
+}
+
+.explore-thumbnail img {
+    transition: transform .4s ease;
+}
+
+.explore-card:hover .explore-thumbnail img {
+    transform: scale(1.05);
+}
+
+/* INFORMASI KARYA */
+.explore-card-body {
+    padding: 15px 3px 3px;
+}
+
+.explore-card-body h3 {
+    min-height: 24px;
+    margin-bottom: 7px;
+    color: #292536;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    line-height: 1.5;
+}
+
+.explore-description {
+    min-height: 38px;
+    margin-bottom: 14px;
+    color: #898493;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+/* CHIP TEKNOLOGI */
+.explore-tech-list {
+    gap: 6px;
+    min-height: 26px;
+    margin-bottom: 14px;
+}
+
+.explore-tech {
+    padding: 6px 9px;
+    border: 1px solid #EDE7FA;
+    border-radius: 7px;
+    background: #F7F4FF;
+    color: #8066B7;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.explore-tech:nth-child(3n + 2) {
+    border-color: #DCEEFF;
+    background: #F0F7FF;
+    color: #4386BC;
+}
+
+.explore-tech:nth-child(3n + 3) {
+    border-color: #FCE8D8;
+    background: #FFF7EF;
+    color: #C27A40;
+}
+
+/* PEMBUAT DAN STATISTIK */
+.explore-card-footer {
+    padding-top: 13px;
+    border-top: 1px solid #F3EDF1;
+}
+
+.explore-avatar {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px #F5DCE8;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 10px;
+}
+
+.explore-owner-info {
+    gap: 4px;
+}
+
+.explore-owner-name {
+    color: #494352;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.explore-owner-info small {
+    color: #A19BA8;
+    font-size: 9px;
+}
+
+.explore-stats {
+    gap: 8px;
+}
+
+.explore-stats span {
+    color: #96909E;
+    font-size: 10px;
+}
+
+/* TOMBOL FAVORIT */
+.explore-favorite {
+    margin-top: 14px;
+}
+
+.favorite-action-btn {
+    min-height: 39px;
+    padding: 9px 13px;
+    border: 1px solid #F4C7DC;
+    border-radius: 11px;
+    background: #FFF7FA;
+    color: #DB2777;
+    font-size: 11px;
+    font-weight: 750;
+    transition: all .22s ease;
+}
+
+.favorite-action-btn:hover {
+    border-color: #EC4899;
+    background: #FCE7F3;
+    color: #BE185D;
+    transform: translateY(-1px);
+}
+
+.favorite-action-btn.active {
+    border-color: #F3B5D0;
+    background: #FCE7F3;
+    color: #DB2777;
+}
+
+.favorite-action-btn.active:hover {
+    border-color: #EC4899;
+    background: #FBCFE8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 560px) {
+    .explore-card {
+        padding: 13px;
+        border-radius: 18px;
+    }
+
+    .explore-card-body h3 {
+        font-size: 14px;
+    }
+
+    .explore-card-footer {
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explore-card,
+    .explore-thumbnail img,
+    .explore-detail-link,
+    .favorite-action-btn {
+        transition: none;
+    }
+}

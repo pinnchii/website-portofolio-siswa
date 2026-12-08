@@ -1,0 +1,984 @@
+
+/* ==================================================
+   DETAIL EKSPLORASI KARYA
+   Projects Studio
+================================================== */
+
+/* =========================
+   1. PAGE WRAPPER
+========================= */
+
+.detail-explore-page {
+    width: 100%;
+    padding-bottom: 36px;
+    color: #374151;
+}
+
+.detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: #DB2777;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.detail-back-link span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.detail-back-link:hover {
+    color: #BE185D;
+}
+
+
+/* =========================
+   2. TOP LAYOUT
+========================= */
+
+.detail-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+
+/* =========================
+   3. GENERAL CARD
+========================= */
+
+.detail-gallery-card,
+.detail-info-card,
+.detail-content-card {
+    background: #FFFFFF;
+    border: 1px solid #F3DDE7;
+    border-radius: 20px;
+    box-shadow: 0 4px 18px rgba(190, 24, 93, 0.035);
+}
+
+
+/* =========================
+   4. GALLERY CARD
+========================= */
+
+.detail-gallery-card {
+    padding: 18px;
+    min-width: 0;
+}
+
+.detail-gallery-main {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #FFF1F5;
+}
+
+.detail-main-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #FFF8FA;
+    transition: opacity 0.25s ease;
+}
+
+.detail-slide-counter {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 30px;
+    background: rgba(31, 41, 55, 0.72);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================
+   5. GALLERY CAPTION
+========================= */
+
+.detail-gallery-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 19px 2px 17px;
+}
+
+.detail-gallery-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #DB2777;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.detail-gallery-caption h2 {
+    margin: 0;
+    color: #1F2937;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.detail-demo-link {
+    flex-shrink: 0;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #FFF1F5;
+    color: #BE185D;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.detail-demo-link:hover {
+    background: #FCE7F0;
+}
+
+
+/* =========================
+   6. THUMBNAIL GALLERY
+========================= */
+
+.detail-thumbnail-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 3px;
+}
+
+.detail-gallery-arrow {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #F3D5E2;
+    border-radius: 50%;
+    background: #FFF6F9;
+    color: #DB2777;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.detail-gallery-arrow:hover:not(:disabled) {
+    border-color: #EC4899;
+    background: #FCE7F0;
+}
+
+.detail-gallery-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.detail-thumbnail-list {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.detail-thumbnail-list::-webkit-scrollbar {
+    display: none;
+}
+
+.detail-thumbnail {
+    flex: 0 0 105px;
+    width: 105px;
+    height: 70px;
+    padding: 3px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 11px;
+    background: #F9EAF0;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: all 0.2s ease;
+}
+
+.detail-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.detail-thumbnail:hover {
+    opacity: 1;
+}
+
+.detail-thumbnail.active {
+    border-color: #EC4899;
+    opacity: 1;
+    box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.10);
+}
+
+
+/* =========================
+   7. RIGHT INFORMATION COLUMN
+========================= */
+
+.detail-info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.detail-info-card {
+    padding: 19px;
+}
+
+.detail-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+}
+
+.detail-card-heading h3 {
+    margin: 0;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.detail-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    background: #FFF0F5;
+    color: #DB2777;
+    font-size: 16px;
+}
+
+
+/* =========================
+   8. CREATOR CARD
+========================= */
+
+.creator-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.creator-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border: 2px solid #FBCFE0;
+    border-radius: 50%;
+    background: #FCE7F0;
+    color: #BE185D;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.creator-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.creator-information {
+    min-width: 0;
+}
+
+.creator-information h4 {
+    margin: 0 0 5px;
+    color: #1F2937;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.creator-information p {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.creator-information p span {
+    margin: 0 3px;
+    color: #EC4899;
+}
+
+.creator-bio {
+    margin: 15px 0 0;
+    color: #6B7280;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.creator-profile-note {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #FFF5F8;
+    color: #BE185D;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* =========================
+   9. PERFORMANCE CARD
+========================= */
+
+.performance-card .detail-card-heading {
+    margin-bottom: 18px;
+}
+
+.performance-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.performance-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 0 7px;
+    text-align: center;
+}
+
+.performance-item + .performance-item {
+    border-left: 1px solid #F3DDE7;
+}
+
+.performance-item strong {
+    color: #DB2777;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.performance-item span {
+    color: #9CA3AF;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   10. APPRECIATION CARD
+========================= */
+
+.appreciation-card .detail-card-heading {
+    margin-bottom: 13px;
+}
+
+.detail-like-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 43px;
+    border: none;
+    border-radius: 11px;
+    background: #DB2777;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.detail-like-button:hover {
+    background: #BE185D;
+    box-shadow: 0 5px 14px rgba(219, 39, 119, 0.17);
+}
+
+.detail-like-button.liked {
+    border: 1px solid #FBCFE0;
+    background: #FFF0F5;
+    color: #BE185D;
+}
+
+.detail-like-button.liked:hover {
+    background: #FCE7F0;
+}
+
+.appreciation-card > p {
+    margin: 10px 0 0;
+    color: #9CA3AF;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* =========================
+   11. BOTTOM CONTENT CARD
+========================= */
+
+.detail-content-card {
+    margin-top: 22px;
+    overflow: hidden;
+}
+
+.detail-content-tabs {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 0 25px;
+    border-bottom: 1px solid #F3DDE7;
+}
+
+.detail-content-tab {
+    position: relative;
+    padding: 19px 2px;
+    border: none;
+    background: transparent;
+    color: #9CA3AF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.detail-content-tab:hover {
+    color: #DB2777;
+}
+
+.detail-content-tab.active {
+    color: #DB2777;
+}
+
+.detail-content-tab.active::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    border-radius: 5px 5px 0 0;
+    background: #EC4899;
+    content: "";
+}
+
+.detail-tab-panel {
+    padding: 25px;
+}
+
+.detail-tab-panel[hidden] {
+    display: none;
+}
+
+
+/* =========================
+   12. DESCRIPTION
+========================= */
+
+.detail-description-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+    gap: 28px;
+}
+
+.detail-description-main {
+    padding-right: 28px;
+    border-right: 1px solid #F3DDE7;
+}
+
+.detail-topic-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #FFF0F5;
+    color: #BE185D;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.detail-description-main h3,
+.detail-meta-section h3 {
+    margin: 17px 0 11px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.detail-description-text {
+    color: #6B7280;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.detail-description-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.detail-meta-section h3 {
+    margin-top: 0;
+    margin-bottom: 13px;
+}
+
+.detail-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-tech-badge,
+.detail-category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: #FCE7F0;
+    color: #BE185D;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.detail-tech-badge:nth-child(4n + 2) {
+    background: #EAF3FF;
+    color: #2563EB;
+}
+
+.detail-tech-badge:nth-child(4n + 3) {
+    background: #FFF5D9;
+    color: #A16207;
+}
+
+.detail-tech-badge:nth-child(4n + 4) {
+    background: #E7F8EF;
+    color: #15803D;
+}
+
+.detail-meta-empty {
+    color: #9CA3AF;
+    font-size: 11px;
+}
+
+.detail-category-badge {
+    background: #FCE7F0;
+    color: #BE185D;
+}
+
+
+/* =========================
+   13. COMMENTS
+========================= */
+
+.detail-comments-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.detail-comments-heading h3 {
+    margin: 0;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.detail-comments-heading span {
+    color: #9CA3AF;
+    font-size: 11px;
+}
+
+.detail-comment-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-comment-item {
+    display: flex;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #F9EAF0;
+}
+
+.detail-comment-item:first-child {
+    padding-top: 0;
+}
+
+.detail-comment-item:last-child {
+    border-bottom: none;
+}
+
+.detail-comment-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #FCE7F0;
+    color: #BE185D;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.detail-comment-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-comment-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-comment-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+}
+
+.detail-comment-header strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.detail-comment-header time {
+    color: #9CA3AF;
+    font-size: 10px;
+}
+
+.detail-comment-content > p {
+    margin: 0;
+    color: #6B7280;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.detail-comment-empty {
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.detail-comment-empty > span {
+    display: block;
+    margin-bottom: 10px;
+    color: #EC4899;
+    font-size: 30px;
+}
+
+.detail-comment-empty h4 {
+    margin: 0 0 7px;
+    color: #374151;
+    font-size: 13px;
+}
+
+.detail-comment-empty p {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 11px;
+}
+
+/* =========================
+   13A. COMMENT FORM
+========================= */
+
+.detail-explore-page .detail-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 25px;
+    padding: 19px;
+    border: 1px solid #F3DDE7;
+    border-radius: 15px;
+    background: #FFFAFC;
+}
+
+.detail-explore-page .detail-comment-form label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.detail-explore-page .detail-comment-form textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 13px 14px;
+    border: 1px solid #F3DDE7;
+    border-radius: 11px;
+    outline: none;
+    background: #FFFFFF;
+    color: #374151;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.7;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detail-explore-page .detail-comment-form textarea:focus {
+    border-color: #EC4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.10);
+}
+
+.detail-explore-page .detail-comment-form textarea::placeholder {
+    color: #B0A0A8;
+}
+
+.detail-explore-page .detail-comment-submit {
+    align-self: flex-end;
+    min-height: 39px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 10px;
+    background: #DB2777;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.detail-explore-page .detail-comment-submit:hover {
+    background: #BE185D;
+}
+
+.detail-explore-page .detail-comment-note {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.detail-explore-page .detail-comment-error {
+    margin: 0;
+    color: #DC2626;
+    font-size: 11px;
+}
+
+.detail-explore-page .detail-comment-alert {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border: 1px solid #BBF7D0;
+    border-radius: 10px;
+    background: #F0FDF4;
+    color: #15803D;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================
+   14. RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 1050px) {
+
+    .detail-top-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(250px, 1fr);
+        gap: 16px;
+    }
+
+    .detail-gallery-card {
+        padding: 14px;
+    }
+
+    .detail-info-card {
+        padding: 15px;
+    }
+
+    .detail-thumbnail {
+        flex-basis: 85px;
+        width: 85px;
+        height: 60px;
+    }
+
+}
+
+
+/* =========================
+   15. RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 760px) {
+
+    .detail-top-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .detail-gallery-card {
+        padding: 13px;
+    }
+
+    .detail-gallery-main {
+        aspect-ratio: 4 / 3;
+    }
+
+    .detail-info-column {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .detail-info-card {
+        padding: 16px;
+    }
+
+    .detail-content-card {
+        margin-top: 16px;
+    }
+
+    .detail-description-grid {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .detail-description-main {
+        padding-right: 0;
+        padding-bottom: 22px;
+        border-right: none;
+        border-bottom: 1px solid #F3DDE7;
+    }
+
+    .detail-content-tabs {
+        gap: 24px;
+        padding: 0 17px;
+    }
+
+    .detail-tab-panel {
+        padding: 19px 17px;
+    }
+
+}
+
+
+/* =========================
+   16. SMALL MOBILE
+========================= */
+
+@media (max-width: 420px) {
+
+    .detail-back-link {
+        margin-bottom: 16px;
+        font-size: 12px;
+    }
+
+    .detail-gallery-caption {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .detail-gallery-caption h2 {
+        font-size: 16px;
+    }
+
+    .detail-thumbnail-wrapper {
+        gap: 7px;
+    }
+
+    .detail-thumbnail {
+        flex-basis: 68px;
+        width: 68px;
+        height: 52px;
+    }
+
+    .detail-gallery-arrow {
+        width: 29px;
+        height: 29px;
+        font-size: 16px;
+    }
+
+    .performance-item strong {
+        font-size: 16px;
+    }
+
+    .performance-item span {
+        font-size: 9px;
+    }
+
+    .detail-content-tabs {
+        gap: 19px;
+    }
+
+    .detail-content-tab {
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================
+   TOMBOL KEMBALI - DETAIL EKSPLORASI
+========================================== */
+
+.detail-explore-page .detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    width: fit-content;
+    margin-bottom: 20px;
+    padding: 0 17px;
+
+    border: 1px solid #FBCFE0;
+    border-radius: 12px;
+    background: #FFFFFF;
+
+    color: #BE185D;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.detail-explore-page .detail-back-link span {
+    color: #BE185D;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.detail-explore-page .detail-back-link:hover {
+    background: #FFF1F5;
+    border-color: #F9A8D4;
+    color: #BE185D;
+    text-decoration: none;
+}

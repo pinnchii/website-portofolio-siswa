@@ -1,126 +1,268 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Panel Siswa') · Projects Studio</title>
-    <link rel="icon" href="{{ asset('img/logo.png') }}">
+
+    <title>@yield('title') ┬╖ Projects Studio</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/form-panel.css') }}">
-    @stack('head')
-</head>
-<body class="admin-app">
-@php
-    $saya = auth('siswa')->user();
-    $menu = [
-        ['siswa.dashboard', 'siswa.dashboard', 'Dashboard', '<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>'],
-        ['siswa.proyek.index', 'siswa.proyek.index|siswa.proyek.edit', 'Karya Saya', '<path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/>'],
-        ['siswa.proyek.create', 'siswa.proyek.create', 'Tambah Karya', '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'],
-        ['siswa.profil', 'siswa.profil', 'Profil Saya', '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
-    ];
-    $pending = $saya->proyek()->where('status_proyek', 'pending')->count();
-@endphp
 
-<div class="admin-kerangka">
-    {{-- ===================== SIDEBAR ===================== --}}
-    <aside class="admin-sidebar" id="adminSidebar" aria-label="Menu siswa">
-        <a href="{{ route('siswa.dashboard') }}" class="admin-logo">
-            <span class="logo-tanda">P</span>
-            <span>Projects Studio</span>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+
+    <!-- CSS Panel Bersama -->
+    <link rel="stylesheet" href="{{ asset('css/panel.css') }}">
+
+    <!-- CSS Khusus Siswa -->
+    <link rel="stylesheet" href="{{ asset('css/siswa.css') }}">
+
+    {{-- Header bersama untuk seluruh halaman siswa --}}
+    <link rel="stylesheet" href="{{ asset('css/dashboard-header.css') }}">
+
+    {{-- Toast Notifications --}}
+    <link rel="stylesheet" href="{{ asset('css/toast.css') }}">
+
+    @yield('page-styles')
+</head>
+
+<body class="panel siswa-panel">
+
+    <!-- Navbar Mobile -->
+    <div class="topbar-mobile siswa-mobile-header">
+
+        <a class="brand" href="{{ route('siswa.dashboard') }}">
+            <span class="brand-mark">P</span>
+            Projects Studio
         </a>
 
-        <nav class="admin-menu">
-            @foreach ($menu as $m)
-                <a href="{{ route($m[0]) }}" @class(['menu-item', 'aktif' => request()->routeIs(...explode('|', $m[1]))])>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">{!! $m[3] !!}</svg>
-                    <span>{{ $m[2] }}</span>
-                    @if ($m[0] === 'siswa.proyek.index' && $pending)
-                        <span class="menu-angka" title="Karya menunggu persetujuan admin">{{ $pending }}</span>
-                    @endif
-                </a>
-            @endforeach
-        </nav>
+        <button class="btn btn-outline btn-sm" type="button" data-toggle="#sidebar,#scrim" aria-controls="sidebar"
+            aria-expanded="false">
+            Γÿ░
+        </button>
 
-        <div class="admin-sidebar-bawah">
-            <a href="{{ url('/') }}" target="_blank" rel="noopener" class="menu-item">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
-                <span>Lihat Website</span>
-            </a>
-            <form method="POST" action="{{ route('siswa.logout') }}">
-                @csrf
-                <button type="submit" class="menu-item menu-keluar">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-                    <span>Keluar</span>
-                </button>
-            </form>
-        </div>
-    </aside>
-    <div class="admin-tirai" id="adminTirai"></div>
-
-    {{-- ===================== ISI ===================== --}}
-    <div class="admin-isi">
-        <header class="admin-topbar">
-            <button type="button" class="admin-hamburger" id="adminHamburger" aria-label="Buka menu" aria-controls="adminSidebar" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="admin-judul">
-                <h1>@yield('judul', 'Dashboard')</h1>
-                @hasSection('subjudul')<p>@yield('subjudul')</p>@endif
-            </div>
-            <div class="admin-topbar-aksi">
-                <a href="{{ route('siswa.proyek.create') }}" class="tombol-pink" style="padding:9px 18px">+ Karya</a>
-                <a href="{{ route('siswa.profil') }}" class="admin-profil">
-                    <span class="admin-avatar" style="overflow:hidden">
-                        @if ($saya->foto_url)<img src="{{ $saya->foto_url }}" alt="" style="width:100%;height:100%;object-fit:cover">@else{{ $saya->inisial }}@endif
-                    </span>
-                    <span class="admin-profil-teks">
-                        <b>{{ $saya->nama_lengkap }}</b>
-                        <small>{{ $saya->kelas ?: 'Siswa' }}</small>
-                    </span>
-                </a>
-            </div>
-        </header>
-
-        <main class="admin-konten">
-            @if (session('success'))
-                <div class="notif notif-sukses" role="status">{{ session('success') }}</div>
-            @endif
-            @if (session('error'))
-                <div class="notif notif-gagal" role="alert">{{ session('error') }}</div>
-            @endif
-            @if ($errors->any())
-                <div class="notif notif-gagal" role="alert">
-                    <ul>@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
-                </div>
-            @endif
-
-            @yield('content')
-        </main>
     </div>
-</div>
 
-<script src="{{ asset('js/base.js') }}"></script>
-<script>
-    (function () {
-        var sidebar = document.getElementById('adminSidebar');
-        var tirai = document.getElementById('adminTirai');
-        var tombol = document.getElementById('adminHamburger');
-        function atur(buka) {
-            sidebar.classList.toggle('buka', buka);
-            tirai.classList.toggle('buka', buka);
-            tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
-        }
-        tombol.addEventListener('click', function () { atur(!sidebar.classList.contains('buka')); });
-        tirai.addEventListener('click', function () { atur(false); });
-        document.querySelectorAll('.notif-sukses').forEach(function (n) {
-            setTimeout(function () { n.classList.add('hilang'); }, 5000);
-        });
-    })();
-</script>
-@stack('scripts')
+    <!-- Overlay Sidebar Mobile -->
+    <div class="scrim" id="scrim" data-toggle="#sidebar,#scrim">
+    </div>
+
+
+    <div class="panel-shell siswa-shell">
+
+        <!-- SIDEBAR -->
+        @include('siswa.partials.sidebar')
+
+
+        <!-- KONTEN UTAMA -->
+        <main class="main siswa-main">
+
+            @php
+                $siswaLogin = auth('siswa')->user();
+                $namaSiswa = $siswaLogin?->nama_lengkap ?? 'Siswa';
+            @endphp
+
+            {{-- HEADER GLOBAL SISWA --}}
+            <div class="dashboard-heading">
+                <div>
+                    <h1>@yield('page-heading', 'Dashboard')</h1>
+                    <p>@yield('page-description', 'Selamat datang di Projects Studio!')</p>
+                </div>
+
+                {{-- HEADER ACTIONS --}}
+                <div class="dashboard-header-actions">
+
+                    {{-- FORM SEARCH --}}
+                    <form action="{{ route('siswa.dashboard') }}" method="GET" class="dashboard-search-form"
+                        id="searchForm">
+
+                        <button type="button" class="header-icon-btn search-toggle-btn" id="searchToggle"
+                            aria-label="Pencarian" aria-expanded="false" aria-controls="searchInput">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7" />
+                                <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </button>
+
+                        <input type="search" id="searchInput" name="search" placeholder="Cari judul karya..."
+                            value="{{ request('search') }}" aria-label="Cari judul karya">
+
+                        <input type="hidden" name="tahun" value="{{ request('tahun', now()->year) }}">
+
+                    </form>
+
+                    <div class="notification-wrapper">
+                        <button type="button" class="header-icon-btn notification-btn" id="notificationToggle"
+                            aria-label="Notifikasi" aria-expanded="false">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" />
+                                <path d="M10 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                            <span class="notification-dot" id="notificationDot"></span>
+                        </button>
+
+                        {{-- POPUP NOTIFIKASI --}}
+                        <div class="notification-popup" id="notificationPopup">
+
+                            <div class="notification-popup-header">
+                                <div class="notification-heading">
+                                    <span class="notification-heading-icon">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+                                                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                                            <path d="M10 21h4" stroke="currentColor" stroke-width="1.7"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </span>
+
+                                    <h3>Notifikasi</h3>
+                                    <span class="notification-count" id="notificationCount">3 Baru</span>
+                                </div>
+
+                                <button type="button" class="mark-all-read" id="markAllRead">
+                                    Γ£ô <span>Tandai Semua Dibaca</span>
+                                </button>
+                            </div>
+
+                            {{-- FILTER NOTIFIKASI --}}
+                            <div class="notification-tabs">
+                                <button type="button" class="notification-tab active" data-filter="all">Semua</button>
+                                <button type="button" class="notification-tab" data-filter="activity">Aktivitas</button>
+                                <button type="button" class="notification-tab" data-filter="comment">Komentar</button>
+                                <button type="button" class="notification-tab" data-filter="system">Sistem</button>
+                            </div>
+
+                            {{-- DAFTAR NOTIFIKASI --}}
+                            <div class="notification-list" id="notificationList">
+
+                                <div class="notification-item unread" data-category="activity">
+                                    <span class="notification-item-icon pink">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+
+                                    <div class="notification-item-content">
+                                        <div class="notification-item-title">
+                                            <strong>Status karya diperbarui</strong>
+                                            <span class="notification-new">Baru</span>
+                                        </div>
+                                        <p>Karya kamu telah mendapatkan pembaruan status.</p>
+                                        <small>Γù╖ Baru saja</small>
+                                    </div>
+
+                                    <button type="button" class="notification-more" aria-label="Tandai sudah dibaca"
+                                        title="Tandai sudah dibaca">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M5 12.5L10 17L19 7" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="notification-item unread" data-category="comment">
+                                    <span class="notification-item-icon purple">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 5h16v12H9l-5 4V5Z" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linejoin="round" />
+                                            <path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </span>
+
+                                    <div class="notification-item-content">
+                                        <div class="notification-item-title">
+                                            <strong>Komentar baru</strong>
+                                            <span class="notification-new">Baru</span>
+                                        </div>
+                                        <p>Ada komentar baru pada salah satu karya kamu.</p>
+                                        <small>Γù╖ 20 menit yang lalu</small>
+                                    </div>
+
+                                    <button type="button" class="notification-more" aria-label="Tandai sudah dibaca"
+                                        title="Tandai sudah dibaca">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M5 12.5L10 17L19 7" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="notification-item unread" data-category="system">
+                                    <span class="notification-item-icon yellow">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                                            <path d="M12 7v6m0 4h.01" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </span>
+
+                                    <div class="notification-item-content">
+                                        <div class="notification-item-title">
+                                            <strong>Informasi sistem</strong>
+                                            <span class="notification-new">Baru</span>
+                                        </div>
+                                        <p>Pastikan informasi profil dan karya kamu selalu diperbarui.</p>
+                                        <small>Γù╖ 1 jam yang lalu</small>
+                                    </div>
+
+                                    <button type="button" class="notification-more" aria-label="Tandai sudah dibaca"
+                                        title="Tandai sudah dibaca">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M5 12.5L10 17L19 7" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="notification-empty" id="notificationEmpty" hidden>
+                                    Tidak ada notifikasi pada kategori ini.
+                                </div>
+                            </div>
+
+                            <div class="notification-popup-footer">
+                                <span>Lihat Semua Notifikasi <span aria-hidden="true">ΓåÆ</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{{ route('siswa.profil') }}" class="dashboard-profile">
+                        <span class="profile-avatar">
+                            {{ strtoupper(substr($namaSiswa, 0, 1)) }}
+                        </span>
+                        <span class="profile-info">
+                            <strong>{{ str($namaSiswa)->before(' ') }}</strong>
+                            <small>Siswa</small>
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+
+            {{-- FLASH MESSAGE --}}
+            @include('partials.flash')
+
+            {{-- ISI HALAMAN --}}
+            @yield('content')
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript Utama -->
+    <script src="{{ asset('js/base.js') }}"></script>
+    <script src="{{ asset('js/student-topbar.js') }}"></script>
+
 </body>
+
 </html>

@@ -1,0 +1,458 @@
+
+/* ==========================================
+   FORM TAMBAH & EDIT KARYA
+   PROJECTS STUDIO
+========================================== */
+
+.form-proyek-page {
+    width: 100%;
+    max-width: none;
+    padding-bottom: 30px;
+    color: #1F2937;
+}
+
+/* PAGE HEADER */
+
+.form-proyek-page .page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.form-proyek-page .page-head h1 {
+    margin: 0;
+    color: #292432;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.form-proyek-page .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid #F1DCE5;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #DB2777;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.form-proyek-page .btn-outline:hover {
+    background: #FFF5F9;
+    border-color: #EC4899;
+}
+
+/* FORM CARD */
+
+.form-proyek-page {
+    width: 100%;
+    max-width: none;
+}
+
+.form-proyek-page .form-card {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid #F1E5EA;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(90, 45, 65, .035);
+}
+
+/* FIELD */
+
+.form-proyek-page .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.form-proyek-page .field > label,
+.form-proyek-page .field > .label {
+    color: #49414D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-proyek-page .input,
+.form-proyek-page .select,
+.form-proyek-page .textarea {
+    width: 100%;
+    border: 1px solid #EADDE3;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-proyek-page .input,
+.form-proyek-page .select {
+    min-height: 45px;
+    padding: 0 13px;
+}
+
+.form-proyek-page .textarea {
+    min-height: 145px;
+    padding: 12px 13px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-proyek-page .input:focus,
+.form-proyek-page .select:focus,
+.form-proyek-page .textarea:focus {
+    border-color: #EC4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, .09);
+}
+
+.form-proyek-page .input::placeholder,
+.form-proyek-page .textarea::placeholder {
+    color: #AAA3AD;
+}
+
+/* FILE INPUT */
+
+.form-proyek-page input[type="file"] {
+    padding: 10px;
+    background: #FFFBFD;
+    cursor: pointer;
+}
+
+.form-proyek-page input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #FCE7F3;
+    color: #BE185D;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* HELP TEXT */
+
+.form-proyek-page .help {
+    margin: 0;
+    color: #96909A;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* TECHNOLOGY CHECKBOXES */
+
+.form-proyek-page .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-proyek-page .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #F0E2E9;
+    border-radius: 9px;
+    background: #FFFBFD;
+    color: #625563;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.form-proyek-page .check:hover {
+    border-color: #F3A4C8;
+    background: #FFF5F9;
+}
+
+.form-proyek-page .check input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #EC4899;
+    cursor: pointer;
+}
+
+/* THUMBNAIL PREVIEW */
+
+.form-proyek-page .preview {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 210px;
+    margin-top: 5px;
+    border: 1px solid #F1E5EA;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* EXISTING GALLERY */
+
+.form-proyek-page .thumb-sm {
+    width: 55px;
+    height: 42px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+/* ALERT */
+
+.form-proyek-page .alert {
+    margin-bottom: 22px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-proyek-page .alert-error {
+    border: 1px solid #F6D4D4;
+    background: #FFF5F5;
+    color: #C34C4C;
+}
+
+/* GRID */
+
+.form-proyek-page .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* SUBMIT BUTTON */
+
+.form-proyek-page .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #EC4899;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.form-proyek-page .btn-primary:hover {
+    background: #DB2777;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .form-proyek-page .form-card {
+        padding: 22px 18px;
+    }
+
+    .form-proyek-page .page-head h1 {
+        font-size: 20px;
+    }
+
+    .form-proyek-page .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-proyek-page .page-head {
+        align-items: flex-start;
+    }
+
+    .form-proyek-page .page-head h1 {
+        font-size: 18px;
+    }
+
+    .form-proyek-page .form-card {
+        padding: 18px 14px;
+    }
+
+    .form-proyek-page .btn-primary {
+        width: 100%;
+    }
+
+    .form-proyek-page .checks {
+        gap: 8px;
+    }
+}
+
+
+/* ==========================================
+   TECHNOLOGY TAG PICKER
+========================================== */
+
+.form-proyek-page .technology-picker {
+    position: relative;
+    width: 100%;
+}
+
+.form-proyek-page .technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 9px 12px;
+    border: 1px solid #EADDE3;
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: .2s;
+}
+
+.form-proyek-page .technology-tags:focus-within {
+    border-color: #EC4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, .09);
+}
+
+.form-proyek-page .technology-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #FCE7F3;
+    color: #BE185D;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-proyek-page .technology-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(190, 24, 93, .10);
+    color: #BE185D;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.form-proyek-page .technology-remove:hover {
+    background: #FBCFE8;
+}
+
+.form-proyek-page .technology-input {
+    flex: 1;
+    min-width: 130px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #374151;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.form-proyek-page .technology-input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.form-proyek-page .technology-dropdown {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid #F1E5EA;
+    border-radius: 11px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(90, 45, 65, .10);
+}
+
+.form-proyek-page .technology-option {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #49414D;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.form-proyek-page .technology-option:hover {
+    background: #FFF1F7;
+    color: #DB2777;
+}
+
+.form-proyek-page .technology-option[hidden],
+.form-proyek-page .technology-dropdown[hidden],
+.form-proyek-page .technology-empty[hidden] {
+    display: none;
+}
+
+.form-proyek-page .technology-empty {
+    padding: 12px;
+    color: #96909A;
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* ==============================
+   TOMBOL KEMBALI FORM KARYA
+============================== */
+
+.form-page-actions {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.form-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid #FBCFE0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #BE185D;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.form-back-button:hover {
+    background: #FFF1F5;
+    border-color: #F9A8D4;
+    color: #BE185D;
+    transform: translateY(-1px);
+}

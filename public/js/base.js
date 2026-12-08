@@ -27,4 +27,35 @@ document.addEventListener('DOMContentLoaded', function () {
       if (img && input.files[0]) { img.src = URL.createObjectURL(input.files[0]); img.hidden = false; }
     });
   });
+
+  // ==========================================
+  // TOAST NOTIFICATION - PROJECTS STUDIO
+  // ==========================================
+
+  document.querySelectorAll('[data-toast]').forEach(function (toast) {
+    var duration = 5000;
+    var timer;
+
+    function closeToast() {
+      if (!toast.isConnected) return;
+
+      clearTimeout(timer);
+
+      toast.classList.add('toast-hide');
+
+      setTimeout(function () {
+        toast.remove();
+      }, 300);
+    }
+
+    // Tutup otomatis setelah 5 detik
+    timer = setTimeout(closeToast, duration);
+
+    // Tombol close
+    var closeButton = toast.querySelector('.toast-close');
+
+    if (closeButton) {
+      closeButton.addEventListener('click', closeToast);
+    }
+  });
 });
