@@ -1249,3 +1249,1944 @@
 .bintang-admin { color: #f59e0b; letter-spacing: 2px; white-space: nowrap; }
 .nama-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tautan-karya { font-weight: 700; color: var(--pink) !important; }
+
+
+/* DETAIL KOMENTAR */
+.detail-komentar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.detail-komentar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.detail-komentar-header h3,
+.detail-komentar-isi h3 {
+    margin: 0 0 8px;
+}
+
+.detail-komentar-header p {
+    margin: 0;
+}
+
+.detail-komentar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.detail-komentar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px;
+    border: 1px solid #f1dce9;
+    border-radius: 12px;
+    background: #fffafd;
+    overflow-wrap: anywhere;
+}
+
+.detail-komentar-item small {
+    color: #85808a;
+}
+
+.detail-komentar-item strong {
+    color: #332735;
+}
+
+.detail-komentar-isi {
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff5fa;
+    border: 1px solid #f5d8e9;
+}
+
+.detail-komentar-isi p {
+    margin: 12px 0 0;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+    .detail-komentar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   KOMENTAR ADMIN
+   PROJECTS STUDIO - FIGMA DESIGN
+========================================================= */
+
+.admin-app .halaman-komentar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ================= STATISTIK ================= */
+
+.admin-app .komentar-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.admin-app .komentar-stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 19px;
+    background: #fff;
+    border: 1px solid #f5e4ed;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(190, 24, 93, .035);
+    transition: .2s ease;
+}
+
+.admin-app .komentar-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(190, 24, 93, .08);
+}
+
+.admin-app .komentar-stat-card > div:first-child {
+    min-width: 0;
+}
+
+.admin-app .komentar-stat-card span {
+    display: block;
+    margin-bottom: 8px;
+    color: #817783;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-app .komentar-stat-card h2 {
+    margin: 0 0 5px;
+    color: #3b0f22;
+    font-family: var(--font-judul);
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.admin-app .komentar-stat-card small {
+    color: #a29aa2;
+    font-size: 10px;
+}
+
+.admin-app .komentar-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+}
+
+.admin-app .komentar-stat-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-app .komentar-stat-icon.pink {
+    color: #ec4899;
+    background: #fce7f3;
+}
+
+.admin-app .komentar-stat-icon.hijau {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.admin-app .komentar-stat-icon.kuning {
+    color: #d97706;
+    background: #fef3c7;
+}
+
+.admin-app .komentar-stat-icon.ungu {
+    color: #9333ea;
+    background: #f3e8ff;
+}
+
+
+/* ================= KARTU DAFTAR ================= */
+
+.admin-app .komentar-daftar {
+    width: 100%;
+    padding: 23px;
+    border: 1px solid #f3e4ec;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(190, 24, 93, .035);
+}
+
+.admin-app .komentar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.admin-app .komentar-header h2 {
+    margin: 0;
+    color: #3b0f22;
+    font-family: var(--font-judul);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-header p {
+    margin: 5px 0 0;
+    color: #96909a;
+    font-size: 12px;
+}
+
+
+/* ================= PENCARIAN ================= */
+
+.admin-app .komentar-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 250px;
+    height: 39px;
+    padding: 0 13px;
+    border: 1px solid #eee5eb;
+    border-radius: 999px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.admin-app .komentar-search:focus-within {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, .08);
+}
+
+.admin-app .komentar-search svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #99919a;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.admin-app .komentar-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #493b45;
+    font-size: 12px;
+}
+
+.admin-app .komentar-search input::placeholder {
+    color: #aaa2ab;
+}
+
+
+/* ================= ALERT ================= */
+
+.admin-app .komentar-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+    padding: 12px 15px;
+    border: 1px solid #bbf7d0;
+    border-radius: 11px;
+    background: #ecfdf3;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-app .komentar-alert span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #fff;
+}
+
+
+/* ================= FILTER ================= */
+
+.admin-app .komentar-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.admin-app .komentar-filter a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 6px 13px;
+    border: 1px solid #eee5eb;
+    border-radius: 999px;
+    background: #fff;
+    color: #817782;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.admin-app .komentar-filter a:hover {
+    border-color: #f3a7cc;
+    color: #be185d;
+    background: #fff8fb;
+}
+
+.admin-app .komentar-filter a.aktif {
+    border-color: #fbcfe8;
+    background: #fdf2f8;
+    color: #be185d;
+}
+
+.admin-app .komentar-filter i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.admin-app .dot-hijau {
+    background: #22c55e;
+}
+
+.admin-app .dot-kuning {
+    background: #f59e0b;
+}
+
+
+/* ================= TABEL ================= */
+
+.admin-app .komentar-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    border-top: 1px solid #f2e8ee;
+}
+
+.admin-app .komentar-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.admin-app .komentar-table thead th {
+    padding: 14px 12px;
+    background: #fdfafd;
+    border-bottom: 1px solid #f0e7ed;
+    color: #77717b;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-app .komentar-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1ebef;
+    background: #fff;
+    color: #574a55;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.admin-app .komentar-table tbody tr:hover td {
+    background: #fffbfd;
+}
+
+.admin-app .komentar-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-app .komentar-table th:first-child {
+    width: 43%;
+}
+
+.admin-app .komentar-table th:last-child {
+    width: 60px;
+    text-align: center;
+}
+
+
+/* ================= INFORMASI PENGIRIM ================= */
+
+.admin-app .komentar-user {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 250px;
+}
+
+.admin-app .komentar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fce7f3;
+    color: #be185d;
+    font-family: var(--font-judul);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-table tbody tr:nth-child(3n+2) .komentar-avatar {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.admin-app .komentar-table tbody tr:nth-child(3n+3) .komentar-avatar {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.admin-app .komentar-user-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.admin-app .komentar-user-nama {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.admin-app .komentar-user-nama strong {
+    color: #3b2935;
+    font-family: var(--font-judul);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-user-nama span {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f8f1f5;
+    color: #95818d;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.admin-app .komentar-user-detail > small {
+    color: #aaa1aa;
+    font-size: 10px;
+}
+
+.admin-app .komentar-user-detail p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 2px 0;
+    color: #716875;
+    font-size: 11px;
+    line-height: 1.6;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.admin-app .komentar-user-detail time {
+    color: #aaa1aa;
+    font-size: 10px;
+}
+
+
+/* ================= KARYA ================= */
+
+.admin-app .komentar-karya {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 165px;
+}
+
+.admin-app .karya-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: #fce7f3;
+    color: #ec4899;
+}
+
+.admin-app .karya-icon svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-app .komentar-karya > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.admin-app .komentar-karya strong {
+    display: block;
+    overflow: hidden;
+    max-width: 150px;
+    color: #443541;
+    font-size: 11px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-app .komentar-karya small {
+    color: #aaa1aa;
+    font-size: 10px;
+}
+
+.admin-app .komentar-karya:hover strong {
+    color: #ec4899;
+}
+
+
+/* ================= STATUS ================= */
+
+.admin-app .komentar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-app .komentar-status i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.admin-app .komentar-status.tampil {
+    background: #e9f9ef;
+    color: #16834b;
+}
+
+.admin-app .komentar-status.tampil i {
+    background: #22c55e;
+}
+
+.admin-app .komentar-status.disembunyikan {
+    background: #fff5df;
+    color: #bd821a;
+}
+
+.admin-app .komentar-status.disembunyikan i {
+    background: #f59e0b;
+}
+
+
+/* ================= MENU AKSI ================= */
+
+.admin-app .komentar-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.admin-app .komentar-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    list-style: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.admin-app .komentar-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-app .komentar-dropdown summary:hover,
+.admin-app .komentar-dropdown[open] summary {
+    background: #fce7f3;
+}
+
+.admin-app .komentar-dropdown summary svg {
+    width: 18px;
+    height: 18px;
+    fill: #8b7b87;
+    stroke: none;
+}
+
+.admin-app .komentar-dropdown-menu {
+    position: absolute;
+    top: 37px;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    width: 205px;
+    padding: 7px;
+    border: 1px solid #f5e6ee;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(59, 15, 34, .15);
+}
+
+.admin-app .komentar-dropdown-menu a,
+.admin-app .komentar-dropdown-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 38px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #574b55;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.admin-app .komentar-dropdown-menu a:hover,
+.admin-app .komentar-dropdown-menu button:hover {
+    background: #fdf2f8;
+    color: #be185d;
+}
+
+.admin-app .komentar-dropdown-menu form {
+    width: 100%;
+    margin: 0;
+}
+
+.admin-app .komentar-dropdown-menu svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-app .komentar-dropdown-menu button.aksi-hapus {
+    color: #e11d48;
+}
+
+.admin-app .komentar-dropdown-menu button.aksi-hapus:hover {
+    background: #fff1f2;
+}
+
+
+/* ================= DATA KOSONG ================= */
+
+.admin-app .komentar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.admin-app .empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    background: #fce7f3;
+    color: #ec4899;
+}
+
+.admin-app .empty-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+.admin-app .komentar-empty h3 {
+    margin: 0 0 7px;
+    color: #493541;
+    font-family: var(--font-judul);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-empty p {
+    margin: 0;
+    color: #99909a;
+    font-size: 12px;
+}
+
+
+/* ================= FOOTER & PAGINATION ================= */
+
+.admin-app .komentar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 17px;
+    border-top: 1px solid #f5edf2;
+}
+
+.admin-app .komentar-footer > span {
+    color: #99909a;
+    font-size: 11px;
+}
+
+.admin-app .komentar-footer > span strong {
+    color: #51404c;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .admin-app .komentar-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .admin-app .komentar-daftar {
+        padding: 17px;
+    }
+
+    .admin-app .komentar-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-app .komentar-search {
+        width: 100%;
+    }
+
+    .admin-app .komentar-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .admin-app .komentar-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 460px) {
+
+    .admin-app .komentar-statistik {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .admin-app .komentar-stat-card {
+        padding: 15px;
+    }
+
+    .admin-app .komentar-daftar {
+        padding: 14px;
+    }
+
+    .admin-app .komentar-header h2 {
+        font-size: 17px;
+    }
+
+    .admin-app .komentar-filter {
+        gap: 6px;
+    }
+
+    .admin-app .komentar-filter a {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==========================================================
+   PROJECTS STUDIO
+   PROFIL SISWA & DETAIL PROFIL SISWA
+   Design: White / Soft Pink / Minimalist
+========================================================== */
+
+/* ==========================================================
+   1. DAFTAR PROFIL SISWA
+========================================================== */
+
+.halaman-siswa {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ================= STATISTIK ================= */
+
+.siswa-statistik {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.siswa-stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 19px 20px;
+    border: 1px solid #f3e8ef;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(92, 35, 64, .035);
+    transition: .2s ease;
+}
+
+.siswa-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(92, 35, 64, .07);
+}
+
+.siswa-stat-card span {
+    display: block;
+    margin-bottom: 7px;
+    color: #817783;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.siswa-stat-card h2 {
+    margin: 0 0 5px;
+    color: #402536;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.siswa-stat-card small {
+    color: #a49aa3;
+    font-size: 10px;
+}
+
+.siswa-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+}
+
+.siswa-stat-icon i {
+    font-size: 17px;
+}
+
+.siswa-stat-icon.pink {
+    background: #fce7f3;
+    color: #e84393;
+}
+
+.siswa-stat-icon.hijau {
+    background: #e8f8ee;
+    color: #22a35a;
+}
+
+.siswa-stat-icon.kuning {
+    background: #fff5df;
+    color: #d99a28;
+}
+
+/* ================= KARTU DAFTAR ================= */
+
+.siswa-daftar {
+    width: 100%;
+    padding: 23px;
+    border: 1px solid #f2e7ed;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(92, 35, 64, .035);
+}
+
+.siswa-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 21px;
+}
+
+.siswa-header h2 {
+    margin: 0;
+    color: #402536;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.siswa-header p {
+    margin: 5px 0 0;
+    color: #99909a;
+    font-size: 11px;
+}
+
+.siswa-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 0 15px;
+    border: 1px solid #ed5b9d;
+    border-radius: 9px;
+    background: #ed5b9d;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.siswa-tambah:hover {
+    background: #d83e85;
+    border-color: #d83e85;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* ================= ALERT ================= */
+
+.siswa-alert {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    padding: 12px 15px;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ================= TOOLBAR ================= */
+
+.siswa-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.siswa-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 350px;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid #eee5eb;
+    border-radius: 9px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.siswa-search:focus-within {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, .07);
+}
+
+.siswa-search i {
+    color: #a49aa3;
+    font-size: 13px;
+}
+
+.siswa-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #4b3945;
+    font-size: 11px;
+}
+
+.siswa-search input::placeholder {
+    color: #b2aab2;
+}
+
+.siswa-filter {
+    height: 38px;
+    min-width: 135px;
+    padding: 0 12px;
+    border: 1px solid #eee5eb;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #716471;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.siswa-cari-btn {
+    height: 38px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 9px;
+    background: #ed5b9d;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.siswa-cari-btn:hover {
+    background: #d83e85;
+}
+
+.siswa-reset {
+    color: #a15a7c;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ================= GRID SISWA ================= */
+
+.siswa-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.siswa-card {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    min-width: 0;
+    padding: 17px 11px 13px;
+    border: 1px solid #f3e8ef;
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    text-align: center;
+    transition: .22s ease;
+}
+
+.siswa-card:hover {
+    transform: translateY(-4px);
+    border-color: #f3b1d0;
+    box-shadow: 0 9px 24px rgba(204, 63, 127, .10);
+}
+
+/* FOTO SISWA */
+
+.siswa-foto-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 112px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: linear-gradient(
+        145deg,
+        #fff0f6,
+        #fce1ed
+    );
+    overflow: hidden;
+}
+
+.siswa-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 13px rgba(190, 24, 93, .12);
+}
+
+.siswa-foto-inisial {
+    background: #f6b6d1;
+    color: #9d315f;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* NAMA SISWA */
+
+.siswa-card h3 {
+    overflow: hidden;
+    width: 100%;
+    margin: 0 0 6px;
+    color: #44303d;
+    font-size: 12px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.siswa-identitas {
+    margin: 0 0 4px;
+    color: #99909a;
+    font-size: 10px;
+}
+
+.siswa-jurusan {
+    margin: 0 0 10px;
+    color: #c15d91;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* STATUS SISWA */
+
+.siswa-status-wrapper {
+    margin-bottom: 12px;
+}
+
+.siswa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.siswa-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.siswa-badge.aktif {
+    background: #e9f9ef;
+    color: #16834b;
+}
+
+.siswa-badge.aktif i {
+    background: #22c55e;
+}
+
+.siswa-badge.nonaktif {
+    background: #fff3e7;
+    color: #c47b25;
+}
+
+.siswa-badge.nonaktif i {
+    background: #f59e0b;
+}
+
+/* FOOTER KARTU */
+
+.siswa-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    width: 100%;
+    padding-top: 11px;
+    border-top: 1px solid #f4edf1;
+}
+
+.siswa-card-footer span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #9d929b;
+    font-size: 9px;
+}
+
+.siswa-card-footer i {
+    color: #d977a5;
+}
+
+/* ================= EMPTY ================= */
+
+.siswa-empty {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 260px;
+    text-align: center;
+}
+
+.siswa-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: #fce7f3;
+    color: #ec4899;
+    font-size: 23px;
+}
+
+.siswa-empty h3 {
+    margin: 0 0 6px;
+    color: #44303d;
+    font-size: 15px;
+}
+
+.siswa-empty p {
+    color: #99909a;
+    font-size: 11px;
+}
+
+/* ================= PAGINATION ================= */
+
+.siswa-pagination-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #f3eaf0;
+}
+
+.siswa-pagination-wrapper > span {
+    color: #99909a;
+    font-size: 10px;
+}
+
+.siswa-pagination-wrapper > span strong {
+    color: #55404e;
+}
+
+.siswa-pagination-wrapper nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.siswa-pagination-wrapper nav > div:first-child {
+    display: none;
+}
+
+.siswa-pagination-wrapper nav > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.siswa-pagination-wrapper nav a,
+.siswa-pagination-wrapper nav span[aria-current],
+.siswa-pagination-wrapper nav span[aria-disabled] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid #f1e5ec;
+    border-radius: 8px;
+    background: #fff;
+    color: #817783;
+    font-size: 10px;
+}
+
+.siswa-pagination-wrapper nav span[aria-current] span {
+    color: #fff;
+}
+
+.siswa-pagination-wrapper nav span[aria-current] {
+    border-color: #ed5b9d;
+    background: #ed5b9d;
+    color: #fff;
+}
+
+.siswa-pagination-wrapper nav a:hover {
+    border-color: #ed5b9d;
+    color: #ed5b9d;
+}
+
+/* ==========================================================
+   2. DETAIL PROFIL SISWA
+========================================================== */
+
+.halaman-detail-siswa {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.detail-siswa-kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: #bb4b83;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.detail-siswa-kembali:hover {
+    color: #e84393;
+}
+
+/* ================= PROFIL UTAMA ================= */
+
+.detail-profil-card {
+    padding: 22px;
+    border: 1px solid #f2e7ed;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(92, 35, 64, .035);
+}
+
+.detail-profil-identitas {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f2e9ee;
+}
+
+.detail-avatar-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #fce7f3;
+}
+
+.detail-avatar {
+    width: 76px;
+    height: 76px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.detail-avatar-inisial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6b6d1;
+    color: #9d315f;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.detail-profil-nama h2 {
+    margin: 0 0 7px;
+    color: #402536;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.detail-profil-nama p {
+    margin: 0 0 10px;
+    color: #938693;
+    font-size: 11px;
+}
+
+.detail-status {
+    display: flex;
+    align-items: center;
+}
+
+/* ================= IDENTITAS SISWA ================= */
+
+.detail-identitas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px 22px;
+    padding-top: 20px;
+}
+
+.detail-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.detail-info-item span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a397a2;
+    font-size: 10px;
+}
+
+.detail-info-item span i {
+    color: #e477a8;
+}
+
+.detail-info-item strong {
+    overflow-wrap: anywhere;
+    color: #55404e;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* BIO */
+
+.detail-bio {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff8fb;
+}
+
+.detail-bio span {
+    color: #b84d80;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.detail-bio p {
+    margin: 7px 0 0;
+    color: #746675;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ================= STATISTIK DETAIL ================= */
+
+.detail-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.detail-stat-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #f3e8ef;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.detail-stat-item span {
+    color: #928592;
+    font-size: 10px;
+}
+
+.detail-stat-item strong {
+    color: #44283a;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.detail-stat-item > i {
+    position: absolute;
+    top: 17px;
+    right: 16px;
+    color: #e477a8;
+    font-size: 16px;
+}
+
+.detail-stat-item > i.hijau {
+    color: #22a35a;
+}
+
+.detail-stat-item > i.kuning {
+    color: #e5a52b;
+}
+
+.detail-stat-item > i.merah {
+    color: #e45a72;
+}
+
+/* ================= PANEL DETAIL ================= */
+
+.detail-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, .9fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.detail-panel {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid #f2e7ed;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(92, 35, 64, .035);
+}
+
+.detail-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f2e9ee;
+}
+
+.detail-panel-header h3 {
+    margin: 0 0 5px;
+    color: #402536;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.detail-panel-header p {
+    margin: 0;
+    color: #a198a1;
+    font-size: 10px;
+}
+
+.detail-jumlah {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #fce7f3;
+    color: #bd4a80;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* ================= LIST KARYA ================= */
+
+.detail-karya-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-karya-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #f3eaf0;
+    border-radius: 11px;
+    transition: .2s ease;
+}
+
+.detail-karya-card:hover {
+    border-color: #f2b5d1;
+    background: #fffbfd;
+}
+
+.detail-karya-thumbnail {
+    flex-shrink: 0;
+    width: 65px;
+    height: 62px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #fce7f3;
+}
+
+.detail-karya-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-karya-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-karya-info h4 {
+    overflow: hidden;
+    margin: 0 0 5px;
+    color: #473241;
+    font-size: 11px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.detail-karya-kategori {
+    display: block;
+    margin-bottom: 7px;
+    color: #bb6390;
+    font-size: 9px;
+}
+
+.detail-karya-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.detail-karya-meta span {
+    color: #a196a1;
+    font-size: 9px;
+}
+
+.detail-karya-meta i {
+    color: #dc80aa;
+}
+
+.detail-teknologi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.detail-teknologi span {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #f8f0f5;
+    color: #967486;
+    font-size: 8px;
+}
+
+.detail-karya-status {
+    flex-shrink: 0;
+}
+
+.status-karya {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-karya.disetujui {
+    background: #e9f9ef;
+    color: #16834b;
+}
+
+.status-karya.pending {
+    background: #fff5df;
+    color: #bd821a;
+}
+
+.status-karya.ditolak {
+    background: #fff0f1;
+    color: #dc455d;
+}
+
+/* ================= KOMENTAR DETAIL ================= */
+
+.detail-komentar-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-komentar-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3eaf0;
+}
+
+.detail-komentar-item:first-child {
+    padding-top: 0;
+}
+
+.detail-komentar-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.detail-komentar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    background: #fce7f3;
+    color: #d65a96;
+    font-size: 13px;
+}
+
+.detail-komentar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-komentar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.detail-komentar-header strong {
+    overflow: hidden;
+    color: #493441;
+    font-size: 10px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.komentar-label {
+    flex-shrink: 0;
+    padding: 3px 6px;
+    border-radius: 999px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.komentar-label.tampil {
+    background: #e9f9ef;
+    color: #16834b;
+}
+
+.komentar-label.pending {
+    background: #fff5df;
+    color: #bd821a;
+}
+
+.komentar-label.ditolak {
+    background: #fff0f1;
+    color: #dc455d;
+}
+
+.detail-komentar-info p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 7px 0;
+    color: #756a75;
+    font-size: 10px;
+    line-height: 1.6;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.detail-komentar-info small {
+    display: block;
+    overflow: hidden;
+    margin-bottom: 5px;
+    color: #bd6290;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.detail-komentar-info time {
+    color: #aaa0aa;
+    font-size: 9px;
+}
+
+/* ================= KOSONG ================= */
+
+.detail-kosong {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 160px;
+    color: #a99ca7;
+    text-align: center;
+}
+
+.detail-kosong i {
+    margin-bottom: 10px;
+    color: #e5a1c2;
+    font-size: 27px;
+}
+
+.detail-kosong p {
+    font-size: 10px;
+}
+
+/* ==========================================================
+   3. RESPONSIVE
+========================================================== */
+
+@media (max-width: 1100px) {
+
+    .siswa-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .detail-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .siswa-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .siswa-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-identitas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .siswa-daftar {
+        padding: 15px;
+    }
+
+    .siswa-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .siswa-toolbar {
+        align-items: stretch;
+    }
+
+    .siswa-search {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .siswa-filter {
+        flex: 1;
+    }
+
+    .siswa-grid {
+        gap: 10px;
+    }
+
+    .siswa-card {
+        padding: 12px 8px;
+    }
+
+    .siswa-foto-wrapper {
+        height: 95px;
+    }
+
+    .detail-profil-card {
+        padding: 15px;
+    }
+
+    .detail-profil-identitas {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .detail-avatar-wrapper {
+        width: 67px;
+        height: 67px;
+    }
+
+    .detail-avatar {
+        width: 59px;
+        height: 59px;
+    }
+
+    .detail-profil-nama h2 {
+        font-size: 16px;
+    }
+
+    .detail-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-panel {
+        padding: 14px;
+    }
+
+    .detail-karya-card {
+        flex-wrap: wrap;
+    }
+
+    .detail-karya-status {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .siswa-statistik {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-identitas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .siswa-pagination-wrapper {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

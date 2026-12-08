@@ -141,7 +141,7 @@ class ProyekController extends Controller
             ),
             'link_demo'        => $data['link_demo'] ?? null,
             'link_source_code' => $data['link_source_code'] ?? null,
-            'status_proyek'    => 'pending',
+            'status_proyek'    => \App\Support\Pengaturan::aktif('moderasi_karya') ? 'pending' : 'disetujui',
             'tanggal_upload'   => now(),
         ]);
 
@@ -186,7 +186,7 @@ class ProyekController extends Controller
             'deskripsi'            => $data['deskripsi'],
             'link_demo'            => $data['link_demo'] ?? null,
             'link_source_code'     => $data['link_source_code'] ?? null,
-            'status_proyek'        => 'pending',
+            'status_proyek'        => \App\Support\Pengaturan::aktif('moderasi_karya') ? 'pending' : 'disetujui',
             'id_admin_verifikator' => null,
             'catatan_verifikasi'   => null,
         ];

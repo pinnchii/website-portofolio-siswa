@@ -6,8 +6,7 @@
 @php
     $status = [
         'tampil'  => ['Tampil', 'status-hijau'],
-        'pending' => ['Menunggu', 'status-kuning'],
-        'ditolak' => ['Ditolak', 'status-merah'],
+        'disembunyikan' => ['Disembunyikan', 'status-kuning'],
     ];
     $aktif = request('status', '');
 @endphp

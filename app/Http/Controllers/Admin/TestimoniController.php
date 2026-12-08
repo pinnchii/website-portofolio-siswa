@@ -21,7 +21,7 @@ public function toggle($id)
     $t = Testimoni::findOrFail($id);
 
     $statusBaru = $t->status === 'tampil'
-        ? 'pending'
+        ? 'disembunyikan'
         : 'tampil';
 
     $t->update(['status' => $statusBaru]);

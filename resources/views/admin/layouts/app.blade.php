@@ -11,6 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin-dasbor.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/form-panel.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-karya.css') }}">
     @stack('head')
 </head>
 <body class="admin-app">
@@ -42,21 +44,21 @@
     ];
     $notif = collect();
 
-    \App\Models\Proyek::with('siswa')->where('status_proyek', 'pending')->latest('tanggal_upload')->take(3)->get()
+    \App\Support\Pengaturan::aktif('notif_karya_baru') && \App\Models\Proyek::with('siswa')->where('status_proyek', 'pending')->latest('tanggal_upload')->take(3)->get()
         ->each(fn ($p) => $notif->push([
             'id' => 'p' . $p->id_proyek, 'jenis' => 'aktivitas', 'ikon' => 'unggah', 'judul' => 'Karya baru diunggah',
             'teks' => '“' . \Illuminate\Support\Str::limit($p->judul_proyek, 38) . '” oleh ' . ($p->siswa->nama_lengkap ?? 'siswa'),
             'waktu' => $p->tanggal_upload, 'url' => route('admin.proyek.show', $p->id_proyek),
         ]));
 
-    \App\Models\Komentar::with(['proyek', 'siswa'])->where('status', 'pending')->latest('tanggal_komentar')->take(3)->get()
+    \App\Models\Komentar::with(['proyek', 'siswa'])->where('status', 'disembunyikan')->latest('tanggal_komentar')->take(3)->get()
         ->each(fn ($k) => $notif->push([
-            'id' => 'k' . $k->id_komentar, 'jenis' => 'komentar', 'ikon' => 'komentar', 'judul' => 'Komentar baru',
+            'id' => 'k' . $k->id_komentar, 'jenis' => 'komentar', 'ikon' => 'komentar', 'judul' => 'Komentar menunggu moderasi',
             'teks' => $k->penulis . ' menulis pada karya “' . \Illuminate\Support\Str::limit($k->proyek->judul_proyek ?? 'karya', 28) . '”',
             'waktu' => $k->tanggal_komentar, 'url' => route('admin.komentar.index'),
         ]));
 
-    \App\Models\Testimoni::where('status', 'pending')->latest('tanggal')->take(2)->get()
+    \App\Models\Testimoni::where('status', 'disembunyikan')->latest('tanggal')->take(2)->get()
         ->each(fn ($t) => $notif->push([
             'id' => 't' . $t->id_testimoni, 'jenis' => 'komentar', 'ikon' => 'bintang', 'judul' => 'Testimoni menunggu persetujuan',
             'teks' => 'Dari ' . $t->nama, 'waktu' => $t->tanggal, 'url' => route('admin.testimoni.index'),
@@ -186,7 +188,7 @@
 
                 {{-- ---------- PROFIL ---------- --}}
                 <a href="{{ route('admin.pengaturan') }}" class="admin-profil" aria-label="Pengaturan akun">
-                    <span class="admin-avatar">{{ $inisialAdmin }}</span>
+                    <span class="admin-avatar" style="overflow:hidden">@if ($admin?->foto_url)<img src="{{ $admin->foto_url }}" alt="" style="width:100%;height:100%;object-fit:cover">@else{{ $inisialAdmin }}@endif</span>
                     <span class="admin-profil-teks">
                         <b>{{ $namaAdmin }}</b>
                         <small>{{ ucfirst($admin?->role ?? 'Admin') }}</small>
@@ -331,6 +333,28 @@
             });
         });
         segarkanNotif();
+
+        /* ---------- Modal umum: [data-modal-buka="#id"], [data-tutup], overlay, Esc ---------- */
+        window.bukaModalAdmin = function (m) {
+            if (!m) return;
+            m.hidden = false; document.body.classList.add('modal-buka');
+            var f = m.querySelector('textarea, input:not([type=hidden]):not([disabled]), select, button:not([data-tutup])');
+            if (f) setTimeout(function () { f.focus(); }, 60);
+        };
+        function tutupModalAdmin(m) {
+            m.hidden = true;
+            if (!document.querySelector('.modal-latar:not([hidden])')) document.body.classList.remove('modal-buka');
+        }
+        $$('[data-modal-buka]').forEach(function (b) {
+            b.addEventListener('click', function () { window.bukaModalAdmin(document.querySelector(b.dataset.modalBuka)); });
+        });
+        $$('.modal-latar').forEach(function (m) {
+            m.addEventListener('mousedown', function (e) { if (e.target === m) tutupModalAdmin(m); });
+            $$('[data-tutup]', m).forEach(function (b) { b.addEventListener('click', function () { tutupModalAdmin(m); }); });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') $$('.modal-latar:not([hidden])').forEach(tutupModalAdmin);
+        });
 
         /* ---------- Klik di luar / tombol Esc / pintasan "/" ---------- */
         document.addEventListener('click', function (e) {

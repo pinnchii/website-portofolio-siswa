@@ -1,0 +1,1 @@
+Taruh gambar kategori di sini dengan nama sesuai nama kategori, mis. web-app.png, mobile-app.png, game.png (opsional; bisa juga diunggah lewat form Tambah/Edit Kategori).

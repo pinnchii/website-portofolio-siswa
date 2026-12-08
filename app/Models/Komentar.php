@@ -32,4 +32,10 @@ class Komentar extends Model
     {
         return $this->siswa?->nama_lengkap ?? $this->nama_pengunjung ?? 'Pengunjung';
     }
+
+    // Komentar yang ditulis admin dari halaman detail karya
+    public function getDariAdminAttribute(): bool
+    {
+        return $this->email_pengunjung === 'admin@internal';
+    }
 }

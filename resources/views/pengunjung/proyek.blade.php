@@ -130,7 +130,10 @@
 
                     {{-- Panel komentar --}}
                     <div class="tab-panel" id="panel-komentar" role="tabpanel" aria-labelledby="tab-komentar" @if ($tabAwal !== 'komentar') hidden @endif>
-                        <div class="ajak-komentar">
+                        @unless (\App\Support\Pengaturan::aktif('izinkan_komentar'))
+                            <p class="komentar-nonaktif">Komentar untuk karya ini sedang dinonaktifkan oleh admin.</p>
+                        @endunless
+                        <div class="ajak-komentar" @unless (\App\Support\Pengaturan::aktif('izinkan_komentar')) style="display:none" @endunless>
                             <span class="ajak-ikon">
                                 <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
                             </span>
@@ -150,7 +153,7 @@
                             </div>
                         @endif
 
-                        <form class="form-komentar" id="formKomentar" method="POST" action="{{ route('komentar.store', $proyek) }}" @unless ($errors->any()) hidden @endunless>
+                        <form class="form-komentar" id="formKomentar" @unless (\App\Support\Pengaturan::aktif('izinkan_komentar')) style="display:none" @endunless method="POST" action="{{ route('komentar.store', $proyek) }}" @unless ($errors->any()) hidden @endunless>
                             @csrf
                             @if (! $sudahLogin)
                                 <div class="form-baris">

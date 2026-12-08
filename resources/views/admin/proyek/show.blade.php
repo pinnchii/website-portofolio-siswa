@@ -1,250 +1,285 @@
 @extends('admin.layouts.app')
-@section('title', $proyek->judul_proyek)
+@section('title', 'Detail Karya Siswa')
 @section('judul', 'Detail Karya Siswa')
-@section('subjudul', 'Melihat dan memeriksa detail karya yang telah diunggah oleh siswa.')
+@section('subjudul', 'Periksa karya, atur moderasi, dan kelola komentar.')
 
 @php
-    $siswa = $proyek->siswa;
-    $angka = fn ($x) => number_format((int) $x, 0, ',', '.');
-    $gambar = collect([['url' => $proyek->thumbnail_url, 'ket' => 'Tampilan utama karya']])
-        ->concat($proyek->galeri->map(fn ($g, $i) => ['url' => $g->url, 'ket' => $g->keterangan ?: 'Gambar pendukung ' . ($i + 1)]))
-        ->values();
-    $status = [
-        'disetujui' => ['Disetujui', 'status-hijau'],
-        'pending'   => ['Menunggu Verifikasi', 'status-kuning'],
-        'ditolak'   => ['Ditolak', 'status-merah'],
-    ][$proyek->status_proyek] ?? [ucfirst($proyek->status_proyek), 'status-kuning'];
-    $inisial = fn (?string $nama) => strtoupper(collect(preg_split('/\s+/', trim($nama ?? '')))->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode(''));
-    $tabAwal = request('tab') === 'komentar' || session('tab') === 'komentar' ? 'komentar' : 'deskripsi';
+    $statusKarya = [
+        'disetujui' => ['Dipublikasikan', 'st-hijau'],
+        'pending'   => ['Menunggu review', 'st-kuning'],
+        'ditolak'   => ['Ditolak', 'st-merah'],
+    ][$proyek->status_proyek] ?? ['Menunggu review', 'st-kuning'];
+    $warna = $proyek->kategori->warna_tema ?? '#ec4899';
+    $namaSiswa = $proyek->siswa->nama_lengkap ?? 'Siswa';
+    $inisialAdmin = auth('admin')->user()?->inisial ?? 'AD';
+    $jumlahKomentar = $komentar->count();
+    $bukaKomentar = $errors->has('isi_komentar') || str_contains((string) session('success'), 'omentar');
+    $tgl = fn ($t) => $t?->translatedFormat('d M Y, H:i') ?? '-';
 @endphp
 
 @section('content')
-    {{-- ===================== STRIP INFO SISWA ===================== --}}
-    <section class="strip-info">
-        @if ($siswa)
-            <div class="strip-siswa">
-                <span class="avatar-sedang">
-                    @if ($siswa->foto_url)<img src="{{ $siswa->foto_url }}" alt="">@else{{ $siswa->inisial }}@endif
-                </span>
+    {{-- ---------- Info siswa ---------- --}}
+    <div class="dk-info muncul">
+        <div class="dk-siswa">
+            <i class="kk-avatar besar">{{ $proyek->siswa?->inisial ?? 'S' }}</i>
+            <div>
+                <small>INFORMASI SISWA</small>
+                <b>{{ $namaSiswa }} · <span class="teks-pink">{{ $proyek->siswa->kelas ?? '-' }}</span></b>
+            </div>
+        </div>
+        <span class="dk-tgl">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            Diajukan: <b>{{ $proyek->tanggal_upload?->translatedFormat('d M Y') }}</b>
+        </span>
+    </div>
+
+    <div class="dk-grid">
+        {{-- ---------- Galeri gambar ---------- --}}
+        <section class="kartu-admin muncul" style="--d:1" id="dkGaleri">
+            @if ($gambar->isEmpty())
+                <div class="dk-utama"><span class="kosong">Karya ini belum punya gambar.</span></div>
+            @else
+                <div class="dk-utama">
+                    <img id="dkUtama" src="{{ $gambar[0]['url'] }}" alt="Gambar karya {{ $proyek->judul_proyek }}">
+                    <span class="dk-hitung" id="dkHitung">1 / {{ $gambar->count() }}</span>
+                </div>
+                <p class="dk-ket" id="dkKet">{{ $gambar[0]['ket'] }}</p>
+                <div class="dk-thumbs">
+                    <button type="button" class="dk-nav" id="dkPrev" aria-label="Gambar sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <div class="dk-thumb-list">
+                        @foreach ($gambar as $i => $g)
+                            <button type="button" class="dk-thumb @if ($i === 0) aktif @endif" data-i="{{ $i }}" data-url="{{ $g['url'] }}" data-ket="{{ $g['ket'] }}" aria-label="Gambar {{ $i + 1 }}">
+                                <img src="{{ $g['url'] }}" alt="" loading="lazy">
+                            </button>
+                        @endforeach
+                    </div>
+                    <button type="button" class="dk-nav" id="dkNext" aria-label="Gambar berikutnya"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+            @endif
+        </section>
+
+        {{-- ---------- Kolom kanan ---------- --}}
+        <div class="dk-kolom">
+            <section class="kartu-admin muncul" style="--d:2">
+                <h3 class="dk-judul-kartu">Performa Karya</h3>
+                <div class="dk-mini">
+                    <div><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><b>{{ number_format($proyek->jumlah_view, 0, ',', '.') }}</b><small>Dilihat</small></div>
+                    <div><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><b>{{ $proyek->teknologi->count() }}</b><small>Teknologi</small></div>
+                    <div><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>{{ $jumlahKomentar }}</b><small>Komentar</small></div>
+                </div>
+            </section>
+
+            <section class="kartu-admin muncul" style="--d:3">
+                <h3 class="dk-judul-kartu">Riwayat Waktu</h3>
+                <ul class="dk-riwayat">
+                    <li><span><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Terakhir diperbarui</span><b>{{ $tgl($proyek->updated_at ?? $proyek->tanggal_upload) }}</b></li>
+                    <li><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Diajukan</span><b>{{ $tgl($proyek->tanggal_upload) }}</b></li>
+                    <li><span><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Status Review</span><b><span class="pill-status {{ $statusKarya[1] }}"><i></i>{{ $statusKarya[0] }}</span></b></li>
+                    @if ($proyek->verifikator)
+                        <li><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Ditinjau oleh</span><b>{{ $proyek->verifikator->nama_lengkap }}</b></li>
+                    @endif
+                </ul>
+                @if ($proyek->catatan_verifikasi)
+                    <p class="dk-catatan"><b>Catatan review:</b> {{ $proyek->catatan_verifikasi }}</p>
+                @endif
+            </section>
+
+            <section class="kartu-admin muncul" style="--d:4">
+                <h3 class="dk-judul-kartu">Moderasi Karya</h3>
+                <div class="dk-moderasi">
+                    @if ($proyek->status_proyek !== 'disetujui')
+                        <form method="POST" action="{{ route('admin.proyek.verifikasi', $proyek->id_proyek) }}">
+                            @csrf <input type="hidden" name="status_proyek" value="disetujui">
+                            <button type="submit" class="tombol-pink penuh-lebar"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Setujui Karya</button>
+                        </form>
+                    @endif
+                    @if ($proyek->status_proyek !== 'ditolak')
+                        <button type="button" class="tombol-garis merah penuh-lebar" data-modal-buka="#modalTolak"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>Tolak Karya</button>
+                    @endif
+                    @if ($proyek->status_proyek !== 'pending')
+                        <form method="POST" action="{{ route('admin.proyek.verifikasi', $proyek->id_proyek) }}">
+                            @csrf <input type="hidden" name="status_proyek" value="pending">
+                            <button type="submit" class="tombol-garis penuh-lebar">Kembalikan ke Review</button>
+                        </form>
+                    @endif
+                    <button type="button" class="tautan-bahaya" data-modal-buka="#modalHapus">Hapus Karya</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    {{-- ---------- Deskripsi & Komentar ---------- --}}
+    <section class="kartu-admin muncul" style="--d:5" id="komentar">
+        <div class="dk-tab" role="tablist">
+            <button type="button" role="tab" data-tab="deskripsi" class="@unless ($bukaKomentar) aktif @endunless">Deskripsi</button>
+            <button type="button" role="tab" data-tab="komentar" class="@if ($bukaKomentar) aktif @endif">Komentar ({{ $jumlahKomentar }})</button>
+        </div>
+
+        <div class="dk-panel" id="panel-deskripsi" @if ($bukaKomentar) hidden @endif>
+            <div class="dk-desk">
                 <div>
-                    <small>Informasi Siswa</small>
-                    <b>{{ $siswa->nama_lengkap }}</b>
-                    <span>{{ collect([$siswa->kelas, $siswa->jurusan])->filter()->implode(' • ') }}</span>
+                    <span class="chip-pink">{{ $proyek->judul_proyek }}</span>
+                    <h3>Tentang Karya</h3>
+                    <p>{{ $proyek->deskripsi }}</p>
+                    @if ($proyek->link_demo || $proyek->link_source_code)
+                        <div class="dk-link">
+                            @if ($proyek->link_demo)<a class="tombol-garis" href="{{ $proyek->link_demo }}" target="_blank" rel="noopener noreferrer">Buka Demo</a>@endif
+                            @if ($proyek->link_source_code)<a class="tombol-garis" href="{{ $proyek->link_source_code }}" target="_blank" rel="noopener noreferrer">Kode Sumber</a>@endif
+                        </div>
+                    @endif
+                </div>
+                <div class="dk-samping">
+                    <div>
+                        <h4>Teknologi yang Digunakan</h4>
+                        <div class="chip-daftar">
+                            @forelse ($proyek->teknologi as $t)<span class="chip-pink">{{ $t->nama_teknologi }}</span>@empty<span class="bantuan">Belum diisi.</span>@endforelse
+                        </div>
+                    </div>
+                    <div>
+                        <h4>Kategori Karya</h4>
+                        <div class="chip-daftar"><a class="chip-pink chip-biru" href="{{ $proyek->kategori ? route('admin.kategori.show', $proyek->id_kategori) : '#' }}">{{ $proyek->kategori->nama_kategori ?? '-' }}</a></div>
+                    </div>
                 </div>
             </div>
-        @endif
-        <div class="strip-kanan">
-            <span class="status {{ $status[1] }}">{{ $status[0] }}</span>
-            @if ($proyek->tanggal_upload)
-                <span class="strip-tanggal">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-                    Diunggah: {{ $proyek->tanggal_upload->translatedFormat('d M Y') }}
-                </span>
+        </div>
+
+        <div class="dk-panel" id="panel-komentar" @unless ($bukaKomentar) hidden @endunless>
+            <form class="dk-kform" method="POST" action="{{ route('admin.proyek.komentar', $proyek->id_proyek) }}">
+                @csrf
+                <div class="dk-kform-baris">
+                    <i class="kk-avatar besar">{{ $inisialAdmin }}</i>
+                    <textarea name="isi_komentar" required minlength="3" maxlength="1000" placeholder="Tulis balasan atau catatan pengulas...">{{ old('isi_komentar') }}</textarea>
+                </div>
+                <div class="dk-kform-kaki">
+                    <span>Menampilkan <b id="kTampil">{{ min(5, $jumlahKomentar) }}</b> dari {{ $jumlahKomentar }} komentar terbaru</span>
+                    <button type="submit" class="tombol-pink">Kirim Komentar</button>
+                </div>
+            </form>
+
+            @if ($komentar->isEmpty())
+                <p class="kosong">Belum ada komentar pada karya ini.</p>
+            @else
+                <ul class="dk-klist" id="kList">
+                    @foreach ($komentar as $k)
+                        @php $penulisKarya = $k->id_siswa && $k->id_siswa === $proyek->id_siswa; @endphp
+                        <li class="dk-k @if ($k->status !== 'tampil') tersembunyi @endif" @if ($loop->index >= 5) hidden @endif>
+                            <i class="kk-avatar besar">{{ strtoupper(mb_substr($k->penulis, 0, 1) . mb_substr(strstr($k->penulis, ' ') ?: '', 1, 1)) }}</i>
+                            <div class="dk-k-isi">
+                                <div class="dk-k-kepala">
+                                    <b>{{ $k->penulis }}</b>
+                                    @if ($k->dari_admin)<span class="lencana">Admin</span>
+                                    @elseif ($penulisKarya)<span class="lencana">Penulis</span>
+                                    @elseif ($k->id_siswa)<span class="lencana biru">Siswa{{ $k->siswa?->kelas ? ' · ' . $k->siswa->kelas : '' }}</span>
+                                    @else<span class="lencana kuning">Pengunjung</span>@endif
+                                    @if ($k->status !== 'tampil')<span class="lencana kuning">Disembunyikan</span>@endif
+                                    <small>{{ $k->tanggal_komentar?->diffForHumans() }}</small>
+                                </div>
+                                <p>{{ $k->isi_komentar }}</p>
+                                <div class="dk-k-aksi">
+                                    <form method="POST" action="{{ route('admin.komentar.toggle', $k->id_komentar) }}">
+                                        @csrf @method('PATCH')
+                                        <button type="submit" class="tombol-kecil">{{ $k->status === 'tampil' ? 'Sembunyikan' : 'Tampilkan' }}</button>
+                                    </form>
+                                    <form method="POST" action="{{ route('admin.komentar.destroy', $k->id_komentar) }}" onsubmit="return confirm('Hapus komentar ini secara permanen?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="tombol-kecil merah">Hapus</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+                @if ($jumlahKomentar > 5)
+                    <button type="button" class="tombol-garis dk-lagi" id="kLagi">Muat komentar lainnya</button>
+                @endif
             @endif
         </div>
     </section>
 
-    <div class="grid-detail-admin">
-        {{-- ===================== KIRI ===================== --}}
-        <div class="kolom-kiri">
-            <section class="kartu-admin carousel">
-                <h2 class="judul-karya">{{ $proyek->judul_proyek }}</h2>
-                <div class="carousel-layar">
-                    <a href="{{ $gambar[0]['url'] }}" target="_blank" rel="noopener" id="tautanUtama" aria-label="Buka gambar ukuran penuh">
-                        <img src="{{ $gambar[0]['url'] }}" alt="{{ $gambar[0]['ket'] }}" id="gambarUtama">
-                    </a>
-                    <span class="carousel-hitung" id="hitungGambar">1 / {{ $gambar->count() }}</span>
+    <a class="link-kembali" href="{{ route('admin.proyek.index') }}"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Kembali ke Karya Siswa</a>
+
+    {{-- ---------- Modal: Tolak karya ---------- --}}
+    <div class="modal-latar" id="modalTolak" hidden>
+        <form class="modal" method="POST" action="{{ route('admin.proyek.verifikasi', $proyek->id_proyek) }}" role="dialog" aria-modal="true" aria-labelledby="tolakJudul">
+            @csrf <input type="hidden" name="status_proyek" value="ditolak">
+            <div class="modal-kepala">
+                <span class="modal-ikon merah"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span>
+                <div><h3 id="tolakJudul">Tolak Karya</h3><p>Tulis alasan agar siswa tahu apa yang perlu diperbaiki.</p></div>
+                <button type="button" class="modal-tutup" data-tutup aria-label="Tutup">&times;</button>
+            </div>
+            <div class="modal-badan">
+                <div class="isian penuh">
+                    <label for="catatanTolak">Catatan untuk siswa</label>
+                    <textarea id="catatanTolak" name="catatan_verifikasi" required maxlength="255" placeholder="Contoh: Deskripsi karya belum jelas, mohon lengkapi fitur utamanya.">{{ old('status_proyek') === 'ditolak' ? old('catatan_verifikasi') : '' }}</textarea>
                 </div>
-                <p class="carousel-ket" id="ketGambar">{{ $gambar[0]['ket'] }}</p>
-                @if ($gambar->count() > 1)
-                    <div class="carousel-nav">
-                        <button type="button" class="carousel-panah" id="gambarSebelum" aria-label="Gambar sebelumnya">‹</button>
-                        <div class="carousel-thumbs" id="daftarThumb">
-                            @foreach ($gambar as $g)
-                                <button type="button" @class(['thumb', 'aktif' => $loop->first]) data-src="{{ $g['url'] }}" data-alt="{{ $g['ket'] }}" aria-label="Lihat {{ $g['ket'] }}">
-                                    <img src="{{ $g['url'] }}" alt="" loading="lazy">
-                                </button>
-                            @endforeach
-                        </div>
-                        <button type="button" class="carousel-panah" id="gambarSesudah" aria-label="Gambar berikutnya">›</button>
-                    </div>
-                @endif
-            </section>
+            </div>
+            <div class="modal-kaki">
+                <button type="button" class="tombol-garis" data-tutup>Batal</button>
+                <button type="submit" class="tombol-pink merah">Tolak Karya</button>
+            </div>
+        </form>
+    </div>
 
-            <section class="kartu-admin tab-kartu">
-                <div class="tab-daftar" role="tablist">
-                    <button type="button" role="tab" id="tab-deskripsi" aria-controls="panel-deskripsi" @class(['tab', 'aktif' => $tabAwal === 'deskripsi'])>Deskripsi</button>
-                    <button type="button" role="tab" id="tab-komentar" aria-controls="panel-komentar" @class(['tab', 'aktif' => $tabAwal === 'komentar'])>Komentar ({{ $komentar->count() }})</button>
-                </div>
-
-                <div class="tab-panel" id="panel-deskripsi" role="tabpanel" @if ($tabAwal !== 'deskripsi') hidden @endif>
-                    <div class="deskripsi-grid">
-                        <div>
-                            <span class="label-kategori">{{ $proyek->kategori?->nama_kategori ?? 'Tanpa kategori' }}</span>
-                            <h3>Tentang Karya</h3>
-                            <div class="deskripsi-isi">{!! nl2br(e($proyek->deskripsi)) !!}</div>
-                        </div>
-                        <div class="deskripsi-samping">
-                            <h4>Teknologi yang Digunakan</h4>
-                            @if ($proyek->teknologi->isNotEmpty())
-                                <div class="chip-daftar">
-                                    @foreach ($proyek->teknologi as $t)<span class="chip warna-{{ $loop->index % 4 }}">{{ $t->nama_teknologi }}</span>@endforeach
-                                </div>
-                            @else
-                                <p class="teks-redup">Belum dicantumkan.</p>
-                            @endif
-
-                            <h4>Kategori Karya</h4>
-                            @if ($proyek->kategori)
-                                <a href="{{ route('admin.kategori.show', $proyek->id_kategori) }}" class="chip warna-1">{{ $proyek->kategori->nama_kategori }}</a>
-                            @endif
-
-                            <h4>Tautan</h4>
-                            <div class="tautan-daftar">
-                                @if ($proyek->link_demo)<a href="{{ $proyek->link_demo }}" target="_blank" rel="noopener noreferrer">Buka Demo ↗</a>@endif
-                                @if ($proyek->link_source_code)<a href="{{ $proyek->link_source_code }}" target="_blank" rel="noopener noreferrer">Kode Sumber ↗</a>@endif
-                                @if (! $proyek->link_demo && ! $proyek->link_source_code)<p class="teks-redup">Tidak ada tautan.</p>@endif
-                                @if ($proyek->status_proyek === 'disetujui')
-                                    <a href="{{ route('proyek.show', $proyek) }}" target="_blank" rel="noopener">Lihat di Website ↗</a>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tab-panel" id="panel-komentar" role="tabpanel" @if ($tabAwal !== 'komentar') hidden @endif>
-                    <ul class="daftar-komentar">
-                        @forelse ($komentar as $k)
-                            <li @class(['tersembunyi' => $k->status !== 'tampil'])>
-                                <span class="avatar-komentar">
-                                    @if ($k->siswa?->foto_url)<img src="{{ $k->siswa->foto_url }}" alt="">@else{{ $inisial($k->penulis) }}@endif
-                                </span>
-                                <div class="komentar-isi">
-                                    <div class="komentar-kepala">
-                                        <b>{{ $k->penulis }}</b>
-                                        @if ($k->id_siswa)
-                                            <span class="label label-siswa">Siswa{{ $k->siswa?->kelas ? ' ' . $k->siswa->kelas : '' }}</span>
-                                        @else
-                                            <span class="label label-tamu">Pengunjung</span>
-                                        @endif
-                                        @if ($k->status !== 'tampil')<span class="label label-abu">Disembunyikan</span>@endif
-                                        @if ($k->tanggal_komentar)<time>{{ $k->tanggal_komentar->diffForHumans() }}</time>@endif
-                                    </div>
-                                    <p>{{ $k->isi_komentar }}</p>
-                                    @if ($k->email_pengunjung)<small class="teks-redup">{{ $k->email_pengunjung }}</small>@endif
-                                    <div class="komentar-aksi">
-                                        <form method="POST" action="{{ route('admin.komentar.toggle', $k->id_komentar) }}">
-                                            @csrf @method('PATCH')
-                                            <button type="submit">{{ $k->status === 'tampil' ? 'Sembunyikan' : 'Tampilkan' }}</button>
-                                        </form>
-                                        <form method="POST" action="{{ route('admin.komentar.destroy', $k->id_komentar) }}" onsubmit="return confirm('Hapus komentar ini?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="aksi-merah">Hapus</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </li>
-                        @empty
-                            <li class="komentar-kosong">Belum ada komentar untuk karya ini.</li>
-                        @endforelse
-                    </ul>
-                </div>
-            </section>
-
-            <a href="{{ route('admin.proyek.index') }}" class="tautan-kembali"><span>←</span> Kembali ke Karya Siswa</a>
-        </div>
-
-        {{-- ===================== KANAN ===================== --}}
-        <aside class="kolom-kanan">
-            <section class="kartu-admin">
-                <h2 class="kartu-judul">Performa Karya</h2>
-                <div class="performa">
-                    <div><span class="performa-ikon"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>{{ $angka($proyek->jumlah_view) }}</b><small>Dilihat</small></div>
-                    <div><span class="performa-ikon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><b>{{ $angka($komentar->count()) }}</b><small>Komentar</small></div>
-                    <div><span class="performa-ikon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><b>{{ $angka($gambar->count()) }}</b><small>Gambar</small></div>
-                </div>
-            </section>
-
-            <section class="kartu-admin">
-                <h2 class="kartu-judul">Riwayat Waktu</h2>
-                <dl class="riwayat">
-                    <div><dt>Diunggah</dt><dd>{{ $proyek->tanggal_upload?->translatedFormat('d M Y, H:i') ?? '-' }}</dd></div>
-                    <div><dt>Diubah</dt><dd>{{ $proyek->updated_at?->translatedFormat('d M Y, H:i') ?? '-' }}</dd></div>
-                    <div><dt>Status</dt><dd><span class="status {{ $status[1] }}">{{ $status[0] }}</span></dd></div>
-                    @if ($proyek->verifikator)
-                        <div><dt>Diverifikasi oleh</dt><dd>{{ $proyek->verifikator->nama_lengkap }}</dd></div>
-                    @endif
-                </dl>
-                @if ($proyek->catatan_verifikasi)
-                    <p class="catatan-lama"><b>Catatan:</b> {{ $proyek->catatan_verifikasi }}</p>
-                @endif
-            </section>
-
-            <section class="kartu-admin">
-                <h2 class="kartu-judul">Moderasi Karya</h2>
-                <form method="POST" action="{{ route('admin.proyek.verifikasi', $proyek->id_proyek) }}" class="form-moderasi">
-                    @csrf
-                    <label for="catatan_verifikasi">Catatan untuk siswa</label>
-                    <textarea id="catatan_verifikasi" name="catatan_verifikasi" rows="3" maxlength="255" placeholder="Wajib diisi jika karya ditolak">{{ old('catatan_verifikasi') }}</textarea>
-                    <button type="submit" name="status_proyek" value="disetujui" class="tombol-pink lebar" @disabled($proyek->status_proyek === 'disetujui')>
-                        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Setujui Karya
-                    </button>
-                    <button type="submit" name="status_proyek" value="ditolak" class="tombol-garis lebar" @disabled($proyek->status_proyek === 'ditolak')>
-                        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg> Tolak Karya
-                    </button>
-                    @if ($proyek->status_proyek !== 'pending')
-                        <button type="submit" name="status_proyek" value="pending" class="tombol-teks">Kembalikan ke Menunggu</button>
-                    @endif
-                </form>
-                <form method="POST" action="{{ route('admin.proyek.destroy', $proyek->id_proyek) }}" class="form-hapus-karya"
-                      onsubmit="return confirm('Hapus karya ini beserta semua gambarnya? Tindakan ini tidak bisa dibatalkan.')">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="tombol-teks aksi-merah">Hapus Karya</button>
-                </form>
-            </section>
-        </aside>
+    {{-- ---------- Modal: Hapus karya ---------- --}}
+    <div class="modal-latar" id="modalHapus" hidden>
+        <form class="modal modal-kecil" method="POST" action="{{ route('admin.proyek.destroy', $proyek->id_proyek) }}" role="alertdialog" aria-modal="true" aria-labelledby="hapusJudul">
+            @csrf @method('DELETE')
+            <div class="modal-badan satu">
+                <span class="modal-ikon merah"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></span>
+                <h3 id="hapusJudul">Hapus karya ini?</h3>
+                <p>“<b>{{ $proyek->judul_proyek }}</b>” beserta gambar dan {{ $jumlahKomentar }} komentarnya akan dihapus permanen.</p>
+            </div>
+            <div class="modal-kaki tengah">
+                <button type="button" class="tombol-garis" data-tutup>Batal</button>
+                <button type="submit" class="tombol-pink merah">Ya, Hapus</button>
+            </div>
+        </form>
     </div>
 @endsection
 
 @push('scripts')
 <script>
-    (function () {
-        /* Slider gambar */
-        var thumbs = Array.prototype.slice.call(document.querySelectorAll('#daftarThumb .thumb'));
-        var utama = document.getElementById('gambarUtama');
-        var tautan = document.getElementById('tautanUtama');
-        var hitung = document.getElementById('hitungGambar');
-        var ket = document.getElementById('ketGambar');
-        var posisi = 0;
-        function tampilkan(i) {
-            if (!thumbs.length) return;
-            posisi = (i + thumbs.length) % thumbs.length;
-            var t = thumbs[posisi];
-            utama.src = t.dataset.src;
-            utama.alt = t.dataset.alt;
-            tautan.href = t.dataset.src;
-            ket.textContent = t.dataset.alt;
-            hitung.textContent = (posisi + 1) + ' / ' + thumbs.length;
-            thumbs.forEach(function (x) { x.classList.toggle('aktif', x === t); });
-        }
-        thumbs.forEach(function (t, i) { t.addEventListener('click', function () { tampilkan(i); }); });
-        var a = document.getElementById('gambarSebelum'), b = document.getElementById('gambarSesudah');
-        if (a) a.addEventListener('click', function () { tampilkan(posisi - 1); });
-        if (b) b.addEventListener('click', function () { tampilkan(posisi + 1); });
+(function () {
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-        /* Tab */
-        var tabs = document.querySelectorAll('.tab-daftar .tab');
-        tabs.forEach(function (t) {
-            t.addEventListener('click', function () {
-                tabs.forEach(function (x) {
-                    var aktif = x === t;
-                    x.classList.toggle('aktif', aktif);
-                    document.getElementById(x.getAttribute('aria-controls')).hidden = !aktif;
-                });
-                // Simpan tab di URL agar setelah sembunyikan/hapus komentar tetap di tab Komentar
-                history.replaceState(null, '', t.id === 'tab-komentar' ? '?tab=komentar' : location.pathname);
-            });
-        });
-    })();
+    /* Tab Deskripsi / Komentar */
+    var tabs = $$('.dk-tab button');
+    function pilihTab(nama) {
+        tabs.forEach(function (b) { b.classList.toggle('aktif', b.dataset.tab === nama); });
+        $$('.dk-panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + nama; });
+    }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { pilihTab(b.dataset.tab); }); });
+    if (location.hash === '#komentar') pilihTab('komentar');
+
+    /* Penampil gambar */
+    var thumbs = $$('.dk-thumb');
+    if (thumbs.length) {
+        var idx = 0, utama = document.getElementById('dkUtama'), hitung = document.getElementById('dkHitung'), ket = document.getElementById('dkKet');
+        function tampil(i) {
+            idx = (i + thumbs.length) % thumbs.length;
+            utama.src = thumbs[idx].dataset.url; ket.textContent = thumbs[idx].dataset.ket;
+            hitung.textContent = (idx + 1) + ' / ' + thumbs.length;
+            thumbs.forEach(function (t, n) { t.classList.toggle('aktif', n === idx); });
+            thumbs[idx].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        }
+        thumbs.forEach(function (t, n) { t.addEventListener('click', function () { tampil(n); }); });
+        document.getElementById('dkPrev').addEventListener('click', function () { tampil(idx - 1); });
+        document.getElementById('dkNext').addEventListener('click', function () { tampil(idx + 1); });
+    }
+
+    /* Muat komentar lainnya */
+    var lagi = document.getElementById('kLagi');
+    if (lagi) lagi.addEventListener('click', function () {
+        var sembunyi = $$('#kList .dk-k[hidden]').slice(0, 5);
+        sembunyi.forEach(function (li) { li.hidden = false; });
+        document.getElementById('kTampil').textContent = $$('#kList .dk-k:not([hidden])').length;
+        if (!$$('#kList .dk-k[hidden]').length) lagi.remove();
+    });
+
+    /* Buka kembali modal tolak bila validasi gagal */
+    @if ($errors->has('catatan_verifikasi'))
+        if (window.bukaModalAdmin) window.bukaModalAdmin(document.getElementById('modalTolak'));
+    @endif
+})();
 </script>
 @endpush
