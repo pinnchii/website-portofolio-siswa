@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\KomentarController;
+use App\Http\Controllers\Admin\PencarianController;
+use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\ProyekController;
 use App\Http\Controllers\Admin\SiswaController;
 use App\Http\Controllers\Admin\TeknologiController;
@@ -20,6 +22,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth:admin')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('dashboard', DashboardController::class)->name('dashboard');
+        Route::get('cari', PencarianController::class)->name('cari');
+        Route::get('pengaturan', [PengaturanController::class, 'index'])->name('pengaturan');
+        Route::put('pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
 
         Route::resource('siswa', SiswaController::class)->except('show')->parameters(['siswa' => 'id']);
 

@@ -20,6 +20,8 @@ class Admin extends Authenticatable
 
     protected $casts = [
         'password' => 'hashed',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function getAuthPasswordName()

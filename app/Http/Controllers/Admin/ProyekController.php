@@ -57,10 +57,14 @@ class ProyekController extends Controller
             'id_admin_verifikator' => $data['status_proyek'] === 'pending' ? null : $request->user('admin')->id_admin,
         ]);
 
-        return redirect()->route('admin.proyek.show', $id)->with('success', 'Status karya diperbarui.');
+        $tujuan = $request->boolean('dari_dasbor')
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('admin.proyek.show', $id);
+
+        return $tujuan->with('success', 'Status karya diperbarui.');
     }
 
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
         $proyek = Proyek::with('galeri')->findOrFail($id);
 
@@ -70,6 +74,10 @@ class ProyekController extends Controller
         }
         $proyek->delete();
 
-        return redirect()->route('admin.proyek.index')->with('success', 'Karya dihapus.');
+        $tujuan = $request->boolean('dari_dasbor')
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('admin.proyek.index');
+
+        return $tujuan->with('success', 'Karya dihapus.');
     }
 }
