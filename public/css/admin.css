@@ -1588,67 +1588,64 @@
 }
 
 
-/* ================= TABEL ================= */
 
-.admin-app .komentar-table-wrapper {
+/* ================= TABEL KOMENTAR ================= */
+
+.admin-app .komentar-tabel-bungkus {
     width: 100%;
     overflow-x: auto;
-    overflow-y: visible;
-    border-top: 1px solid #f2e8ee;
+    border: 1px solid #f0e5eb;
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #e7c5d6 #fff7fb;
 }
 
-.admin-app .komentar-table {
+.admin-app .komentar-tabel {
     width: 100%;
-    min-width: 760px;
-    border-collapse: separate;
+    min-width: 850px;
+    border-collapse: collapse;
     border-spacing: 0;
-    text-align: left;
+    table-layout: auto;
 }
 
-.admin-app .komentar-table thead th {
-    padding: 14px 12px;
-    background: #fdfafd;
-    border-bottom: 1px solid #f0e7ed;
-    color: #77717b;
-    font-size: 11px;
+.admin-app .komentar-tabel thead th {
+    padding: 13px 15px;
+    color: #988793;
+    background: #fff8fb;
+    border-bottom: 1px solid #f0e5eb;
+    font-size: 10px;
     font-weight: 700;
+    text-align: left;
     white-space: nowrap;
 }
 
-.admin-app .komentar-table tbody td {
-    padding: 14px 12px;
-    border-bottom: 1px solid #f1ebef;
-    background: #fff;
-    color: #574a55;
+.admin-app .komentar-tabel tbody td {
+    padding: 13px 15px;
+    color: #675763;
+    border-bottom: 1px solid #f1e8ed;
+    font-size: 11px;
     vertical-align: middle;
-    font-size: 12px;
 }
 
-.admin-app .komentar-table tbody tr:hover td {
-    background: #fffbfd;
+.admin-app .komentar-tabel tbody tr:last-child td {
+    border-bottom: 0;
 }
 
-.admin-app .komentar-table tbody tr:last-child td {
-    border-bottom: none;
+.admin-app .komentar-tabel tbody tr {
+    transition: background .2s ease;
 }
 
-.admin-app .komentar-table th:first-child {
-    width: 43%;
+.admin-app .komentar-tabel tbody tr:hover {
+    background: #fffafd;
 }
 
-.admin-app .komentar-table th:last-child {
-    width: 60px;
-    text-align: center;
-}
+/* ================= PENGIRIM ================= */
 
-
-/* ================= INFORMASI PENGIRIM ================= */
-
-.admin-app .komentar-user {
+.admin-app .komentar-pengirim-wrap {
     display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    min-width: 250px;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
 }
 
 .admin-app .komentar-avatar {
@@ -1658,404 +1655,248 @@
     flex-shrink: 0;
     width: 36px;
     height: 36px;
-    border-radius: 50%;
-    background: #fce7f3;
-    color: #be185d;
-    font-family: var(--font-judul);
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.admin-app .komentar-table tbody tr:nth-child(3n+2) .komentar-avatar {
-    background: #e0f2fe;
-    color: #0284c7;
-}
-
-.admin-app .komentar-table tbody tr:nth-child(3n+3) .komentar-avatar {
-    background: #f3e8ff;
-    color: #9333ea;
-}
-
-.admin-app .komentar-user-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.admin-app .komentar-user-nama {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.admin-app .komentar-user-nama strong {
-    color: #3b2935;
-    font-family: var(--font-judul);
+    overflow: hidden;
+    color: #bd5e8c;
+    background: #fceaf2;
+    border-radius: 10px;
     font-size: 12px;
     font-weight: 800;
 }
 
-.admin-app .komentar-user-nama span {
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: #f8f1f5;
-    color: #95818d;
-    font-size: 9px;
-    font-weight: 700;
+.admin-app .komentar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.admin-app .komentar-user-detail > small {
-    color: #aaa1aa;
-    font-size: 10px;
-}
-
-.admin-app .komentar-user-detail p {
-    display: -webkit-box;
-    overflow: hidden;
-    margin: 2px 0;
-    color: #716875;
-    font-size: 11px;
-    line-height: 1.6;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-}
-
-.admin-app .komentar-user-detail time {
-    color: #aaa1aa;
-    font-size: 10px;
-}
-
-
-/* ================= KARYA ================= */
-
-.admin-app .komentar-karya {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 165px;
-}
-
-.admin-app .karya-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 35px;
-    height: 35px;
-    border-radius: 9px;
-    background: #fce7f3;
-    color: #ec4899;
-}
-
-.admin-app .karya-icon svg {
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.admin-app .komentar-karya > span:last-child {
+.admin-app .komentar-pengirim-info {
     display: flex;
     flex-direction: column;
     gap: 4px;
     min-width: 0;
 }
 
-.admin-app .komentar-karya strong {
-    display: block;
-    overflow: hidden;
-    max-width: 150px;
-    color: #443541;
+.admin-app .komentar-nama {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #51404c;
     font-size: 11px;
-    font-weight: 800;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-weight: 700;
 }
 
-.admin-app .komentar-karya small {
-    color: #aaa1aa;
+.admin-app .komentar-tipe {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    color: #a26b91;
+    background: #fbedf4;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.admin-app .komentar-pengirim-info small {
+    color: #a99ba4;
     font-size: 10px;
 }
 
-.admin-app .komentar-karya:hover strong {
-    color: #ec4899;
+/* ================= ISI KOMENTAR ================= */
+
+.admin-app .komentar-teks {
+    max-width: 260px;
+    color: #766773;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
+/* ================= KARYA ================= */
+
+.admin-app .komentar-tabel td.komentar-karya {
+    min-width: 160px;
+}
+
+.admin-app .komentar-karya a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #bd5b8d;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-app .komentar-karya a:hover {
+    color: #963d6c;
+    text-decoration: underline;
+}
+
+.admin-app .komentar-karya-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    color: #c46d99;
+    background: #fbedf4;
+    border-radius: 8px;
+}
+
+.admin-app .komentar-karya-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
 
 /* ================= STATUS ================= */
 
 .admin-app .komentar-status {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 5px 9px;
-    border-radius: 999px;
+    padding: 6px 10px;
+    border-radius: 20px;
     font-size: 10px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-.admin-app .komentar-status i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-}
-
 .admin-app .komentar-status.tampil {
-    background: #e9f9ef;
-    color: #16834b;
-}
-
-.admin-app .komentar-status.tampil i {
-    background: #22c55e;
+    color: #23845f;
+    background: #e7f7ef;
 }
 
 .admin-app .komentar-status.disembunyikan {
-    background: #fff5df;
-    color: #bd821a;
-}
-
-.admin-app .komentar-status.disembunyikan i {
-    background: #f59e0b;
+    color: #b47a28;
+    background: #fff3dd;
 }
 
 
 /* ================= MENU AKSI ================= */
 
-.admin-app .komentar-dropdown {
-    position: relative;
-    display: inline-block;
+.admin-app .komentar-tabel td:last-child {
+    text-align: center;
+    vertical-align: middle;
 }
 
-.admin-app .komentar-dropdown summary {
+.admin-app .komentar-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.admin-app .komentar-menu > summary {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 33px;
-    height: 33px;
-    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0 auto;
+    color: #8f7d89;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
     list-style: none;
     cursor: pointer;
-    transition: .2s ease;
 }
 
-.admin-app .komentar-dropdown summary::-webkit-details-marker {
+.admin-app .komentar-menu > summary::-webkit-details-marker {
     display: none;
 }
 
-.admin-app .komentar-dropdown summary:hover,
-.admin-app .komentar-dropdown[open] summary {
-    background: #fce7f3;
+.admin-app .komentar-menu > summary::marker {
+    content: "";
 }
 
-.admin-app .komentar-dropdown summary svg {
-    width: 18px;
-    height: 18px;
-    fill: #8b7b87;
-    stroke: none;
-}
-
-.admin-app .komentar-dropdown-menu {
-    position: absolute;
-    top: 37px;
-    right: 0;
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    width: 205px;
-    padding: 7px;
-    border: 1px solid #f5e6ee;
-    border-radius: 13px;
-    background: #fff;
-    box-shadow: 0 12px 35px rgba(59, 15, 34, .15);
-}
-
-.admin-app .komentar-dropdown-menu a,
-.admin-app .komentar-dropdown-menu button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 38px;
-    padding: 9px 10px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: #574b55;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-}
-
-.admin-app .komentar-dropdown-menu a:hover,
-.admin-app .komentar-dropdown-menu button:hover {
-    background: #fdf2f8;
-    color: #be185d;
-}
-
-.admin-app .komentar-dropdown-menu form {
-    width: 100%;
-    margin: 0;
-}
-
-.admin-app .komentar-dropdown-menu svg {
-    width: 16px;
-    height: 16px;
+.admin-app .komentar-menu > summary svg {
+    display: block;
+    width: 10px !important;
+    height: 10px !important;
+    min-width: 10px;
+    min-height: 10px;
+    max-width: 10px;
+    max-height: 10px;
     flex-shrink: 0;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke-width: 2;
 }
 
-.admin-app .komentar-dropdown-menu button.aksi-hapus {
-    color: #e11d48;
+.admin-app .komentar-menu > summary:hover,
+.admin-app .komentar-menu[open] > summary {
+    color: #c04e87;
+    background: #fceaf2;
 }
 
-.admin-app .komentar-dropdown-menu button.aksi-hapus:hover {
-    background: #fff1f2;
+.admin-app .komentar-menu[open] {
+    z-index: 50;
 }
 
-
-/* ================= DATA KOSONG ================= */
-
-.admin-app .komentar-empty {
+.admin-app .komentar-menu-isi {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 100;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 260px;
-    padding: 35px 15px;
-    text-align: center;
+    align-items: stretch;
+    gap: 3px;
+    width: 165px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #f1e1e9;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(59, 15, 34, .12);
 }
 
-.admin-app .empty-icon {
+.admin-app .komentar-menu-isi a,
+.admin-app .komentar-menu-isi button {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 15px;
-    border-radius: 18px;
-    background: #fce7f3;
-    color: #ec4899;
-}
-
-.admin-app .empty-icon svg {
-    width: 27px;
-    height: 27px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-}
-
-.admin-app .komentar-empty h3 {
-    margin: 0 0 7px;
-    color: #493541;
-    font-family: var(--font-judul);
-    font-size: 16px;
-    font-weight: 800;
-}
-
-.admin-app .komentar-empty p {
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    padding: 7px 9px;
     margin: 0;
-    color: #99909a;
-    font-size: 12px;
+    color: #665461;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
 }
 
-
-/* ================= FOOTER & PAGINATION ================= */
-
-.admin-app .komentar-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding-top: 17px;
-    border-top: 1px solid #f5edf2;
+.admin-app .komentar-menu-isi a:hover,
+.admin-app .komentar-menu-isi button:hover {
+    color: #bd4d84;
+    background: #fff2f8;
 }
 
-.admin-app .komentar-footer > span {
-    color: #99909a;
-    font-size: 11px;
+.admin-app .komentar-menu-isi form {
+    display: block;
+    width: 100%;
+    margin: 0;
 }
 
-.admin-app .komentar-footer > span strong {
-    color: #51404c;
+.admin-app .komentar-menu-isi button.hapus {
+    color: #df5268;
 }
 
-
-/* ================= RESPONSIVE ================= */
-
-@media (max-width: 1100px) {
-
-    .admin-app .komentar-statistik {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-@media (max-width: 720px) {
-
-    .admin-app .komentar-daftar {
-        padding: 17px;
-    }
-
-    .admin-app .komentar-header {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .admin-app .komentar-search {
-        width: 100%;
-    }
-
-    .admin-app .komentar-table-wrapper {
-        overflow-x: auto;
-    }
-
-    .admin-app .komentar-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-}
-
-@media (max-width: 460px) {
-
-    .admin-app .komentar-statistik {
-        grid-template-columns: 1fr;
-        gap: 11px;
-    }
-
-    .admin-app .komentar-stat-card {
-        padding: 15px;
-    }
-
-    .admin-app .komentar-daftar {
-        padding: 14px;
-    }
-
-    .admin-app .komentar-header h2 {
-        font-size: 17px;
-    }
-
-    .admin-app .komentar-filter {
-        gap: 6px;
-    }
-
-    .admin-app .komentar-filter a {
-        padding: 6px 9px;
-        font-size: 10px;
-    }
-
+.admin-app .komentar-menu-isi button.hapus:hover {
+    background: #fff0f1;
 }
 
 
@@ -3189,4 +3030,793 @@
         flex-direction: column;
     }
 
+}
+
+
+/* ==========================================================
+   ADMIN KOMENTAR - REDESIGN PROJECTS STUDIO
+   Target: komentar.blade.php dan komentar-show.blade.php
+   Warna: White / Soft Pink / Minimalist
+========================================================== */
+
+/* ================= HALAMAN UTAMA ================= */
+
+.admin-app .halaman-komentar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ================= STATISTIK ================= */
+
+.admin-app .halaman-komentar .komentar-statistik {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.admin-app .halaman-komentar .komentar-stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #f3e5ed;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(91, 36, 64, .035);
+    transition: .2s ease;
+}
+
+.admin-app .halaman-komentar .komentar-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #efc8dc;
+    box-shadow: 0 9px 24px rgba(91, 36, 64, .07);
+}
+
+.admin-app .komentar-stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.admin-app .komentar-stat-info span {
+    color: #91818c;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-app .komentar-stat-info strong {
+    color: #493541;
+    font-family: var(--font-judul);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.admin-app .komentar-stat-info small {
+    color: #a99ba4;
+    font-size: 10px;
+}
+
+.admin-app .komentar-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+}
+
+.admin-app .komentar-stat-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-app .komentar-stat-icon.pink {
+    color: #db6b9e;
+    background: #fce8f1;
+}
+
+.admin-app .komentar-stat-icon.hijau {
+    color: #269b75;
+    background: #e4f7ef;
+}
+
+.admin-app .komentar-stat-icon.kuning {
+    color: #d59b35;
+    background: #fff4dc;
+}
+
+.admin-app .komentar-stat-icon.ungu {
+    color: #9874ca;
+    background: #f1eaff;
+}
+
+/* ================= KARTU DAFTAR ================= */
+
+.admin-app .halaman-komentar .komentar-daftar {
+    min-width: 0;
+    padding: 23px;
+    overflow: visible;
+    background: #fff;
+    border: 1px solid #f1e4eb;
+    border-radius: 17px;
+    box-shadow: 0 4px 18px rgba(91, 36, 64, .035);
+}
+
+.admin-app .komentar-daftar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-bottom: 21px;
+}
+
+.admin-app .komentar-daftar-header h2 {
+    margin: 0 0 6px;
+    color: #493541;
+    font-family: var(--font-judul);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-daftar-header p {
+    margin: 0;
+    color: #a0929c;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ================= PENCARIAN ================= */
+
+.admin-app .komentar-pencarian {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 290px);
+    min-height: 42px;
+    padding: 0 13px;
+    background: #fffafd;
+    border: 1px solid #f0e2e9;
+    border-radius: 10px;
+    transition: .2s ease;
+}
+
+.admin-app .komentar-pencarian:focus-within {
+    background: #fff;
+    border-color: #e9a5c5;
+    box-shadow: 0 0 0 3px rgba(233, 165, 197, .13);
+}
+
+.admin-app .komentar-pencarian svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #b49aa9;
+    stroke-width: 1.8;
+}
+
+.admin-app .komentar-pencarian input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #51404c;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.admin-app .komentar-pencarian input::placeholder {
+    color: #b5a7b0;
+}
+
+/* ================= ALERT ================= */
+
+.admin-app .komentar-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.admin-app .komentar-alert.sukses {
+    color: #21845f;
+    background: #eaf8f1;
+    border: 1px solid #d1efdf;
+}
+
+/* ================= FILTER ================= */
+
+.admin-app .komentar-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 19px;
+}
+
+.admin-app .komentar-filter a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 8px 13px;
+    color: #857580;
+    background: #fffafd;
+    border: 1px solid #f0e4eb;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.admin-app .komentar-filter a:hover {
+    color: #c65d91;
+    border-color: #edbfd5;
+    background: #fff5fa;
+}
+
+.admin-app .komentar-filter a.aktif {
+    color: #c04e87;
+    background: #fceaf2;
+    border-color: #efc4d9;
+}
+
+.admin-app .komentar-filter .filter-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.admin-app .komentar-filter .filter-dot.hijau {
+    background: #36b487;
+}
+
+.admin-app .komentar-filter .filter-dot.kuning {
+    background: #e6ae48;
+}
+
+/* ================= TABEL ================= */
+
+.admin-app .komentar-tabel-bungkus {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #f2e7ed;
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #e7c5d6 #fff7fb;
+}
+
+.admin-app .komentar-tabel {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-app .komentar-tabel thead th {
+    padding: 14px 15px;
+    color: #988793;
+    background: #fff8fb;
+    border-bottom: 1px solid #f0e5eb;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-app .komentar-tabel tbody td {
+    padding: 15px;
+    color: #675763;
+    border-bottom: 1px solid #f5edf1;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.admin-app .komentar-tabel tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-app .komentar-tabel tbody tr {
+    transition: background .2s ease;
+}
+
+.admin-app .komentar-tabel tbody tr:hover {
+    background: #fffafd;
+}
+
+/* ================= PENGIRIM ================= */
+
+.admin-app .komentar-pengirim-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.admin-app .komentar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    overflow: hidden;
+    color: #bd5e8c;
+    background: #fceaf2;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-app .komentar-pengirim-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.admin-app .komentar-nama {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #51404c;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-app .komentar-tipe {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    color: #a26b91;
+    background: #fbedf4;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.admin-app .komentar-pengirim-info small {
+    color: #a99ba4;
+    font-size: 10px;
+}
+
+/* ================= ISI KOMENTAR ================= */
+
+.admin-app .komentar-teks {
+    max-width: 260px;
+    color: #766773;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ================= KARYA ================= */
+
+.admin-app .komentar-tabel td.komentar-karya {
+    min-width: 160px;
+}
+
+.admin-app .komentar-karya a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #bd5b8d;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-app .komentar-karya a:hover {
+    color: #963d6c;
+    text-decoration: underline;
+}
+
+.admin-app .komentar-karya-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    color: #c46d99;
+    background: #fbedf4;
+    border-radius: 8px;
+}
+
+.admin-app .komentar-karya-icon svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+/* ================= STATUS ================= */
+
+.admin-app .komentar-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-app .komentar-status.tampil {
+    color: #23845f;
+    background: #e7f7ef;
+}
+
+.admin-app .komentar-status.disembunyikan {
+    color: #b47a28;
+    background: #fff3dd;
+}
+
+/* ================= MENU AKSI ================= */
+
+.admin-app .komentar-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.admin-app .komentar-menu > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #8f7d89;
+    background: #fffafd;
+    border: 1px solid #f0e4eb;
+    border-radius: 9px;
+    list-style: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.admin-app .komentar-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-app .komentar-menu > summary:hover {
+    color: #c04e87;
+    background: #fceaf2;
+    border-color: #edc3d7;
+}
+
+.admin-app .komentar-menu > summary svg {
+    width: 17px;
+    height: 17px;
+}
+
+.admin-app .komentar-menu[open] {
+    z-index: 20;
+}
+
+.admin-app .komentar-menu-isi {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 175px;
+    padding: 7px;
+    background: #fff;
+    border: 1px solid #f1e1e9;
+    border-radius: 11px;
+    box-shadow: 0 12px 30px rgba(59, 15, 34, .12);
+}
+
+.admin-app .komentar-menu-isi a,
+.admin-app .komentar-menu-isi button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 10px;
+    color: #665461;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-app .komentar-menu-isi a:hover,
+.admin-app .komentar-menu-isi button:hover {
+    color: #bd4d84;
+    background: #fff2f8;
+}
+
+.admin-app .komentar-menu-isi form {
+    width: 100%;
+    margin: 0;
+}
+
+.admin-app .komentar-menu-isi button.hapus {
+    color: #df5268;
+}
+
+.admin-app .komentar-menu-isi button.hapus:hover {
+    background: #fff0f1;
+}
+
+/* ================= DATA KOSONG ================= */
+
+.admin-app .komentar-kosong {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.admin-app .komentar-kosong-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    color: #d36d9e;
+    background: #fce8f1;
+    border-radius: 18px;
+}
+
+.admin-app .komentar-kosong-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+.admin-app .komentar-kosong h3 {
+    margin: 0 0 7px;
+    color: #493541;
+    font-family: var(--font-judul);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.admin-app .komentar-kosong p {
+    margin: 0;
+    color: #a0929c;
+    font-size: 11px;
+}
+
+/* ================= PAGINATION ================= */
+
+.admin-app .komentar-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+}
+
+.admin-app .komentar-pagination a,
+.admin-app .komentar-pagination span {
+    font-size: 11px;
+}
+
+/* ==========================================================
+   DETAIL KOMENTAR
+   Selector dibuat lebih spesifik agar tidak bentrok
+   dengan komponen komentar pada profil siswa.
+========================================================== */
+
+.admin-app .detail-komentar {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-app .detail-komentar-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #f3e8ee;
+}
+
+.admin-app .detail-komentar-header h3 {
+    margin: 0 0 7px;
+    color: #493541;
+    font-family: var(--font-judul);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.admin-app .detail-komentar-header p {
+    margin: 0;
+    color: #a0929c;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.admin-app .detail-komentar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.admin-app .detail-komentar-grid .detail-komentar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    min-height: 85px;
+    padding: 16px;
+    background: #fffafd;
+    border: 1px solid #f1e2ea;
+    border-radius: 12px;
+}
+
+.admin-app .detail-komentar-grid .detail-komentar-item small {
+    color: #a18f9b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.admin-app .detail-komentar-grid .detail-komentar-item strong {
+    color: #594653;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.admin-app .detail-komentar-isi {
+    padding: 19px;
+    background: #fffafd;
+    border: 1px solid #f1e2ea;
+    border-radius: 13px;
+}
+
+.admin-app .detail-komentar-isi h3 {
+    margin: 0 0 12px;
+    color: #493541;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.admin-app .detail-komentar-isi p {
+    margin: 0;
+    color: #6f5d69;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.admin-app .detail-komentar .sel-aksi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid #f3e8ee;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+    .admin-app .halaman-komentar .komentar-statistik {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .admin-app .halaman-komentar {
+        gap: 17px;
+    }
+
+    .admin-app .halaman-komentar .komentar-daftar {
+        padding: 17px;
+    }
+
+    .admin-app .komentar-daftar-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-app .komentar-pencarian {
+        width: 100%;
+    }
+
+    .admin-app .komentar-tabel-bungkus {
+        overflow-x: auto;
+    }
+
+    .admin-app .komentar-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-app .detail-komentar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 460px) {
+    .admin-app .halaman-komentar .komentar-statistik {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .admin-app .halaman-komentar .komentar-stat-card {
+        padding: 15px;
+    }
+
+    .admin-app .komentar-stat-info strong {
+        font-size: 23px;
+    }
+
+    .admin-app .halaman-komentar .komentar-daftar {
+        padding: 14px;
+    }
+
+    .admin-app .komentar-daftar-header h2 {
+        font-size: 16px;
+    }
+
+    .admin-app .komentar-filter {
+        gap: 6px;
+    }
+
+    .admin-app .komentar-filter a {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .admin-app .detail-komentar-grid .detail-komentar-item {
+        padding: 14px;
+    }
+
+    .admin-app .detail-komentar-isi {
+        padding: 15px;
+    }
 }

@@ -8,18 +8,15 @@ use Illuminate\Http\Request;
 
 class KomentarController extends Controller
 {
-    /**
-     * Menampilkan daftar komentar admin.
-     */
     public function index(Request $request)
     {
-        // Statistik komentar
         $statistik = [
             'total' => Komentar::count(),
 
             'tampil' => Komentar::where('status', 'tampil')->count(),
 
-            'disembunyikan' => Komentar::where('status', 'disembunyikan')->count(),
+            // Status ditolak ditampilkan sebagai komentar yang tidak dipublikasikan
+            'disembunyikan' => Komentar::where('status', 'ditolak')->count(),
 
             'hari_ini' => Komentar::whereDate(
                 'tanggal_komentar',
@@ -27,18 +24,29 @@ class KomentarController extends Controller
             )->count(),
         ];
 
-        // Daftar komentar
         $komentar = Komentar::with(['proyek', 'siswa'])
-            ->when($request->filled('status'), function ($query) use ($request) {
-                $query->where('status', $request->status);
-            })
+            ->when(
+                in_array($request->status, ['pending', 'tampil', 'ditolak'], true),
+                function ($query) use ($request) {
+                    $query->where('status', $request->status);
+                }
+            )
             ->when($request->filled('q'), function ($query) use ($request) {
-                $cari = $request->q;
+                $cari = trim($request->q);
 
                 $query->where(function ($q) use ($cari) {
-                    $q->where('penulis', 'like', "%{$cari}%")
-                        ->orWhere('isi_komentar', 'like', "%{$cari}%")
+                    $q->where('nama_pengunjung', 'like', "%{$cari}%")
                         ->orWhere('email_pengunjung', 'like', "%{$cari}%")
+                        ->orWhere('isi_komentar', 'like', "%{$cari}%")
+
+                        ->orWhereHas('siswa', function ($siswa) use ($cari) {
+                            $siswa->where(
+                                'nama_lengkap',
+                                'like',
+                                "%{$cari}%"
+                            );
+                        })
+
                         ->orWhereHas('proyek', function ($proyek) use ($cari) {
                             $proyek->where(
                                 'judul_proyek',
@@ -52,15 +60,9 @@ class KomentarController extends Controller
             ->paginate(8)
             ->withQueryString();
 
-        return view('admin.komentar', compact(
-            'komentar',
-            'statistik'
-        ));
+        return view('admin.komentar', compact('komentar', 'statistik'));
     }
 
-    /**
-     * Detail komentar.
-     */
     public function show($id)
     {
         $komentar = Komentar::with(['proyek', 'siswa'])
@@ -69,32 +71,28 @@ class KomentarController extends Controller
         return view('admin.komentar-show', compact('komentar'));
     }
 
-    /**
-     * Mengubah status komentar.
-     */
     public function toggle($id)
     {
-        $k = Komentar::findOrFail($id);
+        $komentar = Komentar::findOrFail($id);
 
-        $statusBaru = $k->status === 'tampil'
-            ? 'disembunyikan'
+        // Komentar yang tampil dapat ditolak.
+        // Komentar pending atau ditolak dapat dipublikasikan.
+        $statusBaru = $komentar->status === 'tampil'
+            ? 'ditolak'
             : 'tampil';
 
-        $k->update([
-            'status' => $statusBaru
+        $komentar->update([
+            'status' => $statusBaru,
         ]);
 
         return back()->with(
             'success',
             $statusBaru === 'tampil'
-                ? 'Komentar berhasil dipublikasikan kembali.'
-                : 'Komentar berhasil disembunyikan.'
+                ? 'Komentar berhasil dipublikasikan.'
+                : 'Komentar berhasil ditolak dan tidak ditampilkan.'
         );
     }
 
-    /**
-     * Menghapus komentar.
-     */
     public function destroy($id)
     {
         Komentar::findOrFail($id)->delete();

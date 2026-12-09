@@ -13,8 +13,8 @@ return new class extends Migration
             $table->id('id_favorit');
 
             // Tipe integer harus sama dengan tabel referensi
-            $table->integer('id_siswa');
-            $table->integer('id_proyek');
+            $table->unsignedBigInteger('id_siswa');
+$table->unsignedBigInteger('id_proyek');
 
             $table->timestamp('created_at')->useCurrent();
 

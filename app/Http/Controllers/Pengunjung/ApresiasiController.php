@@ -42,7 +42,7 @@ class ApresiasiController extends Controller
             'nama_pengunjung'  => $siswa ? null : $data['nama_pengunjung'],
             'email_pengunjung' => $siswa ? null : $data['email_pengunjung'],
             'isi_komentar'     => $data['isi_komentar'],
-            'status'           => $moderasi ? 'disembunyikan' : 'tampil',
+            'status' => $moderasi ? 'pending' : 'tampil',
         ]);
 
         return redirect(route('proyek.show', $proyek).'#komentar')->with('success', $moderasi
@@ -71,7 +71,7 @@ class ApresiasiController extends Controller
             'nama'          => $siswa?->nama_lengkap ?? $data['nama'],
             'isi_testimoni' => $data['isi_testimoni'],
             'rating'        => $data['rating'],
-            'status'        => $moderasi ? 'disembunyikan' : 'tampil',
+            'status' => $moderasi ? 'pending' : 'tampil',
         ]);
 
         return redirect(route('home').'#ulasan')->with('success', $moderasi

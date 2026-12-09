@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id('id_pengajuan');
 
             // Siswa yang mengajukan penghapusan akun
-            $table->integer('id_siswa')->unique();
+            $table->unsignedBigInteger('id_siswa')->unique();
 
             // Alasan pengajuan dari siswa
             $table->text('alasan');
@@ -25,7 +25,7 @@ return new class extends Migration
             ])->default('pending');
 
             // Admin yang memproses pengajuan
-            $table->integer('id_admin')->nullable();
+            $table->unsignedBigInteger('id_admin')->nullable();
 
             // Catatan atau alasan keputusan admin
             $table->text('catatan_admin')->nullable();

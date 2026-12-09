@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('tb_preferensi_notifikasi', function (Blueprint $table) {
             $table->id('id_preferensi');
 
-            $table->integer('id_siswa')->unique();
+            $table->unsignedBigInteger('id_siswa')->unique();
 
             $table->boolean('komentar_karya')->default(true);
             $table->boolean('apresiasi_karya')->default(true);

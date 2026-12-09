@@ -56,11 +56,6 @@
                 <p>Lihat, cari, dan kelola profil seluruh siswa.</p>
             </div>
 
-            <a href="{{ route('admin.siswa.create') }}"
-               class="siswa-tambah">
-                <i class="fa-solid fa-plus"></i>
-                Tambah Siswa
-            </a>
         </div>
 
         {{-- PESAN SUKSES --}}

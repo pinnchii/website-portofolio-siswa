@@ -32,7 +32,7 @@ class ProyekKomentarController extends Controller
             'id_proyek' => $proyek->id_proyek,
             'id_siswa' => $siswa->id_siswa,
             'isi_komentar' => $data['isi_komentar'],
-            'status' => 'disembunyikan',
+            'status' => 'pending',
         ]);
 
         return redirect()
@@ -62,7 +62,7 @@ class ProyekKomentarController extends Controller
             'id_proyek' => $proyek->id_proyek,
             'id_siswa' => $siswa->id_siswa,
             'isi_komentar' => $data['isi_komentar'],
-            'status' => 'disembunyikan',
+            'status' => 'pending',
         ]);
 
         return redirect()
@@ -97,7 +97,7 @@ class ProyekKomentarController extends Controller
             'id_proyek' => $proyek->id_proyek,
             'id_siswa' => $siswa->id_siswa,
             'isi_komentar' => $data['isi_komentar'],
-            'status' => 'disembunyikan',
+            'status' => 'pending',
         ]);
 
         return redirect()

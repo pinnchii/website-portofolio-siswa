@@ -7,8 +7,9 @@
 
 @php
     $status = [
+        'pending' => ['Menunggu Persetujuan', 'status-kuning'],
         'tampil' => ['Dipublikasikan', 'status-hijau'],
-        'disembunyikan' => ['Disembunyikan', 'status-kuning'],
+        'ditolak' => ['Ditolak', 'status-merah'],
     ];
 
     $aktif = request('status', '');
@@ -52,9 +53,9 @@
 
         <div class="komentar-stat-card">
             <div class="komentar-stat-info">
-                <span>Disembunyikan</span>
+                <span>Ditolak</span>
                 <strong>{{ number_format($statistik['disembunyikan']) }}</strong>
-                <small>Komentar tidak ditampilkan</small>
+                <small>Komentar tidak dipublikasikan</small>
             </div>
 
             <div class="komentar-stat-icon kuning">
@@ -132,6 +133,13 @@
             </div>
         @endif
 
+        @if(session('error'))
+            <div class="komentar-alert gagal">
+                <span>!</span>
+                {{ session('error') }}
+            </div>
+        @endif
+
         {{-- FILTER --}}
         <div class="komentar-filter">
 
@@ -140,6 +148,17 @@
                 class="{{ $aktif === '' ? 'aktif' : '' }}"
             >
                 Semua
+            </a>
+
+            <a
+                href="{{ route('admin.komentar.index', [
+                    'status' => 'pending',
+                    'q' => request('q')
+                ]) }}"
+                class="{{ $aktif === 'pending' ? 'aktif' : '' }}"
+            >
+                <span class="filter-dot kuning"></span>
+                Menunggu Persetujuan
             </a>
 
             <a
@@ -155,13 +174,13 @@
 
             <a
                 href="{{ route('admin.komentar.index', [
-                    'status' => 'disembunyikan',
+                    'status' => 'ditolak',
                     'q' => request('q')
                 ]) }}"
-                class="{{ $aktif === 'disembunyikan' ? 'aktif' : '' }}"
+                class="{{ $aktif === 'ditolak' ? 'aktif' : '' }}"
             >
                 <span class="filter-dot kuning"></span>
-                Disembunyikan
+                Ditolak
             </a>
 
         </div>
@@ -332,7 +351,13 @@
                                                             <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 5 9 7-.3 1-1.2 2.3-2.5 3.5"/>
                                                             <path d="M6.2 6.2C3.9 7.8 2.4 10.3 3 12c.5 2 4 7 9 7 1.2 0 2.3-.3 3.3-.8"/>
                                                         </svg>
-                                                        Sembunyikan
+                                                        Tolak Komentar
+                                                    @elseif($k->status === 'pending')
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="m5 12 4 4L19 6"/>
+                                                            <circle cx="12" cy="12" r="10"/>
+                                                        </svg>
+                                                        Publikasikan
                                                     @else
                                                         <svg viewBox="0 0 24 24">
                                                             <path d="m5 12 4 4L19 6"/>
