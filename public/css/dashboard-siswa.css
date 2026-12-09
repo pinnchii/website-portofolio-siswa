@@ -370,43 +370,64 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-top: 15px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #F5DDE7;
     color: #766674;
     font-size: .68rem;
 }
 
-.pagination-links nav {
+.dashboard-pagination-links {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
 }
 
-.pagination-links nav > div:first-child {
-    display: none;
-}
-
-.pagination-links nav > div:last-child > span,
-.pagination-links nav > div:last-child > a {
+.dashboard-page-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 27px;
-    height: 27px;
-    margin-left: 4px;
-    padding: 0 7px;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: none;
     border-radius: 50%;
-    color: #806b78;
-    background: #f6f1f4;
-    font-size: .68rem;
+    background: transparent;
+    color: #77717F;
+    font-size: 11px;
+    font-weight: 600;
     text-decoration: none;
+    transition: background .2s ease, color .2s ease;
 }
 
-.pagination-links nav > div:last-child span[aria-current="page"] span {
-    background: #f8d5e7;
-    color: #c02678;
+.dashboard-page-link:hover {
+    background: #FFF0F6;
+    color: #DB2777;
 }
 
-.pagination-links nav > div:last-child a:hover {
-    background: #f8d5e7;
+.dashboard-page-link.is-active {
+    background: #FCE7F3;
+    color: #DB2777;
+    font-weight: 750;
+}
+
+.dashboard-page-arrow {
+    background: #F5F5F7;
+    color: #77717F;
+    font-size: 14px;
+}
+
+.dashboard-page-arrow:hover {
+    background: #FCE7F3;
+    color: #DB2777;
+}
+
+.dashboard-page-link.is-disabled {
+    background: #F5F5F7;
+    color: #C8C3CA;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .table-empty {
@@ -1015,4 +1036,29 @@
     .dashboard-table {
         min-width: 900px;
     }
+}
+
+/* SVG ICON DASHBOARD */
+.summary-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.action-menu summary svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.dashboard-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dashboard-view-all svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
 }

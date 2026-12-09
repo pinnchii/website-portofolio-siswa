@@ -741,3 +741,42 @@
         flex: 1;
     }
 }
+
+/* SVG ICON - KARYA SAYA */
+
+.search-icon svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.stat-icon svg {
+    width: 23px;
+    height: 23px;
+    display: block;
+}
+
+.upload-icon {
+    width: 19px;
+    height: 19px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.empty-icon svg {
+    width: 42px;
+    height: 42px;
+    display: block;
+}
+
+.proyek-favorite svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+}
+
+.page-arrow svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}

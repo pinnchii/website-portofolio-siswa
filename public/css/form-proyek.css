@@ -456,3 +456,14 @@
     color: #BE185D;
     transform: translateY(-1px);
 }
+
+.form-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.form-back-button span {
+    font-size: 20px;
+    line-height: 1;
+}

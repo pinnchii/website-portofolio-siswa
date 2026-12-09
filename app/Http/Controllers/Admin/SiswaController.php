@@ -36,7 +36,7 @@ class SiswaController extends Controller
             })
             ->when(
                 in_array($request->status, ['aktif', 'nonaktif']),
-                fn ($query) => $query->where(
+                fn($query) => $query->where(
                     'status_akun',
                     $request->status
                 )
@@ -56,6 +56,7 @@ class SiswaController extends Controller
     /**
      * HALAMAN DETAIL PROFIL SISWA
      */
+
     public function show($id)
     {
         $siswa = Siswa::with([
@@ -64,34 +65,35 @@ class SiswaController extends Controller
                     'kategori',
                     'teknologi'
                 ])->withCount('komentar')
-                  ->latest('tanggal_upload');
+                    ->latest('tanggal_upload');
             }
         ])->findOrFail($id);
 
+        // Statistik tetap menghitung seluruh karya siswa
         $jumlahProyek = $siswa->proyek->count();
 
         $proyekDisetujui = $siswa->proyek
-            ->where('status_proyek', 'disetujui')
-            ->count();
+            ->where('status_proyek', 'disetujui')->count();
 
         $proyekPending = $siswa->proyek
-            ->where('status_proyek', 'pending')
-            ->count();
+            ->where('status_proyek', 'pending')->count();
 
         $proyekDitolak = $siswa->proyek
-            ->where('status_proyek', 'ditolak')
-            ->count();
+            ->where('status_proyek', 'ditolak')->count();
 
-        $idProyek = $siswa->proyek
-            ->pluck('id_proyek');
+        // Hanya 5 karya terbaru yang ditampilkan
+        $karyaTerbaru = $siswa->proyek->take(5);
 
+        $idProyek = $siswa->proyek->pluck('id_proyek');
+
+        // Hanya 4 komentar terbaru
         $komentar = Komentar::with([
             'proyek',
             'siswa'
         ])
             ->whereIn('id_proyek', $idProyek)
             ->latest('tanggal_komentar')
-            ->take(6)
+            ->take(4)
             ->get();
 
         return view('admin.siswa.show', compact(
@@ -100,9 +102,11 @@ class SiswaController extends Controller
             'proyekDisetujui',
             'proyekPending',
             'proyekDitolak',
+            'karyaTerbaru',
             'komentar'
         ));
     }
+
 
     /**
      * ATURAN VALIDASI

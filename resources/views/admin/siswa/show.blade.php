@@ -151,8 +151,8 @@
             <div class="detail-panel-header">
 
                 <div>
-                    <h3>Karya yang Diunggah</h3>
-                    <p>Daftar portofolio milik siswa.</p>
+                    <h3>Karya Terbaru</h3>
+                    <p>Daftar karya yang diunggah oleh siswa.</p>
                 </div>
 
                 <span class="detail-jumlah">
@@ -161,7 +161,7 @@
 
             </div>
 
-            @if($siswa->proyek->isEmpty())
+            @if($karyaTerbaru->isEmpty())
 
                 <div class="detail-kosong">
                     <i class="fa-regular fa-folder-open"></i>
@@ -172,7 +172,7 @@
 
                 <div class="detail-karya-list">
 
-                    @foreach($siswa->proyek as $proyek)
+                    @foreach($karyaTerbaru as $proyek)
 
                         <div class="detail-karya-card">
 

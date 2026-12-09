@@ -20,7 +20,12 @@
 
     {{-- INPUT PENCARIAN --}}
     <div class="explore-search">
-        <span class="search-icon">Γîò</span>
+        <span class="search-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</span>
 
         <input
             type="text"
@@ -100,7 +105,12 @@
                     <span>Total Karya</span>
                     <strong>{{ $statistik['total'] }}</strong>
                 </div>
-                <div class="stat-icon stat-pink">Γûº</div>
+                <div class="stat-icon stat-pink">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8 9H16M8 13H16M8 17H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+</div>
             </div>
 
             <div class="proyek-stat-item">
@@ -108,7 +118,12 @@
                     <span>Perlu DiReview</span>
                     <strong>{{ $statistik['review'] }}</strong>
                 </div>
-                <div class="stat-icon stat-orange">Γù╖</div>
+                <div class="stat-icon stat-orange">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</div>
             </div>
 
             <div class="proyek-stat-item">
@@ -116,7 +131,12 @@
                     <span>Dipublikasi</span>
                     <strong>{{ $statistik['publikasi'] }}</strong>
                 </div>
-                <div class="stat-icon stat-green">Γ£ô</div>
+                <div class="stat-icon stat-green">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8 12.5L10.5 15L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</div>
             </div>
 
             <div class="proyek-stat-item">
@@ -124,7 +144,12 @@
                     <span>Ditolak</span>
                     <strong>{{ $statistik['ditolak'] }}</strong>
                 </div>
-                <div class="stat-icon stat-red">├ù</div>
+                <div class="stat-icon stat-red">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 9L15 15M15 9L9 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+</div>
             </div>
 
         </div>
@@ -135,8 +160,14 @@
             <p>Bagikan proyek atau desain terbaru Anda ke portofolio.</p>
 
             <a href="{{ route('siswa.proyek.create') }}" class="btn-upload-proyek">
-                <span>∩╝ï</span> Upload Karya
-            </a>
+    <span class="upload-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 16V4M7 9L12 4L17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 15V19C5 19.55 5.45 20 6 20H18C18.55 20 19 19.55 19 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</span>
+Upload Karya
+</a>
         </div>
 
 
@@ -144,7 +175,12 @@
         @if ($proyek->isEmpty())
 
             <div class="proyek-empty">
-                <div class="empty-icon">Γ£ª</div>
+                <div class="empty-icon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none">
+        <path d="M7 13C7 11.9 7.9 11 9 11H20L24 15H39C40.1 15 41 15.9 41 17V36C41 37.1 40.1 38 39 38H9C7.9 38 7 37.1 7 36V13Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M7 20H41" stroke="currentColor" stroke-width="2.5"/>
+    </svg>
+</div>
 
                 @if (
     request()->filled('cari') ||
@@ -158,7 +194,13 @@
                 @else
                     <h3>Belum ada karya</h3>
                     <p>Yuk, unggah karya pertamamu dan mulai bangun portofolio!</p>
-                    <a href="{{ route('siswa.proyek.create') }}">∩╝ï Upload Karya</a>
+                    <a href="{{ route('siswa.proyek.create') }}">
+    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 16V4M7 9L12 4L17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 15V19C5 19.55 5.45 20 6 20H18C18.55 20 19 19.55 19 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Upload Karya
+</a>
                 @endif
             </div>
 
@@ -179,7 +221,11 @@
                             </span>
 
                             <div class="proyek-favorite">
-                                <span>ΓÖÑ</span>
+                                <span aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+        <path d="M20.8 8.8C20.8 13.2 12 19 12 19S3.2 13.2 3.2 8.8C3.2 5.5 7.2 3.5 12 8C16.8 3.5 20.8 5.5 20.8 8.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+</span>
                                 <span>{{ number_format($p->favorit_count, 0, ',', '.') }}</span>
                             </div>
 
@@ -211,7 +257,7 @@
 
                                     <span>
                                         {{ optional($p->siswa)->kelas ?? '' }}
-                                        {{ optional($p->siswa)->jurusan ? '┬╖ ' . $p->siswa->jurusan : '' }}
+                                        {{ optional($p->siswa)->jurusan ? '· ' . $p->siswa->jurusan : '' }}
                                     </span>
                                 </div>
                             </div>
@@ -300,13 +346,18 @@
 
         {{-- HALAMAN SEBELUMNYA --}}
         @if ($proyek->onFirstPage())
-            <span class="page-link page-arrow is-disabled"
-                  aria-disabled="true">┬½</span>
-        @else
-            <a href="{{ $proyek->previousPageUrl() }}"
-               class="page-link page-arrow"
-               aria-label="Halaman sebelumnya">┬½</a>
-        @endif
+    <span class="page-link page-arrow is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </span>
+@else
+    <a href="{{ $proyek->previousPageUrl() }}" class="page-link page-arrow" aria-label="Halaman sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+@endif
 
         {{-- NOMOR HALAMAN --}}
         @for ($page = 1; $page <= $proyek->lastPage(); $page++)
@@ -325,11 +376,17 @@
         {{-- HALAMAN BERIKUTNYA --}}
         @if ($proyek->hasMorePages())
             <a href="{{ $proyek->nextPageUrl() }}"
-               class="page-link page-arrow"
-               aria-label="Halaman berikutnya">┬╗</a>
+               class="page-link page-arrow" aria-label="Halaman berikutnya">
+               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</a>
         @else
-            <span class="page-link page-arrow is-disabled"
-                  aria-disabled="true">┬╗</span>
+            <span class="page-link page-arrow is-disabled" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+            </span>
         @endif
 
     </div>

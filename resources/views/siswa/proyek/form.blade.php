@@ -27,8 +27,9 @@
 
         <div class="form-page-actions">
             <a href="{{ route('siswa.proyek.index') }}" class="form-back-button">
-                ΓåÉ Kembali ke Karya Saya
-            </a>
+    <span aria-hidden="true">←</span>
+    Kembali ke Karya Saya
+</a>
         </div>
 
         <form class="card form-card" method="POST" enctype="multipart/form-data"
@@ -62,20 +63,6 @@
                 <textarea class="textarea" id="deskripsi" name="deskripsi" required
                     maxlength="5000">{{ old('deskripsi', $proyek->deskripsi) }}</textarea>
                 <p class="help">Jelaskan fungsi karya, masalah yang diselesaikan, dan fitur utamanya.</p>
-            </div>
-
-            <div class="field">
-                <label for="link_demo">Tautan Demo (opsional)</label>
-                <input class="input" type="url" id="link_demo" name="link_demo"
-                    value="{{ old('link_demo', $proyek->link_demo) }}"
-                    placeholder="https://contoh-demo.com">
-            </div>
-
-            <div class="field">
-                <label for="link_source_code">Tautan Kode Sumber (opsional)</label>
-                <input class="input" type="url" id="link_source_code" name="link_source_code"
-                    value="{{ old('link_source_code', $proyek->link_source_code) }}"
-                    placeholder="https://github.com/username/proyek">
             </div>
 
             @php

@@ -2103,12 +2103,16 @@
 .siswa-search input {
     width: 100%;
     min-width: 0;
+    height: 100%;
     padding: 0;
-    border: none;
-    outline: none;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     background: transparent;
     color: #4b3945;
     font-size: 11px;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .siswa-search input::placeholder {
@@ -2783,22 +2787,27 @@
 .detail-komentar-list {
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 
 .detail-komentar-item {
     display: flex;
+    flex-direction: row;
+    align-items: flex-start;
     gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid #f3eaf0;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #f3e8ef;
+    border-radius: 12px;
+    background: #fff;
 }
 
 .detail-komentar-item:first-child {
-    padding-top: 0;
+    padding-top: 12px;
 }
 
 .detail-komentar-item:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
+    padding-bottom: 12px;
 }
 
 .detail-komentar-icon {
@@ -3210,15 +3219,17 @@
     stroke-width: 1.8;
 }
 
-.admin-app .komentar-pencarian input {
+.admin-app .komentar-pencarian input,
+.admin-app .komentar-pencarian input[type="search"] {
     width: 100%;
     min-width: 0;
     padding: 9px 0;
-    border: 0;
-    outline: 0;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    appearance: none;
+    -webkit-appearance: none;
     background: transparent;
-    color: #51404c;
-    font-family: inherit;
     font-size: 11px;
 }
 
@@ -3530,9 +3541,9 @@
     z-index: 30;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    width: 175px;
-    padding: 7px;
+    gap: 2px;
+    width: 160px;
+    padding: 5px;
     background: #fff;
     border: 1px solid #f1e1e9;
     border-radius: 11px;
@@ -3543,20 +3554,59 @@
 .admin-app .komentar-menu-isi button {
     display: flex;
     align-items: center;
-    gap: 9px;
+    justify-content: flex-start;
+    gap: 6px;
     width: 100%;
-    min-height: 36px;
-    padding: 8px 10px;
+    min-height: 25px;
+    padding: 3px 7px;
     color: #665461;
     background: transparent;
     border: 0;
-    border-radius: 7px;
+    border-radius: 6px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
+    line-height: 1.2;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Ukuran ikon di dalam dropdown aksi komentar */
+.admin-app .komentar-menu-isi svg {
+    width: 13px !important;
+    height: 13px !important;
+    min-width: 13px;
+    min-height: 13px;
+    flex-shrink: 0;
+    color: #e05b9a !important;
+    stroke: #e05b9a !important;
+    fill: none !important;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.admin-app .komentar-menu-isi svg path,
+.admin-app .komentar-menu-isi svg circle,
+.admin-app .komentar-menu-isi svg rect,
+.admin-app .komentar-menu-isi svg line {
+    stroke: #e05b9a !important;
+}
+
+.admin-app .komentar-menu-isi button.hapus svg,
+.admin-app .komentar-menu-isi button.hapus svg path,
+.admin-app .komentar-menu-isi button.hapus svg circle,
+.admin-app .komentar-menu-isi button.hapus svg rect,
+.admin-app .komentar-menu-isi button.hapus svg line {
+    stroke: #f06b80 !important;
+}
+
+/* Ikon hapus */
+.admin-app .komentar-menu-isi button.hapus svg {
+    color: #f06b80;
 }
 
 .admin-app .komentar-menu-isi a:hover,
@@ -3819,4 +3869,121 @@
     .admin-app .detail-komentar-isi {
         padding: 15px;
     }
+}
+
+
+/* ================= PAGINATION TEKNOLOGI ================= */
+
+.teknologi-pagination-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #f3eaf0;
+}
+
+.teknologi-pagination-wrapper > span {
+    color: #99909a;
+    font-size: 10px;
+}
+
+.teknologi-pagination-wrapper > span strong {
+    color: #55404e;
+}
+
+.teknologi-pagination-wrapper nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.teknologi-pagination-wrapper nav > div:first-child {
+    display: none;
+}
+
+.teknologi-pagination-wrapper nav > div:last-child,
+.teknologi-pagination-wrapper nav > div:last-child > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.teknologi-pagination-wrapper nav a,
+.teknologi-pagination-wrapper nav span[aria-current],
+.teknologi-pagination-wrapper nav span[aria-disabled] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #f1e5ec;
+    border-radius: 50%;
+    background: #fff;
+    color: #817783;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.teknologi-pagination-wrapper nav span[aria-current] {
+    border-color: #EC4899;
+    background: #EC4899;
+    color: #fff;
+}
+
+.teknologi-pagination-wrapper nav span[aria-current] span {
+    color: #fff;
+}
+
+.teknologi-pagination-wrapper nav a:hover {
+    border-color: #EC4899;
+    color: #EC4899;
+}
+
+.teknologi-pagination-wrapper nav span[aria-disabled] {
+    color: #cfc4cb;
+    background: #fff;
+}
+
+.teknologi-pagination-wrapper nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.teknologi-pagination-wrapper nav a,
+.teknologi-pagination-wrapper nav > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    border: 1px solid #f1e5ec;
+    border-radius: 50%;
+    background: #fff;
+    color: #817783;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.teknologi-pagination-wrapper nav .teknologi-page-active {
+    border-color: #EC4899;
+    background: #EC4899;
+    color: #fff;
+}
+
+.teknologi-pagination-wrapper nav .teknologi-page-disabled {
+    color: #cfc4cb;
+    cursor: not-allowed;
+}
+
+.teknologi-pagination-wrapper nav a:hover {
+    border-color: #EC4899;
+    color: #EC4899;
 }

@@ -1278,6 +1278,41 @@ html { scroll-behavior: smooth; }
     box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
 }
 
+
+/* Tombol aksi ulasan */
+.landing .ulasan-aksi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.landing .ulasan-aksi .tombol-garis-pink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 20px;
+    border: 1px solid #f3b4d2;
+    border-radius: 999px;
+    background: #fff;
+    color: #db2777;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.landing .ulasan-aksi .tombol-garis-pink:hover {
+    background: #ec4899;
+    border-color: #ec4899;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, .2);
+    transform: translateY(-2px);
+}
+
+
 .landing .ulasan-kanan {
     display: flex;
     flex-direction: column;
@@ -1696,3 +1731,250 @@ html { scroll-behavior: smooth; }
 
 /* Kartu kategori bisa diklik ke galeri */
 .landing a.kat-card { color: inherit; }
+
+
+/* ===================== DIALOG TULIS ULASAN ===================== */
+
+.landing .dialog-ulasan {
+    width: min(480px, calc(100% - 32px));
+    max-width: 480px;
+    max-height: min(85vh, 720px);
+    padding: 0;
+    border: 1px solid #f3dce8;
+    border-radius: 22px;
+    background: #fff;
+    color: #4b3945;
+    box-shadow: 0 24px 70px rgba(80, 30, 55, .2);
+    overflow-y: auto;
+}
+
+.landing .dialog-ulasan::backdrop {
+    background: rgba(42, 14, 28, .48);
+    backdrop-filter: blur(4px);
+}
+
+.landing .dialog-ulasan form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+}
+
+.landing .du-kepala {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f5e7ee;
+}
+
+.landing .du-kepala h3 {
+    margin: 0;
+    color: #2a0e1c;
+    font-family: var(--font-judul);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.landing .du-tutup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #f3dce8;
+    border-radius: 50%;
+    background: #fff7fb;
+    color: #9d5276;
+    font-size: 23px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.landing .du-tutup:hover {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.landing .du-isian {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.landing .du-isian > label,
+.landing .du-label {
+    color: #55404e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.landing .du-isian input:not([type="radio"]),
+.landing .du-isian textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #f0dce7;
+    border-radius: 11px;
+    outline: none;
+    background: #fffafd;
+    color: #4b3945;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.landing .du-isian input:focus,
+.landing .du-isian textarea:focus {
+    border-color: #ec4899;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, .1);
+}
+
+.landing .du-isian textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.landing .du-isian input::placeholder,
+.landing .du-isian textarea::placeholder {
+    color: #b5a4ae;
+}
+
+.landing .du-bintang {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.landing .du-bintang input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.landing .du-bintang label {
+    color: #e8dce3;
+    font-size: 27px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.landing .du-bintang label:hover,
+.landing .du-bintang label:hover ~ label,
+.landing .du-bintang input:checked ~ label {
+    color: #f5ad35;
+}
+
+.landing .du-bintang input:focus-visible + label {
+    outline: 2px solid #ec4899;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.landing .du-sebagai {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #f5dce9;
+    border-radius: 11px;
+    background: #fff7fb;
+    color: #806879;
+    font-size: 12px;
+}
+
+.landing .du-sebagai b {
+    color: #db2777;
+}
+
+.landing .du-error {
+    padding: 12px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 11px;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 12px;
+}
+
+.landing .du-error ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.landing .du-aksi {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #f5e7ee;
+}
+
+.landing .du-aksi .tombol-utama,
+.landing .du-aksi .tombol-garis-pink {
+    min-height: 38px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.landing .du-aksi .tombol-utama {
+    border: 1px solid #ec4899;
+    background: #ec4899;
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(236, 72, 153, .2);
+}
+
+.landing .du-aksi .tombol-utama:hover {
+    background: #db2777;
+    border-color: #db2777;
+    transform: translateY(-1px);
+}
+
+.landing .du-aksi .tombol-garis-pink {
+    border: 1px solid #f3b4d2;
+    background: #fff;
+    color: #db2777;
+}
+
+.landing .du-aksi .tombol-garis-pink:hover {
+    background: #fff1f7;
+}
+
+@media (max-width: 520px) {
+    .landing .dialog-ulasan {
+        border-radius: 18px;
+    }
+
+    .landing .dialog-ulasan form {
+        padding: 22px 18px;
+        gap: 17px;
+    }
+
+    .landing .du-kepala h3 {
+        font-size: 18px;
+    }
+
+    .landing .du-aksi {
+        flex-direction: column-reverse;
+    }
+
+    .landing .du-aksi button {
+        width: 100%;
+    }
+}
+
+/* Pesan sukses setelah mengirim ulasan */
+.landing .ulasan-info {
+    margin-top: 12px;
+    color: #a45b80;
+    font-size: 11px;
+    font-style: italic;
+    line-height: 1.6;
+    font-weight: 500;
+}

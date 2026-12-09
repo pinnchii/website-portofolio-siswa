@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title') ┬╖ Projects Studio</title>
+    <title>@yield('title') · Projects Studio</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,11 @@
                                 </div>
 
                                 <button type="button" class="mark-all-read" id="markAllRead">
-                                    Γ£ô <span>Tandai Semua Dibaca</span>
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12.5L10 17L19 7" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <span>Tandai Semua Dibaca</span>
                                 </button>
                             </div>
 
@@ -157,7 +161,12 @@
                                             <span class="notification-new">Baru</span>
                                         </div>
                                         <p>Karya kamu telah mendapatkan pembaruan status.</p>
-                                        <small>Γù╖ Baru saja</small>
+                                        <small class="notification-time">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                                            </svg>
+                                            Baru saja
+                                        </small>
                                     </div>
 
                                     <button type="button" class="notification-more" aria-label="Tandai sudah dibaca"
@@ -185,7 +194,12 @@
                                             <span class="notification-new">Baru</span>
                                         </div>
                                         <p>Ada komentar baru pada salah satu karya kamu.</p>
-                                        <small>Γù╖ 20 menit yang lalu</small>
+                                        <small class="notification-time">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                                            </svg>
+                                            Baru saja
+                                        </small>
                                     </div>
 
                                     <button type="button" class="notification-more" aria-label="Tandai sudah dibaca"
@@ -212,7 +226,12 @@
                                             <span class="notification-new">Baru</span>
                                         </div>
                                         <p>Pastikan informasi profil dan karya kamu selalu diperbarui.</p>
-                                        <small>Γù╖ 1 jam yang lalu</small>
+                                        <small class="notification-time">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                                            </svg>
+                                            Baru saja
+                                        </small>
                                     </div>
 
                                     <button type="button" class="notification-more" aria-label="Tandai sudah dibaca"
@@ -230,7 +249,13 @@
                             </div>
 
                             <div class="notification-popup-footer">
-                                <span>Lihat Semua Notifikasi <span aria-hidden="true">ΓåÆ</span></span>
+                                <span>
+                                    Lihat Semua Notifikasi
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor"
+                                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </span>
                             </div>
                         </div>
                     </div>

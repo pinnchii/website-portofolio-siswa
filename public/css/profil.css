@@ -300,7 +300,7 @@
 .profile-work-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 10px;
     align-items: stretch;
 }
 
@@ -1061,99 +1061,6 @@
     transform: translateX(3px);
 }
 
-/* ==========================================
-   PAGINATION PROFIL - FIGMA STYLE
-========================================== */
-
-.profile-work-pagination {
-    width: 100%;
-    min-height: 68px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 20px;
-    padding: 12px 20px;
-
-    background: #FFFFFF;
-    border: 1px solid #F5DDE7;
-    border-radius: 16px;
-}
-
-.profile-work-pagination .pagination-info {
-    color: #625563;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.profile-work-pagination .pagination-links {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.profile-work-pagination .pagination-links a,
-.profile-work-pagination .pagination-links span {
-    width: 32px;
-    height: 32px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-
-    color: #514956;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-
-    transition: .2s ease;
-}
-
-.profile-work-pagination .pagination-links a:hover {
-    background: #FFF0F6;
-    color: #DB2777;
-}
-
-.profile-work-pagination .pagination-links .active {
-    background: #FCE7F3;
-    color: #DB2777;
-    font-weight: 700;
-}
-
-.profile-work-pagination .pagination-links a[aria-label] {
-    background: #F5F5F7;
-    color: #625B66;
-    font-size: 15px;
-}
-
-.profile-work-pagination .pagination-links a[aria-label]:hover {
-    background: #FCE7F3;
-    color: #DB2777;
-}
-
-.profile-work-pagination .pagination-links .disabled {
-    background: #F5F5F7;
-    color: #C8C3CA;
-    font-size: 15px;
-    cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-    .profile-work-pagination {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 15px;
-    }
-
-    .profile-work-pagination .pagination-links {
-        align-self: flex-end;
-    }
-}
-
-
 /* =========================================
    8. RESPONSIVE TABLET
 ========================================= */
@@ -1421,4 +1328,462 @@
 
 .profile-work-card .profile-work-stat:nth-child(3) .stat-icon {
     color: #6FA9D8 !important;
+}
+
+/* ==========================================
+   PERBAIKAN UKURAN DAN WARNA SVG PROFIL
+========================================== */
+
+/* Ikon tombol Edit Profil */
+.profile-edit-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0;
+}
+
+/* Ikon statistik profil: SVG langsung di dalam item */
+.profile-stat-item > svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    min-width: 19px !important;
+    flex-shrink: 0;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Warna masing-masing ikon statistik */
+.profile-stat-item:nth-child(1) > svg {
+    color: #8B83C8 !important;
+}
+
+.profile-stat-item:nth-child(2) > svg {
+    color: #EC78A9 !important;
+}
+
+.profile-stat-item:nth-child(3) > svg {
+    color: #6FA9D8 !important;
+}
+
+.profile-stat-item:nth-child(4) > svg {
+    color: #E879A9 !important;
+}
+
+/* Ikon jumlah suka pada thumbnail karya */
+.profile-work-likes svg {
+    width: 12px !important;
+    height: 12px !important;
+    flex-shrink: 0;
+}
+
+/* Ikon statistik pada kartu karya */
+.profile-work-card .profile-work-stat .stat-icon svg {
+    display: block !important;
+    width: 12px !important;
+    height: 12px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+}
+
+/* Panah Lihat Semua dan Lihat Detail */
+.profile-section-heading > svg,
+.profile-work-body > svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex-shrink: 0;
+}
+
+/* Ikon pagination */
+.profile-work-pagination .pagination-links svg {
+    width: 13px !important;
+    height: 13px !important;
+}
+
+/* Ikon judul Aktivitas Terbaru */
+.profile-activity-heading-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Ikon jenis aktivitas */
+.profile-activity-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+}
+
+/* Ikon waktu aktivitas */
+.profile-activity-time svg {
+    width: 11px !important;
+    height: 11px !important;
+}
+
+/* Ikon aktivitas kosong */
+.profile-empty-activity-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+
+/* ==========================================
+   FINAL FIX - STATISTIK PROFIL
+========================================== */
+
+.profile-stat-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #FFF1F7;
+}
+
+.profile-stat-icon svg {
+    display: block;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Warna dan background setiap ikon */
+.profile-stat-item:nth-child(1) .profile-stat-icon {
+    background: #F1EDFF;
+    color: #8B83C8;
+}
+
+.profile-stat-item:nth-child(2) .profile-stat-icon {
+    background: #FCE7F3;
+    color: #EC78A9;
+}
+
+.profile-stat-item:nth-child(3) .profile-stat-icon {
+    background: #EAF4FF;
+    color: #6FA9D8;
+}
+
+.profile-stat-item:nth-child(4) .profile-stat-icon {
+    background: #FFF0F5;
+    color: #E879A9;
+}
+
+@media (max-width: 480px) {
+    .profile-stat-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+    }
+
+    .profile-stat-icon svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
+
+/* ==========================================
+   FINAL FIX - LINK KARYA
+========================================== */
+
+.profile-see-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.profile-see-all svg {
+    display: block;
+    width: 13px !important;
+    height: 13px !important;
+}
+
+.profile-work-detail-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.profile-work-detail-btn svg {
+    display: block;
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.profile-work-detail-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* ==========================================
+   PAGINATION CARD PROFIL
+========================================== */
+
+.profile-work-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid #F5D5E2;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.profile-work-pagination .pagination-info {
+    color: #8B8490;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.profile-work-pagination .pagination-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.profile-work-pagination .profile-page-link {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #F1EDF0;
+    color: #8B8490;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.profile-work-pagination .profile-page-link.is-active {
+    background: #FCE4EF;
+    color: #D94685;
+}
+
+.profile-work-pagination .profile-page-link.is-disabled {
+    background: #F1EDF0;
+    color: #B8AFB6;
+    cursor: not-allowed;
+}
+
+.profile-work-pagination .profile-page-link:hover:not(.is-disabled):not(.is-active) {
+    background: #FCE4EF;
+    color: #D94685;
+}
+
+@media (max-width: 480px) {
+    .profile-work-pagination {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .profile-work-pagination .pagination-info {
+        font-size: 10px;
+    }
+
+    .profile-work-pagination .pagination-links {
+        gap: 5px;
+    }
+
+    .profile-work-pagination .profile-page-link {
+        width: 30px;
+        min-width: 30px;
+        height: 30px;
+    }
+}
+
+/* ==========================================
+   HEADER SECTION PROFIL
+========================================== */
+
+/* Karya yang Dimiliki */
+.profile-work-heading-content,
+.profile-activity-heading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.profile-work-heading-title,
+.profile-activity-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-work-heading-title h3,
+.profile-activity-title h3 {
+    margin: 0;
+    color: #292333;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Ikon dengan bingkai */
+.profile-work-heading-icon,
+.profile-activity-heading-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #F5DCE7;
+    border-radius: 11px;
+    background: #FFF1F7;
+    color: #DB4D91;
+}
+
+.profile-work-heading-icon svg,
+.profile-activity-heading-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Deskripsi kedua section */
+.profile-work-heading-content > p,
+.profile-activity-heading-content > p {
+    margin: 0;
+    color: #898391;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Header aktivitas */
+.profile-activity-heading {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+/* ==========================================
+   HEADER AKTIVITAS TERBARU
+========================================== */
+
+.profile-activity-heading {
+    display: block;
+    width: 100%;
+}
+
+.profile-activity-heading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.profile-activity-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.profile-activity-heading-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #F5DCE7;
+    border-radius: 11px;
+    background: #FFF1F7;
+    color: #DB4D91;
+}
+
+.profile-activity-heading-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.profile-activity-title h3 {
+    margin: 0;
+    color: #292333;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.profile-activity-heading-content > p {
+    margin: 0;
+    max-width: 310px;
+    color: #898391;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+
+/* ==========================================
+   TOMBOL LIHAT DETAIL - MINIMALIS
+========================================== */
+
+.profile-work-card .profile-work-detail-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+
+    width: 100%;
+    min-height: 27px;
+    margin-top: 10px;
+    padding: 4px 8px;
+
+    border: 1px solid #FBCFE8;
+    border-radius: 7px;
+    background: #FCE7F3;
+
+    color: #BE185D;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+
+    box-shadow: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-work-card .profile-work-detail-btn span {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.profile-work-card .profile-work-detail-btn svg {
+    display: block;
+    width: 11px !important;
+    height: 11px !important;
+    flex-shrink: 0;
+}
+
+.profile-work-card .profile-work-detail-btn:hover {
+    border-color: #E9BBD0;
+    background: #FFFFFF;
+    color: #C44B83;
 }

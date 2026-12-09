@@ -7,6 +7,7 @@ use App\Models\Kategori;
 use App\Models\Proyek;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
@@ -20,36 +21,56 @@ class DashboardController extends Controller
             'diproses' => Proyek::whereIn('status_proyek', ['disetujui', 'ditolak'])->count(),
         ];
 
-        // ===== AKTIVITAS KARYA 12 BULAN =====
-        $mulai  = now()->copy()->subMonths(11)->startOfMonth();
-        $sampai = now()->copy()->endOfMonth();
+        // ===== AKTIVITAS KARYA BERDASARKAN TAHUN =====
+        $admin = Auth::guard('admin')->user();
+
+        $tahunSekarang = (int) now()->year;
+
+        $tahunMulai = $admin && $admin->created_at
+            ? (int) date('Y', strtotime($admin->created_at))
+            : $tahunSekarang;
+
+        $daftarTahun = range($tahunMulai, $tahunSekarang);
+
+        $tahunDiminta = filter_var(
+            $request->query('tahun'),
+            FILTER_VALIDATE_INT
+        );
+
+        $tahunDipilih = is_int($tahunDiminta)
+            && in_array($tahunDiminta, $daftarTahun, true)
+                ? $tahunDiminta
+                : $tahunSekarang;
 
         $unggahanPerBulan = Proyek::query()
-            ->selectRaw("DATE_FORMAT(tanggal_upload, '%Y-%m') as bulan")
+            ->selectRaw("DATE_FORMAT(tanggal_upload, '%m') as bulan")
             ->selectRaw('COUNT(*) as total')
-            ->whereBetween('tanggal_upload', [$mulai, $sampai])
+            ->whereYear('tanggal_upload', $tahunDipilih)
             ->groupBy('bulan')
             ->pluck('total', 'bulan');
 
-        $aktivitas = collect(range(11, 0))->map(function ($jarak) use ($unggahanPerBulan) {
-            $tanggal = now()->copy()->subMonths($jarak);
+        $aktivitas = collect(range(1, 12))->map(function ($bulan) use ($unggahanPerBulan, $tahunDipilih) {
+            $tanggal = now()->copy()->setDate($tahunDipilih, $bulan, 1);
 
             return [
                 'label' => $tanggal->translatedFormat('M'),
                 'penuh' => $tanggal->translatedFormat('F Y'),
-                'total' => (int) ($unggahanPerBulan[$tanggal->format('Y-m')] ?? 0),
+                'total' => (int) ($unggahanPerBulan[sprintf('%02d', $bulan)] ?? 0),
             ];
         })->values();
 
-        // ===== STATISTIK KATEGORI (cincin) =====
+        // ===== STATISTIK KATEGORI =====
         $perKategori = Kategori::withCount('proyek')
             ->orderByDesc('proyek_count')
             ->orderBy('nama_kategori')
             ->take(5)
             ->get();
 
-        // ===== KARYA TERBARU (filter periode + 5 per halaman) =====
-        $periodeDipilih = in_array($request->periode, ['minggu', 'bulan', 'tahun'], true) ? $request->periode : 'semua';
+        // ===== KARYA TERBARU =====
+        $periodeDipilih = in_array($request->periode, ['minggu', 'bulan', 'tahun'], true)
+            ? $request->periode
+            : 'semua';
+
         $dari = match ($periodeDipilih) {
             'minggu' => now()->startOfWeek(),
             'bulan'  => now()->startOfMonth(),
@@ -69,7 +90,9 @@ class DashboardController extends Controller
             'aktivitas',
             'perKategori',
             'karyaTerbaru',
-            'periodeDipilih'
+            'periodeDipilih',
+            'daftarTahun',
+            'tahunDipilih'
         ));
     }
 }

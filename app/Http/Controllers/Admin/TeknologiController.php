@@ -13,15 +13,24 @@ class TeknologiController extends Controller
     {
         return [
             'nama_teknologi' => ['required', 'string', 'max:50', Rule::unique('tb_teknologi', 'nama_teknologi')->ignore($id, 'id_teknologi')],
-            'icon'           => ['nullable', 'string', 'max:100'],
+            'icon' => ['nullable', 'string', 'max:100'],
         ];
     }
 
     public function index(Request $request)
     {
+        $query = Teknologi::withCount('proyek')
+            ->orderBy('nama_teknologi');
+
+        if ($request->filled('q')) {
+            $query->where('nama_teknologi', 'like', '%' . $request->q . '%');
+        }
+
         return view('admin.teknologi', [
-            'items' => Teknologi::withCount('proyek')->orderBy('nama_teknologi')->get(),
-            'edit'  => $request->filled('edit') ? Teknologi::find($request->edit) : null,
+            'items' => $query->paginate(5)->withQueryString(),
+            'edit' => $request->filled('edit')
+                ? Teknologi::find($request->edit)
+                : null,
         ]);
     }
 

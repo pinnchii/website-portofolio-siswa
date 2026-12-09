@@ -252,3 +252,74 @@
     .admin-app .g-kurva { stroke-dashoffset: 0; }
     .admin-app .g-area { opacity: 1; }
 }
+
+/* Dropdown tahun aktivitas karya */
+.admin-app .kepala-bagian .pill-pilih {
+    height: 30px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 11px;
+    min-width: 75px;
+}
+
+.admin-app .kepala-bagian .pill-pilih svg {
+    width: 11px;
+    height: 11px;
+}
+
+/* ===== Perbaikan modal agar muat di viewport ===== */
+
+.admin-app .modal-latar {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    overflow-y: auto;
+}
+
+.admin-app .modal-latar[hidden] {
+    display: none !important;
+}
+
+.admin-app .modal {
+    width: min(100%, 560px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    margin: auto;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+@media (max-height: 700px) {
+    .admin-app .modal-latar {
+        align-items: flex-start;
+    }
+
+    .admin-app .modal {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
+/* ===== Backdrop modal ===== */
+.admin-app .modal-latar {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    overflow-y: auto;
+
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.admin-app .modal-latar[hidden] {
+    display: none !important;
+}

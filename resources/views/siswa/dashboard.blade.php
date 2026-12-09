@@ -24,7 +24,14 @@
                     <p>Total Karya Saya</p>
                     <h2>{{ $statistik['total'] }}</h2>
                 </div>
-                <span class="summary-icon pink">Γûñ</span>
+                <span class="summary-icon pink">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z"
+                            stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M4 9h16" stroke="currentColor" stroke-width="1.8" />
+                    </svg>
+                </span>
             </div>
 
             <div class="summary-item">
@@ -32,7 +39,12 @@
                     <p>Karya Dipublikasikan</p>
                     <h2>{{ $statistik['disetujui'] }}</h2>
                 </div>
-                <span class="summary-icon green">Γ£ô</span>
+                <span class="summary-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
             </div>
 
             <div class="summary-item">
@@ -40,7 +52,13 @@
                     <p>Menunggu Review</p>
                     <h2>{{ $statistik['pending'] }}</h2>
                 </div>
-                <span class="summary-icon orange">Γù╖</span>
+                <span class="summary-icon orange">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" />
+                        <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
             </div>
 
             <div class="summary-item">
@@ -48,7 +66,12 @@
                     <p>Perlu Revisi</p>
                     <h2>{{ $statistik['ditolak'] }}</h2>
                 </div>
-                <span class="summary-icon red">!</span>
+                <span class="summary-icon red">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" />
+                        <path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </span>
             </div>
 
         </section>
@@ -317,7 +340,11 @@
                     <h2>Karya Terbaru Saya</h2>
                 </div>
                 <a href="{{ route('siswa.proyek.index') }}" class="dashboard-view-all">
-                    Lihat Semua ΓåÆ
+                    Lihat Semua
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
                 </a>
             </div>
 
@@ -373,7 +400,13 @@
 
                                 <td>
                                     <details class="action-menu">
-                                        <summary>ΓÇóΓÇóΓÇó</summary>
+                                        <summary aria-label="Buka menu aksi">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                <circle cx="5" cy="12" r="1.8" />
+                                                <circle cx="12" cy="12" r="1.8" />
+                                                <circle cx="19" cy="12" r="1.8" />
+                                            </svg>
+                                        </summary>
                                         <div class="action-dropdown">
                                             <a href="{{ route('siswa.proyek.edit', $p->id_proyek) }}">
                                                 Edit Karya
@@ -404,13 +437,52 @@
             {{-- PAGINATION --}}
             @if ($terbaru->hasPages())
                 <div class="dashboard-pagination">
+
                     <span>
-                        Menampilkan {{ $terbaru->firstItem() }}ΓÇô{{ $terbaru->lastItem() }}
+                        Menampilkan {{ $terbaru->firstItem() }} - {{ $terbaru->lastItem() }}
                         dari {{ $terbaru->total() }} karya
                     </span>
 
-                    <div class="pagination-links">
-                        {{ $terbaru->onEachSide(1)->links('pagination::simple-default') }}
+                    <div class="dashboard-pagination-links">
+
+                        {{-- HALAMAN SEBELUMNYA --}}
+                        @if ($terbaru->onFirstPage())
+                            <span class="dashboard-page-link dashboard-page-arrow is-disabled" aria-disabled="true">
+                                &laquo;
+                            </span>
+                        @else
+                            <a href="{{ $terbaru->appends(request()->except('page'))->url($terbaru->currentPage() - 1) }}"
+                                class="dashboard-page-link dashboard-page-arrow" aria-label="Halaman sebelumnya">
+                                &laquo;
+                            </a>
+                        @endif
+
+                        {{-- NOMOR HALAMAN --}}
+                        @for ($page = 1; $page <= $terbaru->lastPage(); $page++)
+                            @if ($page == $terbaru->currentPage())
+                                <span class="dashboard-page-link is-active" aria-current="page">
+                                    {{ $page }}
+                                </span>
+                            @else
+                                <a href="{{ $terbaru->appends(request()->except('page'))->url($page) }}" class="dashboard-page-link"
+                                    aria-label="Halaman {{ $page }}">
+                                    {{ $page }}
+                                </a>
+                            @endif
+                        @endfor
+
+                        {{-- HALAMAN BERIKUTNYA --}}
+                        @if ($terbaru->hasMorePages())
+                            <a href="{{ $terbaru->appends(request()->except('page'))->url($terbaru->currentPage() + 1) }}"
+                                class="dashboard-page-link dashboard-page-arrow" aria-label="Halaman berikutnya">
+                                &raquo;
+                            </a>
+                        @else
+                            <span class="dashboard-page-link dashboard-page-arrow is-disabled" aria-disabled="true">
+                                &raquo;
+                            </span>
+                        @endif
+
                     </div>
                 </div>
             @else

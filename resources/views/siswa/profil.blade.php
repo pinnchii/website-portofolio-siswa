@@ -6,7 +6,7 @@
 @section('page-description', 'Lihat informasi profil, karya, dan aktivitas akunmu.')
 
 @section('page-styles')
-    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}?v=2">
 @endsection
 
 @section('content')
@@ -49,7 +49,7 @@
                     <div class="profile-identity-meta">
                         <span>
                             <i class="profile-meta-dot"></i>
-                            {{ $saya->kelas }} ┬╖ {{ $saya->jurusan }}
+                            {{ $saya->kelas }} - {{ $saya->jurusan }}
                         </span>
                     </div>
                 </div>
@@ -63,7 +63,10 @@
                 </span>
 
                 <a href="{{ route('siswa.profil.edit') }}" class="profile-edit-btn">
-                    <span>Γ£Ä</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                     Edit Profil
                 </a>
             </div>
@@ -77,7 +80,13 @@
         <section class="profile-statistics">
 
             <div class="profile-stat-item">
-                <span class="profile-stat-icon">Γûª</span>
+                <span class="profile-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3.5" y="5" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.8" />
+                        <path d="M7.5 3v4M16.5 3v4M3.5 10h17" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
                 <div>
                     <p>Tanggal Bergabung</p>
                     <strong>{{ $tanggalBergabung }}</strong>
@@ -85,7 +94,15 @@
             </div>
 
             <div class="profile-stat-item">
-                <span class="profile-stat-icon">Γîé</span>
+                <span class="profile-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linejoin="round" />
+                        <path d="M6.5 11.2v5.1c3.5 2.5 7.5 2.5 11 0v-5.1M21.5 9v6" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+
                 <div>
                     <p>Kelas</p>
                     <strong>{{ $saya->kelas }}</strong>
@@ -93,7 +110,14 @@
             </div>
 
             <div class="profile-stat-item">
-                <span class="profile-stat-icon">Γûñ</span>
+                <span class="profile-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 3.5h8l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" stroke="currentColor"
+                            stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M14 3.5v5h5M8 13h8M8 17h8" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
                 <div>
                     <p>Total Karya</p>
                     <strong>{{ number_format($totalKarya) }}</strong>
@@ -101,7 +125,13 @@
             </div>
 
             <div class="profile-stat-item">
-                <span class="profile-stat-icon">ΓÖí</span>
+                <span class="profile-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
                 <div>
                     <p>Total Suka</p>
                     <strong>{{ number_format($totalSuka) }}</strong>
@@ -120,13 +150,31 @@
             <section class="profile-work-section">
 
                 <div class="profile-section-heading">
-                    <div>
-                        <h3>Karya yang Dimiliki</h3>
-                        <p>Kumpulan karya yang telah kamu buat.</p>
-                    </div>
+                    <div class="profile-work-heading-content">
+    <div class="profile-work-heading-title">
+        <span class="profile-work-heading-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.5 7.5a2 2 0 0 1 2-2h5l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.5 10h17"
+                    stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round"/>
+            </svg>
+        </span>
+
+        <h3>Karya yang Dimiliki</h3>
+    </div>
+
+    <p>Kumpulan karya yang telah kamu buat.</p>
+</div>
 
                     <a href="{{ route('siswa.proyek.index') }}" class="profile-see-all">
-                        Lihat Semua ΓåÆ
+                        Lihat Semua
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
                     </a>
                 </div>
 
@@ -171,7 +219,14 @@
                                     </span>
 
                                     <div class="profile-work-likes">
-                                        <span>ΓÖÑ</span>
+                                        <span>
+                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path
+                                                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+                                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        </span>
                                         <span>{{ number_format($proyek->favorit_count ?? 0, 0, ',', '.') }}</span>
                                     </div>
 
@@ -230,7 +285,7 @@
                                     <div class="profile-work-footer">
 
                                         <span class="profile-work-date">
-                                            Γù╖ {{ optional($proyek->tanggal_upload)->format('d M Y') }}
+                                            {{ optional($proyek->tanggal_upload)->format('d M Y') }}
                                         </span>
 
                                         <span class="profile-project-status {{ $statusClass }}">
@@ -241,7 +296,12 @@
 
                                     {{-- TOMBOL DETAIL --}}
                                     <a href="{{ $detailUrl }}" class="profile-work-detail-btn">
-                                        Lihat Detail ΓåÆ
+                                        <span>Lihat Detail</span>
+
+                                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                            <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
                                     </a>
 
                                 </div>
@@ -256,44 +316,39 @@
                     <div class="profile-work-pagination">
 
                         <span class="pagination-info">
-                            Menampilkan
-                            {{ $karya->firstItem() ?? 0 }}
-                            dari
-                            {{ $karya->total() }}
-                            karya
+                            Menampilkan {{ $karya->firstItem() ?? 0 }}
+                            dari {{ $karya->total() }} karya
                         </span>
 
                         <div class="pagination-links">
 
-                            {{-- HALAMAN PERTAMA --}}
-                            @if ($karya->currentPage() > 1)
-                                <a href="{{ $karya->url(1) }}" aria-label="Halaman pertama">
-                                    ┬½
-                                </a>
+                            {{-- HALAMAN SEBELUMNYA --}}
+                            @if ($karya->onFirstPage())
+                                <span class="profile-page-link profile-page-arrow is-disabled" aria-disabled="true">«</span>
                             @else
-                                <span class="disabled">┬½</span>
+                                <a href="{{ $karya->previousPageUrl() }}" class="profile-page-link profile-page-arrow"
+                                    aria-label="Halaman sebelumnya">«</a>
                             @endif
 
                             {{-- NOMOR HALAMAN --}}
-                            @foreach ($karya->getUrlRange(1, $karya->lastPage()) as $page => $url)
+                            @for ($page = 1; $page <= $karya->lastPage(); $page++)
                                 @if ($page == $karya->currentPage())
-                                    <span class="active" aria-current="page">
+                                    <span class="profile-page-link is-active" aria-current="page">
                                         {{ $page }}
                                     </span>
                                 @else
-                                    <a href="{{ $url }}">
+                                    <a href="{{ $karya->url($page) }}" class="profile-page-link" aria-label="Halaman {{ $page }}">
                                         {{ $page }}
                                     </a>
                                 @endif
-                            @endforeach
+                            @endfor
 
-                            {{-- HALAMAN TERAKHIR --}}
-                            @if ($karya->currentPage() < $karya->lastPage())
-                                <a href="{{ $karya->url($karya->lastPage()) }}" aria-label="Halaman terakhir">
-                                    ┬╗
-                                </a>
+                            {{-- HALAMAN BERIKUTNYA --}}
+                            @if ($karya->hasMorePages())
+                                <a href="{{ $karya->nextPageUrl() }}" class="profile-page-link profile-page-arrow"
+                                    aria-label="Halaman berikutnya">»</a>
                             @else
-                                <span class="disabled">┬╗</span>
+                                <span class="profile-page-link profile-page-arrow is-disabled" aria-disabled="true">»</span>
                             @endif
 
                         </div>
@@ -308,18 +363,26 @@
             <aside class="profile-activity-section">
 
                 <div class="profile-activity-heading">
-                    <div>
-                        <div class="profile-activity-title">
-                            <span class="profile-activity-heading-icon">Γ£ª</span>
-                            <h3>Aktivitas Terbaru</h3>
-                        </div>
-                        <p>Yuk, lihat perjalanan dan aktivitas terakhirmu di Projects Studio.</p>
-                    </div>
+    <div class="profile-activity-heading-content">
 
-                    <span class="profile-activity-count">
-                        {{ $aktivitas->count() }} Aktivitas
-                    </span>
-                </div>
+        <div class="profile-activity-title">
+            <span class="profile-activity-heading-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"
+                        stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 7v5l3 2"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+
+            <h3>Aktivitas Terbaru</h3>
+        </div>
+
+        <p>Yuk, lihat perjalanan dan aktivitas terakhirmu di Projects Studio.</p>
+
+    </div>
+</div>
 
                 @if ($aktivitas->isNotEmpty())
 
@@ -353,7 +416,26 @@
 
                                 <div class="profile-activity-timeline">
                                     <span class="profile-activity-icon {{ $activityClasses[$jenisAktivitas] ?? 'upload' }}">
-                                        {{ $activityIcons[$jenisAktivitas] ?? 'ΓÇó' }}
+                                        @if ($jenisAktivitas === 'upload')
+                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.8"
+                                                    stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        @elseif ($jenisAktivitas === 'suka')
+                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path
+                                                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+                                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        @else
+                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path
+                                                    d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"
+                                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        @endif
                                     </span>
                                 </div>
 
@@ -376,7 +458,9 @@
                                     </p>
 
                                     <div class="profile-activity-time">
-                                        <span>Γù╖</span>
+                                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5" />
+                                        </svg>
                                         {{ \Carbon\Carbon::parse($item['waktu'])->diffForHumans() }}
                                     </div>
 
@@ -391,7 +475,13 @@
                 @else
 
                     <div class="profile-empty-activity">
-                        <span class="profile-empty-activity-icon">Γù╖</span>
+                        <span class="profile-empty-activity-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </span>
                         <h4>Belum Ada Aktivitas</h4>
                         <p>
                             Aktivitasmu akan muncul di sini saat kamu mulai mengunggah,

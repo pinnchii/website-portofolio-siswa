@@ -611,3 +611,39 @@
         width: 220px;
     }
 }
+
+.notification-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.notification-time svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.notification-popup-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.notification-popup-footer svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.mark-all-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mark-all-read svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
